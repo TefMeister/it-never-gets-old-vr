@@ -1,0 +1,625 @@
+0	Tale of Two Wastelands itself: Fallout 3 and New Vegas joined into one game.
+1	The script extender: lets mods do far more than the game allows. Almost everything below needs it.
+2	Lets the game use more than 2 GB of memory, so a big list does not run out and crash.
+3	Adds extra scripting commands other mods use.
+4	Fixes weather not changing while indoors; tools for weather mods.
+5	Loads replacement shaders (the little programs that draw light and surfaces) for other mods.
+6	Copy and paste in the console (Ctrl+V / Ctrl+C).
+7	Extra scripting commands other mods use.
+8	The biggest extra-scripting pack (900+ commands); dozens of mods below need it.
+9	The settings file for the pack above.
+10	Lifts the limit on how many mod files the game can open at once.
+11	Extra scripting commands, plus small engine fixes.
+12	Extra scripting commands other mods use.
+13	Lets weapons and characters use their own animations without overwriting each other.
+14	Fixes the game's timing and stutter, makes high frame rates safe, speeds up loading.
+15	Tale of Two Wastelands' own helper (karma titles and similar).
+16	Extra scripting commands and small engine tweaks.
+17	The settings file for the one above.
+18	Keeps all the extra screen widgets from different mods working together.
+19	Mod Configuration Menu: a settings page in the pause menu for every mod.
+20	Makes the settings pages above richer and easier to use.
+21	A huge pack of engine fixes and comfort tweaks, each switchable in a settings file. (Our crash fix switches one of its options off.)
+22	Rewrites over a thousand engine parts to run faster and load and save quicker.
+23	Lets new weapon animations work without patching each weapon by hand.
+24	Lets you move where the gun sits on screen when not aiming (flat-screen thing).
+25	Stops far-away land and buildings flickering. In VR this is the one that smudges far views and bushes (FO-001).
+26	Makes the depth picture more precise so far things sort correctly (needs the one above).
+27	Better-looking smoke, fire and sparks.
+28	Better-looking skin (light shines through it a little).
+29	Speeds up how the game loads world areas.
+30	Windowed-fullscreen, and stops the "not responding" during loading.
+31	Lets a gamepad's buttons count as keys for mods.
+32	Writes a readable crash report when the game crashes.
+33	Lets mods swap one object for another without editing the world.
+34	Framework for guns that visibly feed bullets.
+35	Removes odd colour tints on character faces.
+36	Lets mods tag items with labels other mods can read.
+37	Mod-making tool (GECK) support files; does nothing in play.
+38	Mod-making tool add-on; does nothing in play.
+39	Settings for the tool above; does nothing in play.
+40	The big unofficial bug-fix patch, Tale of Two Wastelands version.
+41	Skips drawing things hidden in the fog: faster.
+42	Faster busy places by tidying hundreds of placed objects.
+43	Makes the one above fit Tale of Two Wastelands.
+44	Hides land you cannot see from inside towns: faster.
+45	Fixes see-through things (leaves, fences, glass) drawing wrong.
+46	Removes size limits on far-away land and objects; fixes holes in the distance.
+47	Stops the gun in your hands shaking when far from the map's centre.
+48	Fixes wrong lighting on the gun in your hands.
+49	Faster unpacking of game data: shorter loads.
+50	Fixes autosave crashes, adds timed saves and more save slots.
+51	Removes a 2-second wait in VATS.
+52	Keeps your field of view after the intro slideshows.
+53	Fixes characters walking into walls or getting stuck (their paths).
+54	Stops depth of field blurring your own gun.
+55	Turns off muzzle-flash light that was left on after shooting.
+56	Stops outdoor light colours snapping when you look around.
+57	Shorter waiting when you sleep or wait.
+58	Sharper water depth (less jagged shore edges).
+59	Removes lag from the enemy health bar.
+60	Small fixes and tweaks for Tale of Two Wastelands.
+61	Fewer repeated comments from passing characters.
+62	Keeps save files from bloating.
+63	Better Caravan card game.
+64	McCarran's sign stays lit all night.
+65	Sierra Madre vending codes glow, easier to read.
+66	Lighter character meshes: faster.
+67	Fixes the female Pip-Boy arm.
+68	Stops blood splats flashing.
+69	Fixes hundreds of floating or clipping objects.
+70	Fixes time-of-day sounds in some areas.
+71	Removes lag in rooms with many gas traps.
+72	Stops objects jittering in slow motion.
+73	Patches for "Goodies" (below) with Tale of Two Wastelands.
+74	"Goodies": many small additions that should have been in the game.
+75	Patch: Goodies with Tale of Two Wastelands.
+76	Patch: Goodies with Root N' Loot.
+77	Hides a rare stray collision ball showing up as an object.
+78	Guns hit where you aim more consistently (less random wobble).
+79	Faster VATS and kill cameras.
+80	Armour wears down consistently.
+81	Main menu appears 2 seconds sooner.
+82	Main and pause menu overhaul (fonts, layout, options). Our menu look builds on it.
+83	Tab-complete in the console.
+84	Cleaner, readable menus and Pip-Boy screens (the base the other menu mods build on).
+85	Shows max carry weight in the menus above.
+86	A dark backing behind dialogue text.
+87	Menu comfort: more detail on stats, sorting, small conveniences.
+88	New icons for the companion wheel.
+89	Sharper menu textures.
+90	Cleaner on-screen info (HUD) in the original style.
+91	Fallout 3 style for the HUD above.
+92	Loading screens styled like Fallout 76.
+93	Nicer loading wheels.
+94	Sharper versions of the game's own fonts.
+95	A local map showing people, items and things to use.
+96	Fewer, cleaner map markers.
+97	Shows how long food and chem effects last.
+98	The sleep/wait menu shows hunger, thirst and sleep.
+99	Compass shows if someone is above or below you.
+100	The classic Vault Boy body picture for injuries.
+101	Pip-Boy opens instantly, no stutter.
+102	Pictures of the actual weapon on hotkeys.
+103	Sharper world maps for both games.
+104	Base for the icon mods below.
+105	Redrawn icons for over 3,600 items.
+106	Add-on for the icons above.
+107	Item icons, newer version.
+108	Weapon icons.
+109	Clothing and armour icons.
+110	DLC item icons.
+111	Reputation icons.
+112	Icons for things that had none.
+113	Vault Girl icons when playing a woman.
+114	43 more icons.
+115	Stats, skills and some perk icons.
+116	Icons for clothes that lacked proper ones.
+117	Perk icons (part of the set so far).
+118	Icons for challenges and perks that had none.
+119	Icon patches for Tale of Two Wastelands items.
+120	Tale of Two Wastelands trait menu change.
+121	Redrawn "You're SPECIAL" book at the start.
+122	Redrawn map marker icons.
+123	Shows where a grenade landed, its blast area and fuse.
+124	Shows when you are wearing a faction disguise.
+125	Redrawn Vault Boy pop-up heads.
+126	Sharper loading-screen pictures.
+127	Matching loading screens for the Fallout 3 side.
+128	Loading screens Tale of Two Wastelands was missing.
+129	Pip-Boy, terminals and character screens drawn at full screen sharpness instead of 1280x720.
+130	Sharper local maps.
+131	The list's own main-menu picture and look (the list author's, renamed to our list's name).
+132	Night vision and thermal modes for power-armour helmets.
+133	Screen darkens at the edges while sneaking (a screen effect: a candidate to switch off in VR).
+134	Screen effect while holding your breath underwater (a candidate to switch off in VR).
+135	New scope crosshairs, no black borders round the scope.
+136	Patch: scope crosshairs for more weapons.
+137	Blur round the scope's edge (a screen effect: candidate to switch off in VR).
+138	Removes the scope's cut-out edge.
+139	Patch: scope crosshairs for another weapon pack.
+140	A better console: longer history, scrolling, copy.
+141	A better crafting menu.
+142	Fixes menu bugs and adds menu features; base for the sorting mods below.
+143	Sorts the inventory into categories with icons.
+144	Fixes wrong categories in the sorting above.
+145	Fixes small bugs in the sorting above (controller users included).
+146	More icons for the sorting above.
+147	Sorting icons in the crafting menu.
+148	More sorting categories, Tale of Two Wastelands patch.
+149	Pip-Boy shows crit chance, skill needed and more.
+150	Shows when the Pip-Boy light is on.
+151	Replaces the Pip-Boy with a light holographic panel (flat-game look; TTWVR has its own Wrist-Boy).
+152	Save and load your character's face designs.
+153	Ready-made character faces.
+154	More ready-made character faces.
+155	WASD keys move in menus, Tab goes back.
+156	Ctrl+F search in the Pip-Boy, containers, trading and save lists.
+157	Smoother corner notifications.
+158	Small icons next to the body-condition bars.
+159	Tweaks to the compass height indicator.
+160	Better field of view when aiming (flat-screen thing; VR sets its own view).
+161	Hides on-screen info until it is needed.
+162	Smarter tab-complete in the console.
+163	All-in-one movement: lean, slide, sprint and more. One of the two that make TTWVR's camera complain (FO-006).
+164	Smoother aiming in third person.
+165	Fixes many third-person animation glitches.
+166	Diagonal walking animations.
+167	Walk in any direction in third person. OFF in VR (it popped up a box on rung 8: FO-006).
+168	Patch for the two above. OFF in VR, like 360 Movement.
+169	Iron sights ease in instead of snapping (flat-screen camera).
+170	Third-person shots go where the crosshair is.
+171	Your gun lags a little behind your turning (flat-screen feel).
+172	You see your hand grab items you pick up.
+173	Animations for using chems, food and stimpaks.
+174	Animations for pressing buttons, opening doors and so on.
+175	More animations for the one above (quest items).
+176	New gun kick when firing.
+177	The player's skeleton for many animation mods. The other one that makes TTWVR's camera complain (FO-006).
+178	Cave doors and similar open by themselves when you walk up.
+179	Fixes for the new animation system.
+180	Fixes gun size in the old animations.
+181	New animations for guns.
+182	New animations for melee weapons.
+183	Fixes for the gun animations above.
+184	More new gun animations.
+185	New animations: 12.7mm SMG.
+186	New animations: 12.7mm pistol.
+187	New animations: Chinese assault rifles.
+188	New animations: throwing weapons.
+189	New animations: Red Glare.
+190	New animations: Caravan shotgun.
+191	New animations: BB gun.
+192	New animations: dart gun.
+193	New animations: submachine gun.
+194	Animations for the quest camera.
+195	Deathclaws move heavier, like in the newer games.
+196	Quicker scope-in animations.
+197	New walking, running and jumping animations.
+198	Patch: the grab-items mod with the new melee animations.
+199	ED-E sneaks low with you.
+200	Dogs sneak with you.
+201	Removes odd colour tints on faces (Tale of Two Wastelands).
+202	Better-looking people across both games.
+203	Better teeth, eyelashes and eyebrows.
+204	Sharper vanilla hair.
+205	Fixes one hairstyle's big forehead.
+206	Fixes see-through hair bugs.
+207	Small hair fix.
+208	More hairstyles.
+209	One new haircut.
+210	Better eyes.
+211	Sharper Sentry bots.
+212	Sharper Mister Gutsy.
+213	Sharper Mister Handy.
+214	Sharper turrets.
+215	Sharper Eyebots.
+216	Sharper ED-E.
+217	Sharper Protectrons.
+218	Sharper Robobrains.
+219	Sharper Securitrons.
+220	Cazadores and giant ants from Project Mojave.
+221	Sharper molerats.
+222	New bighorners.
+223	Swampfolk from the Fallout 4 port.
+224	Mister Gutsy and Handy get moving eyes like Fallout 4.
+225	The same for the New Vegas side.
+226	Sharper Harold.
+227	New dogs and coyotes.
+228	Desert colours for scorpions and other critters.
+229	Detailed deathclaws.
+230	Sharper small creatures.
+231	Rotting feral ghouls.
+232	Sharper super mutants.
+233	Fawkes from Fallout 3's first look.
+234	Better super mutant textures.
+235	Sharper Dog/God.
+236	Dirtier, meaner super mutants.
+237	Super mutants in a classic stylised look.
+238	The same for the Fallout 3 side.
+239	Sharper spore carriers.
+240	Better-looking Ghost People.
+241	Better-looking Tunnelers.
+242	Each Think Tank member gets its own look.
+243	Brain bots move their mouths when talking.
+244	Vault 34's ghouls wear vault suits.
+245	Fixes for the one above, plus helmets on security ghouls.
+246	Sharper textures for all vanilla armour.
+247	A new Pip-Boy glove (the hand you wear the Pip-Boy on).
+248	New outfit for Veronica.
+249	Sharper Brotherhood clothing.
+250	A vanilla-style Pip-Boy 3000 model (the flat-game Pip-Boy; TTWVR draws its own wrist device).
+251	Better Veronica outfit textures.
+252	The armoured Vault 101 suit improves as the Survival Guide quest goes on.
+253	Better leather armour.
+254	Better underwear textures.
+255	Better vault suits.
+256	Better Legion armour.
+257	Better casual Ranger outfits.
+258	Better NCR trooper outfits.
+259	A less ugly duster coat.
+260	Redesigned Atomic Valence headpiece.
+261	Better Desperado hat model.
+262	Better Desperado hat textures.
+263	Stops some armours flickering near the left wrist (the Pip-Boy arm).
+264	Better Ranger duster coats.
+265	Better NCR Ranger armour.
+266	Ranger helmet eyes glow.
+267	Better power armour with gloves.
+268	Bulkier power armour.
+269	Mechanical power armour gloves.
+270	Better Hellfire power armour.
+271	NCR salvaged power armour's backpack pumps.
+272	New T-45 helmet.
+273	Fixes two Ranger armours sharing gloves.
+274	Better radiation suits.
+275	Better stealth suits.
+276	A worn Chinese stealth suit.
+277	A rugged stealth armour.
+278	Better Fawkes outfit.
+279	Adds the Lucky Star necklace from a small encounter.
+280	Classic Brotherhood combat armour (only the parts used by the armour merge below).
+281	Classic combat armour (parts for the merge below).
+282	Fallout 2 combat armour (parts for the merge below).
+283	Fallout 2 combat armour Mk II (parts for the merge below).
+284	The list's own armour merge: the four above combined into one light mod.
+285	Better textures for odd items.
+286	A big pack of high-quality gun models (WAP).
+287	Makes the WAP guns fit Tale of Two Wastelands.
+288	Better .45 auto pistol.
+289	Removes fake reflections on the Gauss rifle scope.
+290	Better lever-action shotgun.
+291	Better Bozar.
+292	Restores cut attachments for the WAP guns.
+293	Better Laser RCW.
+294	Better recharger weapons.
+295	Fixes the grenade launcher's grenade clipping.
+296	Better combat shotgun.
+297	Better Chinese pistol.
+298	Better nail gun.
+299	Better railway rifle.
+300	Better grenade machine guns.
+301	Makes the one above lighter on the plugin limit.
+302	Better shoulder-mounted machine gun.
+303	Fixes Tesla cannon animations.
+304	Better detonators.
+305	Better chainsaw, thermic lance, auto-axe and ripper.
+306	Better ripper.
+307	Better Shishkebab.
+308	Better gauntlets.
+309	Better super sledge.
+310	Puts the super sledge in without a plugin.
+311	Cleaner energy weapon sights.
+312	Better varmint rifle.
+313	Better brush gun and Medicine Stick.
+314	Better light machine gun with a working belt.
+315	Better Caravan shotgun.
+316	Better grenade launcher APW.
+317	A big pack of better ballistic guns.
+318	Better 10mm pistols.
+319	New animations for those 10mm pistols.
+320	Better single shotgun.
+321	Better service and AR rifles.
+322	Better Chinese assault rifles.
+323	Better BB guns.
+324	Better LAER rifles.
+325	Better pulse guns and sonic emitters.
+326	Better grenades and explosives, with fixes.
+327	Better miniguns.
+328	Better hunting shotgun.
+329	Better Plasma Defender.
+330	Better missile launcher.
+331	Better Rock-It Launcher.
+332	Better 9mm guns.
+333	Battle rifle becomes an M1 Garand.
+334	Grenade rifle becomes an M79.
+335	Better baseball bats.
+336	Better police baton.
+337	Better lead pipes and pipe weapons.
+338	Better shock batons.
+339	Better pickaxe.
+340	Better proton axes and X-2 antenna.
+341	Better melee weapons.
+342	Better power fists.
+343	Better 12.7mm SMG.
+344	Better 12.7mm pistol.
+345	Dimmer glow sights on that pistol.
+346	Better grenade launcher.
+347	Better holorifle.
+348	Improvements on the holorifle above.
+349	Sharper Cryolator.
+350	Better energy weapon look (a light version).
+351	Better plasma pistol.
+352	Better plasma rifles.
+353	Makes the one above fit Tale of Two Wastelands.
+354	Better alien blaster.
+355	5.56 ammo shown as boxes.
+356	Better bullet casings.
+357	Better spanner.
+358	Better Euclid's C-Finder.
+359	New animations for the Mothership Zeta weapons.
+360	You raise the binoculars to your eyes.
+361	Animations for the Chinese officer sword.
+362	Better dog-tag fist.
+363	Better heavy weapons.
+364	Darker alien weapons.
+365	Better nail board and sledgehammer.
+366	Patch: melee animations with the grab-items mod.
+367	Better flare guns with their own animations.
+368	Better Tesla cannon.
+369	Adds the Shadowstrike katana (or replaces a sword with it).
+370	Better Shishkebab and Gehenna.
+371	The list's own weapon settings (made by the list author, renamed with the list).
+372	The game designer's own rebalance (JSawyer style): tougher, slower levelling, item weights.
+373	The same rebalance for Tale of Two Wastelands.
+374	Cancel melee swings and parry.
+375	Fallout 4's Blitz perk.
+376	Rebalances how armour-piercing ammo works.
+377	Shotguns, flamers and energy weapons hit harder.
+378	Takes some grind out of Tale of Two Wastelands.
+379	Creature armour balance for the one above.
+380	Special ammo works better on the enemies it is meant for.
+381	Craft and break down ammo types that were missing recipes.
+382	Cook food on any burning barrel.
+383	Repeatable quests pay less (less game-breaking money).
+384	How many companions you can have depends on Charisma.
+385	Tunes how accurate enemies are.
+386	Ready-made settings for the one above.
+387	Enemies sprint in combat.
+388	Hit people with your gun's butt (melee with any gun).
+389	Lean around corners.
+390	Small helpers: dynamic crosshair, hit markers, hit direction, objective markers, hold breath.
+391	Fixes the loot menu showing hidden items.
+392	Cleaner pictures for those helpers.
+393	Weapons need enough strength and skill to handle well.
+394	Fill empty bottles at water sources.
+395	No Stealth Boys in power armour.
+396	Hold a grenade to shorten its fuse.
+397	Nail gun becomes semi-automatic.
+398	Picking up junk is not stealing.
+399	VATS resistances.
+400	Each shop sells what fits it.
+401	Radiation becomes a real danger.
+402	Fixes for the radiation mod in Tale of Two Wastelands.
+403	Fewer super mutant overlords in the Capital Wasteland.
+404	Moves Gun Runners' Arsenal unique weapons into the world.
+405	The ammo press can no longer melt thousands of rounds at once.
+406	Benny takes your gear at the start, keeping the early game hard.
+407	Removes the start-option choice.
+408	A head bandage for the Courier at the start.
+409	The Courier wakes up looking like a patient.
+410	A prompt to take the train straight to New Vegas when leaving Vault 101.
+411	Fixes buggy weapon bans (casinos and so on).
+412	Merges six small reputation plugins into one.
+413	Adjustments to the Capital Wasteland.
+414	A small Cooper Howard (Fallout TV show) reference.
+415	Moira's objectives can be done without killing.
+416	Fewer random Enclave Hellfire troopers.
+417	Desks and lockers you could not open become lootable.
+418	Some New Vegas doctors can change your face.
+419	Touching fire, electricity and other hazards hurts.
+420	Colonel Autumn's 10mm pistol placed where it should be.
+421	Disarm traps instantly without a pop-up.
+422	Removes chemistry sets you cannot use.
+423	Trade all chips or money at once at casinos.
+424	Lets dialogue use better facial expressions.
+425	More expressive faces in conversations.
+426	Small trade tweaks for Tale of Two Wastelands.
+427	Caravan traders wear clothes.
+428	First-person animations for key story moments.
+429	Boone's old unit gets fitting gear.
+430	Water can be worthless (pairs with bottling water).
+431	Restores cut end-game dialogue.
+432	Fixes the Strip's lights.
+433	Remakes dull places in the Mojave.
+434	Patch: the one above with Tale of Two Wastelands.
+435	Red Rock Canyon reworked.
+436	More containers and crafting spots in player homes.
+437	More detail on Zion's cliffs.
+438	Hidden Valley bunker reworked.
+439	Bathroom doors added.
+440	See-through glass in doors.
+441	See-through windows in the Sierra Madre suite.
+442	Windows added in several buildings.
+443	More buildings on the High Road (Lonesome Road).
+444	Freeside looks lived-in.
+445	Freeside facelift (light version).
+446	Patch for the one above.
+447	Another patch for it.
+448	Lived-in Strip courtyard.
+449	The Strip opened up into one area (no loading doors).
+450	The Strip made to look more like the early showings.
+451	Patch: the one above with Tale of Two Wastelands.
+452	Palm trees along the Strip.
+453	Better far-away Gomorrah.
+454	Billboards on the Strip wall.
+455	More detail on factories.
+456	Patch for the one above.
+457	A bigger Ultra-Luxe fountain.
+458	Brings life to the Strip and Freeside (more people and things going on).
+459	Patch: the one above with the bathroom doors.
+460	Better Lucky 38 lights.
+461	Better Lucky 38 outside.
+462	Compatibility version of the one above.
+463	Darker Lucky 38 model option.
+464	A real view from the top of the Lucky 38.
+465	Patch: Strip lights with the Lucky 38.
+466	Camp McCarran's monorail moves.
+467	Patch: monorail with the Lucky 38 and Strip lights.
+468	Faster New Vegas interiors.
+469	Patches for the one above.
+470	The same for McCarran's concourse.
+471	Faster Fallout 3 interiors.
+472	Details on Vegas highways.
+473	Suburbs reworked.
+474	A more built-up Mojave.
+475	New Vegas looks lived-in.
+476	Vault 21 reworked.
+477	Fixes for the one above.
+478	Windows where buildings should have them.
+479	Buildings at the scrapyard.
+480	Your Vault 101 room gets decoration.
+481	The Securitron vault made grander.
+482	Ruined skyscrapers south of Vegas.
+483	Far-away versions of cars, trucks and so on.
+484	Far-away shape improvements (used when building the far view).
+485	More far-away shapes.
+486	Better far-away land and objects.
+487	More far-away shapes and fixes.
+488	Rebuilt cliffs and rocks, seamless from near to far (Mojave).
+489	Small far-view tweaks.
+490	Better far view for both games.
+491	Far views for lamps, roads, casinos and more.
+492	Far view for the Fallout 3 side.
+493	Better far versions of landmark buildings.
+494	Plugins from the Viva New Vegas far-view guide.
+495	Rebuilt cliffs and rocks, seamless from near to far (Capital Wasteland).
+496	Far-view fixes for Tale of Two Wastelands.
+497	Megaton and Paradise Falls show the world outside.
+498	Fixes and lightens far-away models from all the far-view mods.
+499	Far-away trees (vanilla).
+500	Better far-away Red Rocket stations.
+501	New Vegas lit up at night, seen from far away.
+502	Light glow over Vegas at night.
+503	Far-away neon signs.
+504	A real Vegas skyline from out in the Mojave.
+505	Fix for the Vegas lights' windows.
+506	Patch: far-view kit with the skyline.
+507	Sharper quarry rocks.
+508	Mount Charleston and nearby mountains made real mountains.
+509	Distant desert mountains on the horizon.
+510	Plants and rocks out in the empty desert.
+511	Fixes holes and errors in thousands of world models.
+512	The same for the Fallout 3 side.
+513	Better lighting on surfaces.
+514	Fixes floating items and holes in item models.
+515	The list's own world merge: many small world-object mods combined into one.
+516	Prettier water (as far as the old water shader allows).
+517	Hides seams between ground textures.
+518	Cloth and drapes that move.
+519	Better plants.
+520	Better small, untouched objects.
+521	Better clutter (bottles, tins, odds and ends).
+522	Cleaner display cabinets.
+523	Better random objects.
+524	Better Stealth Boy.
+525	Better objects, some with open/close animations.
+526	The list's own Dead Money furniture.
+527	Better small props.
+528	Better glassware.
+529	Better wooden crates.
+530	Better everyday objects (a first pack).
+531	85 more better objects.
+532	Better kitchen things.
+533	Better coffee kettle.
+534	Better drinks.
+535	Better mail and letters.
+536	Better water bottles.
+537	Better mug.
+538	Wardrobes that open.
+539	Better shack cabinets.
+540	Better Zion bridges.
+541	Better graves.
+542	Better vases.
+543	Better planters.
+544	Litter on streets in 3D.
+545	Better door glass.
+546	Better office doors.
+547	Patch: the two above together.
+548	Patch: the same with real-time reflections.
+549	Better billiard tables.
+550	Better globe.
+551	Better stimpak (classic look).
+552	Better TV.
+553	Better stools.
+554	Better telephone.
+555	Better tables.
+556	Campfires you can actually use.
+557	Better palm trees on the Strip.
+558	Hanging things in Big MT sway again.
+559	Better Platinum Chip.
+560	Better pines in Jacobstown.
+561	Patch: far view for those pines.
+562	More fir trees in the Capital Wasteland.
+563	Patch: far view for those firs.
+564	Keep playing after the New Vegas ending.
+565	Fixes a hardcore-mode problem in Tale of Two Wastelands.
+566	A small new quest at Union Station.
+567	The list's menu music (silenced by our own main-menu mod).
+568	Restores missing sounds when objects hit things.
+569	Fixes the bad rain sound in Honest Hearts caves.
+570	New menu sounds.
+571	Pick-up sounds that match the item.
+572	Patch: those sounds for more items.
+573	Sounds for things that had none.
+574	Female sound versions when playing a woman.
+575	Sounds when you raise your sights.
+576	The same, in mono.
+577	A quieter rifle draw sound.
+578	Hydraulic footstep sounds in power armour.
+579	Better Vertibird sounds.
+580	All weapon sounds replaced.
+581	New brightness and colour shader (tonemapper). Our "smooth sky" add-on changes a copy of it.
+582	Soft shadows in corners and creases (ambient occlusion). One of LOD Flicker Fix's add-ons (FO-001 tests).
+583	Shorter, softer screen effects (concussion and so on): screen effects, the VR rule says off.
+584	Fixes the empty void at the edge of some interiors.
+585	Better-looking ground.
+586	Better lamps and lights.
+587	Better Megaton lighting.
+588	Better lighting indoors.
+589	Neon signs light their surroundings.
+590	The Strip lit like the intro film.
+591	Better fire, smoke and sparks.
+592	Patch: those effects with the hazards mod.
+593	Better blood; also blood on the screen (subtle). A screen effect: the VR rule says off.
+594	Real-time reflections on shiny things.
+595	Christmas-lit palm trees glow.
+596	Slower weather changes.
+597	Moving clouds on the horizon.
+598	Dust haze in the distance.
+599	Better Lucky 38 lighting.
+600	The list's own weather settings.
+601	Every weather reworked: colours, light, glare.
+602	Rain sounds indoors.
+603	3D raindrops.
+604	Patch: 3D rain with the effects pack.
+605	Rain fixes and new rain sounds.
+606	Lamps and glowing things give real light.
+607	Patch: that light with the better drinks.
+608	Patch: that light with the effects pack.
+609	Icon patches loaded last.
+610	The list's own settings files for the extenders (needed even at rung 1).
+611	The list's own generated far-away land.
+612	The list's own generated far-away objects (the big horizon pack, 3.8 GB).
+613	The list's own patch that settles clashes between mods. Loaded last.
+614	Skip the Vault 101 tutorial (optional, off).
+615	Another way of drawing the game, for slow PCs (optional, off; not with TTWVR).
+616	Aim assist for controllers (optional, on).
+617	Tool only, used when building the far view; stays off.
+618	Tool only, stays off.
+619	Tool only, stays off.
+620	Tool only, stays off.
+621	OURS: switches off one Stewie's Tweaks option (grabbed items counting toward weight). Cures the rung 5+ start crash (FO-003).
+622	TTWVR 1.0.0 by KUPOkinz: the VR mod itself. Turns the whole game into VR (one add-on file). Kept at the very top so it wins every clash.
+623	OURS: Tefa's poster as the main-menu picture and a silent main menu (FO-015, FO-011).
+624	OURS: the main-menu row along the bottom, our font, and our small plugin that makes Right work on the row (FO-016).
