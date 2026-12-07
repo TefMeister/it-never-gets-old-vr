@@ -223,11 +223,44 @@ Plugins that stay on (end of the load order): TTW Fallout 3 LOD.esp, VNV LOD Plu
 HighPriorityLOD_TTW.esp. The guide's INI lines ([TerrainManager] fBlockLoadDistanceLow=30000, fBlockLoadDistance=130000;
 [SpeedTree] bForceFullLOD=1): TTWVR sets fBlockLoadDistanceLow itself from its menu, so which wins is to be seen.
 
-Generation (no game running): terrain first, then objects + trees, all worldspaces; "High Priority Core" unticked while
-generating (the guide); output to an empty folder outside the game, then moved into the two output mods. Steps and the
-numbers used go here once done.
+**Installed 2026-12-08** (all 22 resource mods, from Tefa's downloads, by a script that picks each archive's real root
+and hides the guide's plugins as `.mohidden`; versions and IDs are in each mod's meta.ini): under separator `LOD`, in
+the guide's order, BELOW `World look` (Vurt's WFO, the Forested Edition, Nut Water: their own far trees must win over
+FNV LOD Supplementation's original-tree pictures) and ABOVE NMC (the guide: texture packs must not cover LOD files).
+Plugins on, at the end of the load order: Wasted LOD rocks.esp, TTW Fallout 3 LOD.esp, VNV LOD Plugins.esp,
+HighPriorityLOD.esp, HighPriorityLOD_TTW.esp. Profile files backed up as `*.bak-2026-12-08-lod`.
+
+**xLODGen 132** (Tefa's download `xLODGen.132.7z`) unpacked to `C:\Modlists\TTW VR\tools\xLODGen`, added to Mod
+Organizer's programs as `xLODGen`: `xLODGenx64.exe -FNV -o:"C:\Modlists\_lodgen-output"` (backup
+`ModOrganizer.ini.bak-2026-12-08-xlodgen`). Output goes to that empty folder, never the game.
+
+**Generation settings** (copied from the guide's five pictures, 2026-12-08). Before: untick the mod "High Priority Core
+- without NVMIM" (the guide; done 2026-12-08, tick it again after). Start xLODGen from Mod Organizer's program list;
+right-click the worldspace list > Select All.
+- Run 1, terrain only (Objects LOD and Trees LOD off, Terrain LOD on). Per level ("Settings for"):
+
+  | Level | Quality | Max vertices | Optimize unseen | Diffuse size | Normal size |
+  | --- | --- | --- | --- | --- | --- |
+  | LOD4 | 10 | 32767 | off | 512 | 512 |
+  | LOD8 | 15 | 32767 | on | 256 | 256 |
+  | LOD16 | 20 | 32767 | on | 256 | 256 |
+  | LOD32 | 25 | 32767 | on | 256 | 256 |
+
+  All levels: Build meshes, Protect borders and Hide quads (LOD4 shows both ticked), Build diffuse DXT1 + MipMap,
+  brightness 0, contrast 0, gamma 1.00; Build normal DXT5 + MipMap + Raise steepness; Bake normal-maps and Bake
+  specular on; vertex colour intensity 1.00; default size diffuse 4, normal 4; Height maps off.
+  Output into a new mod `TTW VR LOD - Terrain` (its `meshes` and `textures`), empty the output folder.
+- Run 2, objects and trees (Terrain LOD off): Objects LOD on, Build atlas, atlas 8192 x 8192, max texture size 2048,
+  UV range 1.0, alpha threshold 128, compression diffuse DXT5, normal DXT5, Keep specular on (spec BC5), no vertex
+  colours off, no tangents off, allow double sided off. Trees LOD on, LOD brightness 0, diffuse DXT5, Generate as
+  objects LOD off, Normal off. Occlusion off. Output into a new mod `TTW VR LOD - Objects`.
+- Both output mods go at the very TOP of Mod Organizer's order (win over everything).
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 01:xx: the 22 LOD resource mods installed and ordered (section 6b), xLODGen 132 set up, the guide's
+  generation settings written down; High Priority Core unticked for the generation run. Begin Again 6.1.0's list file
+  being fetched into the kit to compare.
 
 - 2026-12-08 01:xx: far view (LOD) planned, section 6b: TTWVR read (settings only, no LOD files), recipe = VNV LOD guide
   + its TTW changes, minus the original-tree packs. Downloads asked of Tefa.
