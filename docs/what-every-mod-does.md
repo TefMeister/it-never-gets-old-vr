@@ -1,5 +1,7 @@
 # It Never Gets Old VR: what every mod does
 
+**Checked 2026-12-08 against Begin Again 6.1.0's own Wabbajack file** (the list ours was forked from): of the 606 linked rows, 592 link exactly the Nexus page Begin Again downloads that mod from. 11 could not be compared by name: our renamed copies of Begin Again's own packs ("It Never Gets Old VR ..." = "Begin Again ...", Nexus 79547), four armor entries Begin Again lists without files, and Nail Gun Retexture (rebuilt by patches). The other 3 (PipBoyOn Node Fixes, Grenade Launcher - 3rd person bug fix, Shishkebab HD Retextures) are not downloaded by Begin Again at all: Wabbajack rebuilds them by patching game or other files, so it has no page to compare; our links are the mods' own pages. Five rows that had no link got the source Begin Again uses (FNV4GB, MCM, Vanilla UI Plus, Lucky 38 Mojave View LOD plugin, TTW Missing Load Screens); the rest are tools (GECK) or the list's own merges and configs. `[verified-numerically 2026-12-08]`
+
 One plain line per mod, in Mod Organizer's order, written 2026-12-06 from each mod's own Nexus page. **Rung** = the first VR test step (rung) that switches the mod on: 1 = TTW + the VR mod + the bare essentials, 8c = the whole list. "off in VR" = on in the flat list, kept off in VR on purpose.
 
 621 mods from the list itself, plus TTWVR and our own add-ons.
@@ -36,7 +38,7 @@ Our add-ons that are only in test profiles so far (not yet in the rungs):
 | # | Mod | Rung | What it does |
 | --- | --- | --- | --- |
 | 2 | [NVSE](https://www.nexusmods.com/newvegas/mods/67883) | 1 | The script extender: lets mods do far more than the game allows. Almost everything below needs it. |
-| 3 | FNV4GB | 1 | Lets the game use more than 2 GB of memory, so a big list does not run out and crash. |
+| 3 | [FNV4GB](https://www.nexusmods.com/newvegas/mods/62552) | 1 | Lets the game use more than 2 GB of memory, so a big list does not run out and crash. |
 | 4 | [AnhNVSE](https://www.nexusmods.com/newvegas/mods/74012) | 1 | Adds extra scripting commands other mods use. |
 | 5 | [Climate Control NVSE](https://www.nexusmods.com/newvegas/mods/77205) | 2 | Fixes weather not changing while indoors; tools for weather mods. |
 | 6 | [Shader Loader - NVSE](https://www.nexusmods.com/newvegas/mods/87814) | 2 | Loads replacement shaders (the little programs that draw light and surfaces) for other mods. |
@@ -53,7 +55,7 @@ Our add-ons that are only in test profiles so far (not yet in the rungs):
 | 17 | [ShowOff NVSE Plugin](https://www.nexusmods.com/newvegas/mods/72541) | 1 | Extra scripting commands and small engine tweaks. |
 | 18 | [ShowOff NVSE Plugin INI](https://www.nexusmods.com/newvegas/mods/72541) | 1 | The settings file for the one above. |
 | 19 | [UIO - User Interface Organizer](https://www.nexusmods.com/newvegas/mods/57174) | 1 | Keeps all the extra screen widgets from different mods working together. |
-| 20 | MCM | 2 | Mod Configuration Menu: a settings page in the pause menu for every mod. |
+| 20 | [MCM](https://www.nexusmods.com/newvegas/mods/42507) | 2 | Mod Configuration Menu: a settings page in the pause menu for every mod. |
 | 21 | [MCM Extender](https://www.nexusmods.com/newvegas/mods/93642) | 2 | Makes the settings pages above richer and easier to use. |
 | 22 | [lStewieAl's Tweaks and Engine Fixes](https://www.nexusmods.com/newvegas/mods/66347) | 1 | A huge pack of engine fixes and comfort tweaks, each switchable in a settings file. (Our crash fix switches one of its options off.) |
 | 23 | [lStewieAl's Engine Optimizations](https://www.nexusmods.com/newvegas/mods/80993) | 1 | Rewrites over a thousand engine parts to run faster and load and save quicker. |
@@ -128,7 +130,7 @@ Our add-ons that are only in test profiles so far (not yet in the rungs):
 | 82 | [Faster Start Menu](https://www.nexusmods.com/newvegas/mods/67811) | 5 | Main menu appears 2 seconds sooner. |
 | 83 | [MAPMO - Main and Pause Menus Overhaul](https://www.nexusmods.com/newvegas/mods/74365) | 5 | Main and pause menu overhaul (fonts, layout, options). Our menu look builds on it. |
 | 84 | [Basic Console Autocomplete](https://www.nexusmods.com/newvegas/mods/82098) | 5 | Tab-complete in the console. |
-| 85 | Vanilla UI Plus (New Vegas) | 5 | Cleaner, readable menus and Pip-Boy screens (the base the other menu mods build on). |
+| 85 | [Vanilla UI Plus (New Vegas)](https://github.com/Qolore7/the-sands/releases) | 5 | Cleaner, readable menus and Pip-Boy screens (the base the other menu mods build on). |
 | 86 | [Vanilla UI Plus - Max Carry Weight Patch](https://www.nexusmods.com/newvegas/mods/74798) | 5 | Shows max carry weight in the menus above. |
 | 87 | [VUIPlus - Dialog Background Add-on](https://www.nexusmods.com/newvegas/mods/85804) | 5 | A dark backing behind dialogue text. |
 | 88 | [UI Improvements](https://www.nexusmods.com/newvegas/mods/96240) | 5 | Menu comfort: more detail on stats, sorting, small conveniences. |
@@ -172,7 +174,7 @@ Our add-ons that are only in test profiles so far (not yet in the rungs):
 | 126 | [Pop-Up Message Icons](https://www.nexusmods.com/newvegas/mods/76516) | 5 | Redrawn Vault Boy pop-up heads. |
 | 127 | [Vanilla Loading Screens HD](https://www.nexusmods.com/newvegas/mods/63222) | 5 | Sharper loading-screen pictures. |
 | 128 | [TTW Consistent Loading Screens (New Vegas Edition)](https://www.nexusmods.com/newvegas/mods/94850) | 5 | Matching loading screens for the Fallout 3 side. |
-| 129 | TTW Missing Load Screens | 5 | Loading screens Tale of Two Wastelands was missing. |
+| 129 | [TTW Missing Load Screens](https://www.nexusmods.com/newvegas/mods/63222) | 5 | Loading screens Tale of Two Wastelands was missing. |
 | 130 | [High Resolution Screens](https://www.nexusmods.com/newvegas/mods/77989) | 5 | Pip-Boy, terminals and character screens drawn at full screen sharpness instead of 1280x720. |
 | 131 | [High Res Local Maps](https://www.nexusmods.com/newvegas/mods/77963) | 5 | Sharper local maps. |
 | 132 | It Never Gets Old VR Main Menu | 5 | The list's own main-menu picture and look (the list author's, renamed to our list's name). |
@@ -739,4 +741,4 @@ Our add-ons that are only in test profiles so far (not yet in the rungs):
 | 618 | [High Priority Core](https://www.nexusmods.com/newvegas/mods/88898) | off | Tool only, used when building the far view; stays off. |
 | 619 | [High Priority Trees - Vanilla](https://www.nexusmods.com/newvegas/mods/88898) | off | Tool only, stays off. |
 | 620 | [High Priority LOD - TTW](https://www.nexusmods.com/newvegas/mods/88898) | off | Tool only, stays off. |
-| 621 | Lucky 38 Mojave View LOD plugin | off | Tool only, stays off. |
+| 621 | [Lucky 38 Mojave View LOD plugin](https://www.nexusmods.com/newvegas/mods/96444) | off | Tool only, stays off. |
