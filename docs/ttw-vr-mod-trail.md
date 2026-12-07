@@ -223,6 +223,20 @@ Plugins that stay on (end of the load order): TTW Fallout 3 LOD.esp, VNV LOD Plu
 HighPriorityLOD_TTW.esp. The guide's INI lines ([TerrainManager] fBlockLoadDistanceLow=30000, fBlockLoadDistance=130000;
 [SpeedTree] bForceFullLOD=1): TTWVR sets fBlockLoadDistanceLow itself from its menu, so which wins is to be seen.
 
+**Begin Again 6.1.0 compared (2026-12-08).** Its Wabbajack file (713,811,597 bytes, from Wabbajack's public catalogue,
+`authored-files.wabbajack.org`) is kept in the kit: `D:\TTW VR install kit\Begin Again 6.1.0\Begin Again.wabbajack`.
+885 downloads, 638 mod folders, 619 on in its profile. SpringHeelJon's own pieces: from his Nexus page (newvegas 79547)
+"Begin Again Configs" (7 MB, INI settings for many mods), "Begin Again Object LOD" (1.5 GB) and "Begin Again Terrain LOD"
+(0.3 GB); built inside the list: Worldspace Merge, Armor Merge, Weapon Configs, Conflict Resolution Patch, "BA Weathers".
+- **His ready-made far view does not fit ours:** it was generated for his trees (Desolation Flora, Wasted Pines,
+  Nuclear Trees and their patches, palm tree mods) and his Worldspace Merge; we use Vurt's WFO and the Forested Edition
+  and no merge. So we generate our own, as planned. His list uses no NMC pack.
+- **LOD resources he has that we do not:** Wasted LOD - Cliffs of Mojave (83316), Red Rocket - LOD Improved (88762),
+  Wasted Return of LOD TTW (90147: Megaton and Paradise Falls show the world outside); worth adding before generating.
+  Not taken: LOD Flicker Fix (smudges in VR, FO-001), Decent LOD Kit -- Skylines patch (needs Mojave Skylines).
+- He also uses Nut Water Overhaul (as we now do) and Weathers Revised (his BA Weathers builds on it).
+- Using any of his own files in our Wabbajack list needs his permission.
+
 **Installed 2026-12-08** (all 22 resource mods, from Tefa's downloads, by a script that picks each archive's real root
 and hides the guide's plugins as `.mohidden`; versions and IDs are in each mod's meta.ini): under separator `LOD`, in
 the guide's order, BELOW `World look` (Vurt's WFO, the Forested Edition, Nut Water: their own far trees must win over
