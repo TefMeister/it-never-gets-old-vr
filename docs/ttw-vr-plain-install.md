@@ -25,6 +25,14 @@ Done from nothing after the morning's clean-up, following KUPOkinz's Discord ins
   off, Console Paste, Improved Console, Crash Logger, Mod Limit Fix, UIO, kNVSE, ActorCause, VATS Lag Fix, Fast Weapon
   Lag Fix, Engine Optimizations, Stewie INI, Stewie, NVTF INI, NVTF, ShowOff INI, ShowOff, JohnnyGuitar preset,
   JohnnyGuitar, JIP INI, JIP, TTW NVSE, [Utilities], YUP TTW, Tale of Two Wastelands.
+- Added later the same evening (Tefa's downloads, copies in the kit): TTW DC Flora Overhaul - Forested Edition 3.3.1
+  (Nexus 71839, `Flora Overhaul.esp`) above Vurt's Wasteland Flora Overhaul 3.85 (Nexus 39856, `Vurt's WFO.esm`; its
+  optional `WFO-OtherModsCloseLODFix.esp` left off), both just above YUP TTW; plugins last in the load order. Profile
+  files backed up as `*.bak-2026-12-07-flora`. Not started yet `[inferred-static]`.
+- The "Fallout VR - Lanes" window has its own terminal profile (same name; Tefa 2026-12-07): the green monitor look,
+  but Tefa's messages yellow, added lines green, removed lines red, purple and white as real colours (scheme
+  `RobCo Fallout VR`, shader copy `fallout-vr-lanes-still.hlsl` in Windows Terminal's LocalState folder; settings backed
+  up as `settings.json.bak-2026-12-07-fallout-window`). Other Claude windows are unchanged.
 
 ## What it is made of
 
