@@ -275,6 +275,9 @@ right-click the worldspace list > Select All.
 
 ## 7. Change log (newest first; one line per change, the same session)
 
+- 2026-12-08 ~02:00: first headset look at everything so far: Tefa, *"it looks and plays amazing"* `[reported, n=1]`.
+  From here: one mod or feature at a time, each tried and written down before the next (Tefa).
+
 - 2026-12-08 01:xx: the desktop shortcut "TTW VR - Mod Organizer" wears our own icon: I N G O in yellow, orange, red,
   blue (Tefa), Racing Sans One, made by `tools/icon/make_ingo_icon.py`; copy at `C:/Modlists/TTW VR/ingo.ico`.
 
