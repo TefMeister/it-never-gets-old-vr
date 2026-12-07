@@ -101,7 +101,7 @@ enough. The `.vso` files are not copied (Vanilla Plus Tonemapper's own are used)
 ⚠️ These three files are changed copies of Vanilla Plus Tonemapper's: fine for us, but sharing them needs its author's
 permission or a patcher that changes the user's own copy (board row FO-020).
 
-**Bridge - water fades into the far look** (needs `bAllow30Shaders=1`, section 4):
+**Bridge - water fades into the far look** (needs Shader Loader):
 ```
 python tools/water_blend.py --unpack "C:/Steam/steamapps/common/Fallout New Vegas/Data/Shaders/shaderpackage019.sdp" <temp>/game-water
 python tools/water_blend.py <temp>/game-water "C:/Modlists/TTW VR/mods/Bridge - water fades into the far look/Shaders/Loose"
@@ -110,8 +110,10 @@ python tools/water_seam.py  <temp>/game-water "C:/Modlists/TTW VR/mods/Bridge - 
 Result: 30 changed near-water pixel shaders (`WATER000-032.pso` except 011, 016, 028, which lack what the far look
 needs and stay the game's own; 033/034 are the far water itself; 036/037 are not lake water) plus `WATER000.vso` (the
 far water's tiles grown 64 units on all sides to close the crack). Settings: fade from 5120 to 8192 units; only the
-Capital Wasteland's own water types fade. Package **019** must be used: it is the ps_3_0 set the game runs with
-`bAllow30Shaders=1`; package 013 (what the game picked without it) is the older ps_2_x set the tools cannot change.
+Capital Wasteland's own water types fade. Package **019** must be used as the source: it is the ps_3_0 set the tools can change; package 013 is ps_2_x, which
+they cannot. The GAME itself runs package 13 on this PC's card (RendererInfo.txt: RenderPath BSSM_SV_2_A, Shader
+Package 13, also with `bAllow30Shaders=1`, 2026-12-08 00:10) and Shader Loader loads our ps_3_0 files over it: the
+same mix the old list ran when the water fix was verified live (2026-11-20).
 Background: `modding-notes/2026-11-20b-the-water-line-cured.md`. Never commit the unpacked game shaders.
 
 **3b. NMC Texture Pack for TTW (TTW's own recipe, run with TTW's installer)**
@@ -139,7 +141,7 @@ Files in `C:\Modlists\TTW VR\profiles\TTW VR\`. Scripts: `tools/ttw_vr_profile_i
 | falloutcustom.ini | Best of Times' whole block (Audio, BackgroundLoad, Controls, Display, General, Grass, Water, BlurShaderHDR, BlurShader, PipBoy) | as in `tools/ttw_vr_profile_inis.py` | Best of Times' guide; includes `bUseBlurShader=0` (no screen blur, our VR rule) |
 | fallout.ini + falloutprefs.ini | `[General] SLocalSavePath` | `Saves\TTW VR\` | own save folder, apart from any other setup |
 | fallout.ini + falloutprefs.ini | `[Audio] fDefaultMusicVolume`, `fMainMenuMusicVolume` | 0 | music off (standing rule) |
-| fallout.ini + falloutprefs.ini | `[Display] bAllow30Shaders` | **1** (was 0) | 2026-12-07: makes the game use shader package 19 (ps_3_0), which our water fix and the tonemapper are built for. Backups `*.bak-2026-12-07-sm3`. `Documents\My Games\FalloutNV\RendererInfo.txt` should read `Shader Package : 19` after the next start (it read 13). |
+| fallout.ini + falloutprefs.ini | `[Display] bAllow30Shaders` | 0 (as the game and Begin Again have it) | Set to 1 on 2026-12-07 in the belief the water fix needed it; the 00:10 start on 2026-12-08 showed the game still picks shader package 13 on this card with it on, so it does nothing here: back to 0 on 2026-12-08. |
 
 Mod Organizer: `ModOrganizer.ini` selected profile = `TTW VR`. Earlier profile files backed up as
 `*.bak-2026-12-07-flora` before the flora mods went in.
@@ -172,8 +174,7 @@ Every other mod is plugins and files only (no .esp/.esm).
 6. Build our own four mods (section 3) into `mods\`.
 7. Put the mods in the section 2 order. ⚠️ Mod Organizer's left pane shows it UPSIDE DOWN compared with the table:
    there the LOWEST mod wins, so the table's #1 goes at the bottom of the left pane and #32 at the top. Tick all. In the right pane (Plugins) tick the plugins and match section 5.
-8. Run `python tools/ttw_vr_profile_inis.py`, then set `bAllow30Shaders=1` in the profile's fallout.ini and
-   falloutprefs.ini (section 4).
+8. Run `python tools/ttw_vr_profile_inis.py` (section 4).
 9. Quest 3: Virtual Desktop, Streaming settings > Forward Tracking Data on. Stand up straight, open Virtual Desktop,
    start the game from Mod Organizer (`nvse_loader` is not needed with the 4GB patch). In game: both arms out, hold
    both triggers until it buzzes (height). Controls: `docs/ttwvr-controls.md`.
@@ -271,6 +272,10 @@ right-click the worldspace list > Select All.
 - Both output mods go at the very TOP of Mod Organizer's order (win over everything).
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 01:xx: CORRECTION: `bAllow30Shaders` back to 0 (it changed nothing: the game picks package 13 on this card
+  either way). New mod `Bridge - TTWVR settings` above TTWVR: a copy of TTWVR.ini, so the in-game VR Settings write
+  into OUR file and TTWVR stays exactly as downloaded (checked: all 802 of its files identical to the zip).
 
 - 2026-12-08 01:xx: the 22 LOD resource mods installed and ordered (section 6b), xLODGen 132 set up, the guide's
   generation settings written down; High Priority Core unticked for the generation run. Begin Again 6.1.0's list file

@@ -36,10 +36,8 @@ Done from nothing after the morning's clean-up, following KUPOkinz's Discord ins
   (`tools/dither_pso.py` at 2.5 on the tonemapper's three ISHDRBLENDINSHADER*.pso) and `Bridge - water fades into the
   far look` (`tools/water_blend.py` on the game's `shaderpackage019.sdp`: 30 near-water shaders, plus
   `tools/water_seam.py`'s WATER000.vso grown 64). Order, top wins: menu picture, smooth sky, water fade, tonemapper,
-  Shader Loader, TTWVR ... **Needed for it: `bAllow30Shaders=1`** in the profile's fallout.ini and falloutprefs.ini
-  (was 0, so the game ran the old shader package 13, ps_2_x, which the tools cannot change and which would not
-  match the tonemapper's ps_3_0 files; backups `*.bak-2026-12-07-sm3`). Not started yet `[inferred-static]`;
-  RendererInfo.txt should say Shader Package 19 after the next launch.
+  Shader Loader, TTWVR ... (`bAllow30Shaders=1` was set here too, wrongly thought needed; back to 0 on 2026-12-08:
+  the game runs shader package 13 on this card either way and Shader Loader puts our files over it. See the trail.)
 - The "Fallout VR - Lanes" window has its own terminal profile (same name; Tefa 2026-12-07): the green monitor look,
   but Tefa's messages yellow, added lines green, removed lines red, purple and white as real colours (scheme
   `RobCo Fallout VR`, shader copy `fallout-vr-lanes-still.hlsl` in Windows Terminal's LocalState folder; settings backed
