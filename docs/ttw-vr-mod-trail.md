@@ -180,8 +180,57 @@ Every other mod is plugins and files only (no .esp/.esm).
 10. If it crashes: `CrashLogger.log` and `nvse.log` in the game folder; Stewie's and NVTF's settings boxes mean their
     INI mod (rows 18, 20) is missing.
 
+## 6b. The far view (LOD): BEING BUILT (started 2026-12-08, Tefa: *"please do the far horizon work ... something that
+can be made into a separate mod/folder that overwrites his files once we pack all what we are doing here into a
+wabbajack modlist"*)
+
+**What TTWVR already does** (read from its plugin, December release): no far-view models or textures of its own.
+Its "LOD work" is distance settings in its VR Settings menu, applied while the game runs (Object Fade 15, Actor Fade
+15, Item Fade 15, Grass Fade 11, Tree LOD Fade 40 = `fTreeLoadDistance`, Object LOD Fade 50 = `fBlockLoadDistanceLow`,
+Land Quality 150 = `fSplitDistanceMult`, a Terrain LOD switch), and its ray tracing reads the distant land the game
+draws. So our generated far view clashes with none of his files; his menu decides how far out it shows.
+`[inferred-static]` from the plugin's own text; to see in the game.
+
+**The recipe:** the Viva New Vegas LOD guide (vivanewvegas.moddinglinked.com/lod.html; Best of Times' FAQ points to
+it), with its "If you are using Tale of Two Wastelands" changes. Read 2026-12-08; its exact per-level numbers are
+pictures on that page, to be copied by hand.
+
+**Shaped for the Wabbajack list:** all of it under one separator `LOD`: the downloaded resource mods (Wabbajack fetches
+them from Nexus) and our two generated outputs as separate mods, `TTW VR LOD - Terrain` and `TTW VR LOD - Objects`,
+at the very top of the order (they must win over everything, NMC included, or the far view breaks). Our outputs are
+the only generated files; Wabbajack carries them inside the list.
+
+Downloads (Nexus newvegas IDs; "hide" = untick that plugin, do not delete):
+- Runtime: LOD Fixes and Improvements - NVSE (84171), main file + its INI file.
+- Resources, in this order: Much Needed LOD (64805; hide MuchNeededLOD.esp and its `meshes\effects`), Much Needed LOD
+  fixed rocks color (81524), LOD Additions and Improvements (61206; hide tmzLODadditions.esp), FNV LOD Supplementation
+  (72099; + optional Overpasses), TCM's LOD Overhaul (70155), More LODs Additions and fixes (81751), Curated Rock LOD
+  (97376), Different LOD mods little tweaks and additions (81981), LODIFY (84165; + optional "FNV Wall_SoGB Editon";
+  hide TTWLods.esp and LODIFY_FNV.esp), Decent LOD Kit (88979; hide its esp), TTW Fallout 3 LOD (90327; keep its esp),
+  Physically Based LOD (93393), Nuclear LOD (88902; "Nuclear Core" only), VNV LOD Guide Plugins Merge (79358), High
+  Priority LOD (88898; "High Priority Core - without NVMIM" + "High Priority LOD - TTW").
+- TTW additions: Wasted LOD - Cliffs of DC (79734), Sqeps Random TTW LOD Hub - RubbleBlockade LOD Fixed (94042).
+  FNVLODGen Resources (58562) NOT used with TTW.
+- **Left out on purpose:** the guide's tree packs for the ORIGINAL trees ("Nuclear Trees - Vanilla", "High Priority
+  Trees - Vanilla", TreeLOD_Vanilla.esp): our two flora mods carry their own far-view trees (Vurt's WFO archive has a
+  `lodgen` folder and about 180 `_lod` textures; the Forested Edition has 9 `_lod.nif` tree models)
+  `[inferred-static]`, and the vanilla packs would put the original trees back in the distance. LOD Flicker Fix: it
+  smudged the far view in VR (FO-001).
+- Tool: xLODGen (sheson, the stepmodifications.org forum topic "xLODGen - Terrain LOD beta ... for FNV, FO3 ...";
+  at least version 130). NOT the old FNVLODGen from Nexus (the guide: out of date, broken tree LOD).
+
+Plugins that stay on (end of the load order): TTW Fallout 3 LOD.esp, VNV LOD Plugins.esp, HighPriorityLOD.esp,
+HighPriorityLOD_TTW.esp. The guide's INI lines ([TerrainManager] fBlockLoadDistanceLow=30000, fBlockLoadDistance=130000;
+[SpeedTree] bForceFullLOD=1): TTWVR sets fBlockLoadDistanceLow itself from its menu, so which wins is to be seen.
+
+Generation (no game running): terrain first, then objects + trees, all worldspaces; "High Priority Core" unticked while
+generating (the guide); output to an empty folder outside the game, then moved into the two output mods. Steps and the
+numbers used go here once done.
+
 ## 7. Change log (newest first; one line per change, the same session)
 
+- 2026-12-08 01:xx: far view (LOD) planned, section 6b: TTWVR read (settings only, no LOD files), recipe = VNV LOD guide
+  + its TTW changes, minus the original-tree packs. Downloads asked of Tefa.
 - 2026-12-08 00:4x: NMC Texture Pack (archives dated 00:33) for TTW built by Tefa with TTW's installer (section 3b), ticked, placed above
   YUP TTW. On file clashes the flora mods win (Forested Edition is loose files; Vurt's WFO archive loads after TTW's
   name). The work folder `C:\Modlists\_nmc-work` (unpacked packs, about 10 GB) can go once the game is tested.
