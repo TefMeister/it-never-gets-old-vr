@@ -275,6 +275,9 @@ right-click the worldspace list > Select All.
 
 ## 7. Change log (newest first; one line per change, the same session)
 
+- 2026-12-08 01:xx: the desktop shortcut "TTW VR - Mod Organizer" wears our own icon: I N G O in yellow, orange, red,
+  blue (Tefa), Racing Sans One, made by `tools/icon/make_ingo_icon.py`; copy at `C:/Modlists/TTW VR/ingo.ico`.
+
 - 2026-12-08 01:xx: PROJECT BACK IN WORK (Tefa unpaused it). Three more LOD resources from Begin Again's list added
   (Cliffs of Mojave, Red Rocket LOD, Wasted Return of LOD TTW).
 
