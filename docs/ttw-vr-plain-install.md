@@ -9,6 +9,23 @@ instructions if we ever need to reinstall it all"*. This is the plain setup: Tal
 nothing has to be found on the web again unless a newer version is wanted. KUPOkinz's own guide is in it as
 `stepbystepTTRinstallguide.txt` (his weapon guide as `TTWVR Setting Up Custom Weapons.md`); the steps here follow it.
 
+## 2026-12-07 evening: the reinstall with the newer TTWVR (this is now the current setup)
+
+Done from nothing after the morning's clean-up, following KUPOkinz's Discord install guide: Best of Times
+(thebestoftimes.moddinglinked.com) exactly, up to its Performance Guide link, then TTWVR. Differences from the list below:
+- Mods are exactly Best of Times' Essentials list (no OneTweak, Controller Support, SUP or AnhNVSE this time); YUP TTW
+  13.9.1 from mod.pub; TTW 3.4 is still the current installer (YUP's file names 3.4.0).
+- xNVSE 6.4.9 copied straight into the New Vegas folder and the 4GB Patcher run there (Best of Times' way; Root Builder
+  is in Mod Organizer's plugins but unused). The original exe is kept beside it as `FalloutNV_backup.exe`.
+- TTWVR is KUPOkinz's December release (`TTWVR.zip`, files dated 2026-12-01).
+- Profile `TTW VR`: Best of Times' FalloutCustom.ini block, saves in `Saves\TTW VR\`, music and main menu music 0.
+- Desktop: "TTW VR - Mod Organizer" (start the game here) and "Fallout VR - Lanes" (a still Claude window for questions
+  in the headset; it reads `docs/ttwvr-controls.md`).
+- The unpack + mod order was done by a script (Mod Organizer's order, top wins): picture, TTWVR, Stewie grabbed weight
+  off, Console Paste, Improved Console, Crash Logger, Mod Limit Fix, UIO, kNVSE, ActorCause, VATS Lag Fix, Fast Weapon
+  Lag Fix, Engine Optimizations, Stewie INI, Stewie, NVTF INI, NVTF, ShowOff INI, ShowOff, JohnnyGuitar preset,
+  JohnnyGuitar, JIP INI, JIP, TTW NVSE, [Utilities], YUP TTW, Tale of Two Wastelands.
+
 ## What it is made of
 
 | Part | Where it comes from | Kit file |
