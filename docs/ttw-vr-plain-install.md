@@ -29,6 +29,15 @@ Done from nothing after the morning's clean-up, following KUPOkinz's Discord ins
   (Nexus 71839, `Flora Overhaul.esp`) above Vurt's Wasteland Flora Overhaul 3.85 (Nexus 39856, `Vurt's WFO.esm`; its
   optional `WFO-OtherModsCloseLODFix.esp` left off), both just above YUP TTW; plugins last in the load order. Profile
   files backed up as `*.bak-2026-12-07-flora`. Not started yet `[inferred-static]`.
+- Sky rings and water line fixes rebuilt for this setup (same night): Shader Loader - NVSE 1.4 (Nexus 87814) and
+  Vanilla Plus Tonemapper 1.1.2 (Nexus 91500) from Tefa's downloads, plus our own `Bridge - smooth sky`
+  (`tools/dither_pso.py` at 2.5 on the tonemapper's three ISHDRBLENDINSHADER*.pso) and `Bridge - water fades into the
+  far look` (`tools/water_blend.py` on the game's `shaderpackage019.sdp`: 30 near-water shaders, plus
+  `tools/water_seam.py`'s WATER000.vso grown 64). Order, top wins: menu picture, smooth sky, water fade, tonemapper,
+  Shader Loader, TTWVR ... **Needed for it: `bAllow30Shaders=1`** in the profile's fallout.ini and falloutprefs.ini
+  (was 0, so the game ran the old shader package 13, ps_2_x, which the tools cannot change and which would not
+  match the tonemapper's ps_3_0 files; backups `*.bak-2026-12-07-sm3`). Not started yet `[inferred-static]`;
+  RendererInfo.txt should say Shader Package 19 after the next launch.
 - The "Fallout VR - Lanes" window has its own terminal profile (same name; Tefa 2026-12-07): the green monitor look,
   but Tefa's messages yellow, added lines green, removed lines red, purple and white as real colours (scheme
   `RobCo Fallout VR`, shader copy `fallout-vr-lanes-still.hlsl` in Windows Terminal's LocalState folder; settings backed
