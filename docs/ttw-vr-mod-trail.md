@@ -67,10 +67,12 @@ they arrived during the evening's install; which step put them there is not reco
 | 27 | JIP LN NVSE Plugin | The big script-command pack most mods need | 57.30 | nexusmods.com/newvegas/mods/58277 | `JIP LN NVSE Plugin-58277-57-30-1716662080.7z` (729bfc143bc239c3) | As is: `nvse\plugins\jip_nvse.dll`. |
 | 28 | TTW NVSE | TTW's own helper plugin (ROOGNVSE) | 3.3.3b | nexusmods.com/newvegas/mods/77415 | `ROOGNVSE-77415-3-3-3b-1736213734.7z` (87a32a94a61d330e) | As is: `nvse\plugins\ttw_nvse.dll`, `TTW.ini`. |
 | - | Utilities_separator | a separator, no files | | | | |
-| 29 | TTW DC Flora Overhaul - Forested Edition | Capital Wasteland trees and plants (forested) | Nexus file 1.7 (the folder inside is named 3.3.1) | nexusmods.com/newvegas/mods/71839 | `TTW DC Flora Overhaul Forested Edition-71839-1-7-1670180801.zip` (996168a754c95fc4) | Use what is INSIDE the top folder `TTW DC Flora Overhaul - Forested Edition 3.3.1\` (`Flora Overhaul.esp`, `meshes`, `textures`). Above WFO so its files win. Plugin: `Flora Overhaul.esp`. |
-| 30 | Wasteland Flora Overhaul | Vurt's WFO: Mojave trees and plants | 3.85 | nexusmods.com/newvegas/mods/39856 | `Wasteland Flora Overhaul 3.85 39856 3.85 2026-10-23T16-51Z v2JwzjWE.zip` (eb7d0f6ee237b33a) | Use what is INSIDE the top folder `Wasteland Flora Overhaul 3.85\`. Plugin: `Vurt's WFO.esm`. Its optional `WFO-OtherModsCloseLODFix.esp` is NOT in the load order (only for other mods' trees). `Vurt's WFO.override` is an empty marker that makes its archive win; leave it. |
-| 31 | YUP TTW | The unofficial bug-fix patch, TTW version | 13.9.1 | mod.pub (TTW's own site, next to the TTW installer) | `YUPTTW 13.9.1-133-3.4.0-2026.05.09-[mod.pub].7z` (c9275a192e1fc1cc) | As is. Plugin: `YUPTTW.esm`. |
-| 32 | Tale of Two Wastelands | TTW itself (the installer's output) | 3.4 | section 1 | section 1 | The installer writes straight into this mod folder. |
+| 29 | Nut Water Overhaul | Clearer, more natural water colours and a new Potomac water texture (Capital Wasteland and Mojave waters) | 1.0.2 | nexusmods.com/newvegas/mods/75995 | `Nut Water Overhaul-75995-1-0-2-1649456990.rar` (25d475b001d94b6d) | A FOMOD with three choices; we took **Scriptrunner** (needs JohnnyGuitar + JIP, both in): files `nvse\plugins\scripts\gl_Nut_Water.txt` (sets water values by name at start) and `textures\water\wastelandwaterpotomac.dds`. NOT the "Plugin" choice: its `NutWater.esp` replaces whole water records with New Vegas-only data and can undo what TTW sets on them. ⚠️ It changes the Potomac's colours, and our water fade recognises the Capital Wasteland's water by its colour (`water_blend.py` SETTINGS fade_types, far_*): if the water line is back, untick this to tell which is at fault; keeping both means measuring the water again with the game running and rebuilding the fade. |
+| 30 | TTW DC Flora Overhaul - Forested Edition | Capital Wasteland trees and plants (forested) | Nexus file 1.7 (the folder inside is named 3.3.1) | nexusmods.com/newvegas/mods/71839 | `TTW DC Flora Overhaul Forested Edition-71839-1-7-1670180801.zip` (996168a754c95fc4) | Use what is INSIDE the top folder `TTW DC Flora Overhaul - Forested Edition 3.3.1\` (`Flora Overhaul.esp`, `meshes`, `textures`). Above WFO so its files win. Plugin: `Flora Overhaul.esp`. |
+| 31 | Wasteland Flora Overhaul | Vurt's WFO: Mojave trees and plants | 3.85 | nexusmods.com/newvegas/mods/39856 | `Wasteland Flora Overhaul 3.85 39856 3.85 2026-10-23T16-51Z v2JwzjWE.zip` (eb7d0f6ee237b33a) | Use what is INSIDE the top folder `Wasteland Flora Overhaul 3.85\`. Plugin: `Vurt's WFO.esm`. Its optional `WFO-OtherModsCloseLODFix.esp` is NOT in the load order (only for other mods' trees). `Vurt's WFO.override` is an empty marker that makes its archive win; leave it. |
+| (32) | NMC Texture Pack for TTW | **PLANNED, being built:** NMC's Fallout 3 and New Vegas texture packs combined for TTW by TTW's own recipe | FO3 pack LARGE 1.0 + NV pack MEDIUM 1.0 (Parts 1 and 2) + NV "Patch for ALL Sized packs" 1.1 + TTW NMC installer package 1.0 | Fallout 3 Nexus 12056 (FO3 pack); nexusmods.com/newvegas/mods/43135 (NV pack and patch); nexusmods.com/newvegas/mods/67918 (TTW package) | `NMCs Texture Pack LARGE Pack SINGLE FILE FOR NMM -12056-1-0.7z` (c144127a3cc8833f), `NMCs Textures NV MEDIUM Pack Part 1 of 2 FOR NMM-43135-1-0.7z` (6771d3b12f418b41), `NMCs Textures NV MEDIUM Pack Part 2 of 2 FOR NMM -43135-1-0.7z` (9fc10d50d8160a91), `NMC New Vegas Patch for ALL Sized packs-43135-1-1-1566493738.7z` (4d2f252eb219da63), `TTW NMC Intaller Package-67918-1-0-1574596106.7z` (41063f55c0da8b77) | See section 3b. Below the flora mods (their ground textures win), above YUP TTW. |
+| 32 | YUP TTW | The unofficial bug-fix patch, TTW version | 13.9.1 | mod.pub (TTW's own site, next to the TTW installer) | `YUPTTW 13.9.1-133-3.4.0-2026.05.09-[mod.pub].7z` (c9275a192e1fc1cc) | As is. Plugin: `YUPTTW.esm`. |
+| 33 | Tale of Two Wastelands | TTW itself (the installer's output) | 3.4 | section 1 | section 1 | The installer writes straight into this mod folder. |
 
 ## 3. Our own mods: how each is made
 
@@ -111,6 +113,22 @@ far water's tiles grown 64 units on all sides to close the crack). Settings: fad
 Capital Wasteland's own water types fade. Package **019** must be used: it is the ps_3_0 set the game runs with
 `bAllow30Shaders=1`; package 013 (what the game picked without it) is the older ps_2_x set the tools cannot change.
 Background: `modding-notes/2026-11-20b-the-water-line-cured.md`. Never commit the unpacked game shaders.
+
+**3b. NMC Texture Pack for TTW (TTW's own recipe, run with TTW's installer)**
+
+The package's page asks for the LARGE packs, but its recipe (`TTW NMC.mpi`, unpacked and read 2026-12-08) copies
+2,775 textures and meshes BY NAME (253 from the FO3 pack, 2,522 from the NV pack; sizes are never checked), patches
+two oversized rock LOD textures from data inside the package, and writes four archives
+`TaleOfTwoWastelands - zNMC01-04.bsa` plus their `.override` markers. Checked before running: all 2,775 files are in
+our FO3 LARGE + NV MEDIUM set, and its five start checks pass `[verified-numerically 2026-12-08]`. Needs 9 GB free.
+1. Unpack the FO3 pack; its folder `NMCs Texture Pack (LARGE)` (holds `Textures` only) is the FO3 source.
+2. Unpack NV Part 1 and Part 2 into ONE folder (the contents of their `NMCsTexPack_MEDIUM_Pt_1` / `_Pt_2` folders,
+   Part 2 over Part 1), then the patch's `Data` contents over it: that folder (`Textures` + `meshes`) is the NV source.
+   Our work folder: `C:\Modlists\_nmc-work\` (`raw-fo3\NMCs Texture Pack (LARGE)` and `fnv`).
+3. Put `TTW NMC.mpi` in the TTW installer folder (`C:\TTW install`), start `TTW Install.exe`, pick the NMC package,
+   give the two sources, and as the destination a new Mod Organizer mod folder
+   `C:\Modlists\TTW VR\mods\NMC Texture Pack for TTW`; Install. The installer has no command-line mode: clicked by hand.
+4. Mod Organizer: F5, tick it, place it per section 2.
 
 ## 4. Settings changed (profile `TTW VR`, its own INIs since `LocalSettings=true`)
 
@@ -163,6 +181,10 @@ Every other mod is plugins and files only (no .esp/.esm).
     INI mod (rows 18, 20) is missing.
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 00:4x: Nut Water Overhaul 1.0.2 added (Scriptrunner choice). NMC for TTW prepared (packs unpacked and
+  checked against the recipe; `TTW NMC.mpi` in the installer folder); the installer run is Tefa's. Not started in the
+  game yet.
 
 - 2026-12-07 night: Shader Loader 1.4 and Vanilla Plus Tonemapper 1.1.2 added; our Bridge - smooth sky and Bridge -
   water fades into the far look rebuilt for this setup; `bAllow30Shaders=1`. Not started in the game yet.
