@@ -1,0 +1,172 @@
+# TTW VR: the full trail of what we use and what we changed
+
+Started 2026-12-07 (Tefa: *"please leave a very detailed trail of what we mod and what mods we use - links to nexus or
+wherever else we get them from and detailed install instructions, versions of the mod, super detailed"*).
+
+**This file is the record.** Every mod added, removed, updated or rebuilt, and every setting changed, gets a line here
+in the same session (the change log at the bottom, and the tables kept current). `docs/ttw-vr-plain-install.md` keeps
+the story of how the setup came about; this file is what is in it now and how to make it again.
+
+- **Mod Organizer folder:** `C:\Modlists\TTW VR` (portable Mod Organizer 2.5.2), profile **`TTW VR`**.
+- **Game folder:** `C:\Steam\steamapps\common\Fallout New Vegas` (Steam).
+- **Install kit (every download kept, so nothing has to be found again):** `D:\TTW VR install kit\` and its subfolder
+  `2026-12-07 evening (Best of Times + TTWVR Dec)\`; our own built mods in that subfolder's `our built mods\`.
+- **Guides followed:** Best of Times (thebestoftimes.moddinglinked.com), up to its Performance Guide link, then
+  KUPOkinz's TTWVR guide (TTWVR Discord; a copy is in the kit as `stepbystepTTRinstallguide.txt`).
+- **Fingerprint** = the first 16 characters of the archive's SHA-256, so a fresh download can be checked against ours
+  (`sha256sum <file>` in Git Bash, or `Get-FileHash` in PowerShell).
+
+## 1. Underneath Mod Organizer: the games and the tools
+
+| Piece | Version | Where from | Kit file (fingerprint) | How it goes in |
+| --- | --- | --- | --- | --- |
+| Fallout 3 GOTY | Steam, current | Steam | (Steam) | Install, start once to the main menu, quit. Needed only as TTW's source. |
+| Fallout: New Vegas | Steam, current | Steam | (Steam) | Install, start once to the main menu, quit (writes the My Games INIs). |
+| Tale of Two Wastelands | 3.4 (installer 3.4.0, 2026-06-11) | ttw.gg (links to mod.pub) | `Tale of Two Wastelands 3.4-133-3.4.0-2026.06.11-[mod.pub].7z` (86c540987beb1175) | Unpacked to `C:\TTW install`, run, output (about 18 GB) straight into the Mod Organizer mod folder `Tale of Two Wastelands`. Needs both games installed and started once. |
+| Mod Organizer 2 | 2.5.2 | github.com/ModOrganizer2/modorganizer/releases | `Mod.Organizer-2.5.2.7z` (e6376efd87fd5ddd) | Unpacked to `C:\Modlists\TTW VR`, portable instance, game = TTW, game path = the New Vegas folder. |
+| xNVSE (script extender) | 6.4.9 | github.com/xNVSE/NVSE/releases | `nvse_6_4_9.7z` (81fb0638f87b2c82) | Copied STRAIGHT INTO THE GAME FOLDER (Best of Times' way): `nvse_1_4.dll`, `nvse_editor_1_4.dll`, `nvse_loader.exe`, `nvse_steam_loader.dll` (+ their `.pdb`). Not a Mod Organizer mod. |
+| FNV 4GB Patcher | 1.5 | nexusmods.com/newvegas/mods/62552 | `4GB Patcher-62552-1-5-1618787921.7z` (51655788e8454cb8) | `FNVpatch.exe` copied into the game folder and run once there. It patches `FalloutNV.exe` (lets the game use more than 2 GB) and keeps the original as `FalloutNV_backup.exe`. With it, xNVSE loads by itself when the game starts. |
+| Root Builder (Mod Organizer plugin) | 5.1.1 | Nexus, Kezyma's Root Builder | `rootbuilder.5.1.1.zip` (902f1edf7ccae8fa) | In Mod Organizer's `plugins` folder but **not used** (xNVSE went into the game folder instead). |
+
+Also in the game folder, origin not written down at the time: `atimgpud.dll`, `steam_api.dll` (dated 20:45 that
+evening) and `libvorbis.dll`, `libvorbisfile.dll` (20:53). Steam's own files are dated 20:42. `[inferred-static]`:
+they arrived during the evening's install; which step put them there is not recorded.
+
+## 2. The mods, in Mod Organizer's order (top wins any file clash)
+
+`modlist.txt` lists them the same way (first line = top = wins). "Plugin" = the file that goes in the load order.
+
+| # | Mod Organizer name | What it does | Version | Where from | Kit file (fingerprint) | Install notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | TTW VR main menu picture | **OURS.** Tefa's poster as the main menu background | 2026-12-07 | built, section 3 | `our built mods\` | Must sit above TTW (wins over the picture in `TaleOfTwoWastelands - Textures.bsa`). |
+| 2 | Bridge - smooth sky | **OURS.** Fine grain in the tonemapper so the sky has no rings at dawn and dusk (FO-012) | 2026-12-07 | built, section 3 | `our built mods\` | Must win over Vanilla Plus Tonemapper (same three file names). |
+| 3 | Bridge - water fades into the far look | **OURS.** Near water fades into the far water's look; the crack between them closed (FO-002) | 2026-12-07 | built, section 3 | `our built mods\` | Needs Shader Loader and `bAllow30Shaders=1` (section 4). |
+| 4 | Vanilla Plus Tonemapper | Replaces the game's brightness/colour step (the base our smooth sky is built on) | 1.1.2 | nexusmods.com/newvegas/mods/91500 | `Vanilla Plus Tonemapper-91500-1-1-2-1742872805.7z` (2afb804fad68135f) | Unpack as is: `Shaders\Loose\ISHDRBLENDINSHADER*.pso/.vso` (6 files). Needs Shader Loader. |
+| 5 | Shader Loader - NVSE | Lets the game load loose shader files (`Shaders\Loose`) | 1.4 | nexusmods.com/newvegas/mods/87814 | `Shader Loader - NVSE-87814-1-4-1771548403.7z` (187fa69b67ba7c50) | Unpack as is: `nvse\plugins\Fallout Shader Loader.dll` (+ `.pdb`). |
+| 6 | TTWVR | **KUPOkinz's VR mod** (Tale of Two Realities): the whole VR side, one xNVSE plugin plus its files | December 2026 release (files dated 2026-12-01; Mod Organizer's "1.2" label is left over) | TTWVR Discord (KUPOkinz) | `TTWVR December 2026.zip` (19cbc89f2d70a3c8; the kit's `TTWVR 1.2.zip` is the SAME file) | Laid out as a mod already: unpack as is (`NVSE`, `menus`, `meshes`, `music`, `textures`). Settings: `NVSE\Plugins\TTWVR\TTWVR.ini`, or in game Settings > VR Settings. |
+| 7 | Bridge - Stewie grabbed weight off | **OURS.** One Stewie's Tweaks option off: cures a start crash with TTWVR (FO-003) | 2026-11-14 | this repo, `bridge-mods\` | `our built mods\` | One file, `NVSE\Plugins\Tweaks\INIs\zzBridgeFixes.ini`: `[Tweaks] bEncumbranceIncludesGrabbedItems = 0`. |
+| 8 | Console Paste | Copy and paste in the console | 2.3 | nexusmods.com/newvegas/mods/65906 | `Console Paste-65906-2-3-1705873242.zip` (a54c3bedd5b63a77) | As is: `NVSE\Plugins\nvse_console_clipboard.dll`. |
+| 9 | Improved Console | Better console: history, scrolling | 3 | nexusmods.com/newvegas/mods/70801 | `Improved Console-70801-3-1702935922.7z` (0e465fb4028c14f2) | As is: `nvse\plugins\improved_console.dll`. |
+| 10 | Crash Logger | Writes a readable crash report (`CrashLogger.log` in the game folder) | 5.17a | nexusmods.com/newvegas/mods/82540 | `Crash Logger-82540-5-17a-1773992631.zip` (3bc420b378b37af2) | As is: `nvse\plugins\CrashLogger.dll`. |
+| 11 | Mod Limit Fix | Lifts the open-file limit | 7 | nexusmods.com/newvegas/mods/68714 | `MLF 68714 7 2026-09-04T23-57Z H1QaWOgP.7z` (ad1883106a2dbde7) | As is: `NVSE\Plugins\mlf.dll`. |
+| 12 | UIO - User Interface Organizer | Keeps different mods' screen additions working together | 2.30 | nexusmods.com/newvegas/mods/57174 | `UIO - User Interface Organizer-57174-2-30-1629600625.7z` (58d274b4fa963092) | As is: `nvse\plugins\ui_organizer.dll`, `uio\`. |
+| 13 | kNVSE | Animation system (weapons and people keep their own animations) | 47 | nexusmods.com/newvegas/mods/71336 (release zip from the author's GitHub) | `kNVSE-47-Release.7z` (e265e584ee52926b) | As is: `NVSE\Plugins\kNVSE.dll`. |
+| 14 | ActorCause Save Bloat Fix | Stops saves from bloating | 1.0 | nexusmods.com/newvegas/mods/80666 | `ActorCause Save Bloat Fix-80666-1-0-1680643208.zip` (939704472fd63a78) | The archive has a top folder `ActorCause Save Bloat Fix\`: use what is INSIDE it as the mod (`nvse\plugins\ActorCauseSaveBloatFix.dll`). |
+| 15 | VATS Lag Fix | Removes a 2-second wait in V.A.T.S. | 1.0 | nexusmods.com/newvegas/mods/84823 | `VATS Lag Fix-84823-1-0-1706985218.zip` (0008fa05ed721a9e) | As is: `NVSE\Plugins\VATSLagFix.dll`. |
+| 16 | Fast Weapon Lag Fix | Fixes a hitch with fast-firing weapons | 1.0 | nexusmods.com/newvegas/mods/71973 | `Fast Weapon Lag Fix-71973-1-0-1617537597.zip` (2bb99787d828ed79) | As is: `nvse\plugins\weapon_lag_fix.dll`. |
+| 17 | Engine Optimizations | lStewieAl's engine speed-ups (loads and saves quicker) | 1.0 | nexusmods.com/newvegas/mods/80993 | `Engine Optimizations-80993-1-0-1693171685.zip` (a3c2f08b9b5e362f) | As is: `NVSE\Plugins\EngineOptimizations.dll`. |
+| 18 | Stewie Tweaks INI | The settings file for the next one. **A SEPARATE download on the same Nexus page (Main files)** | 2.1 | nexusmods.com/newvegas/mods/66347 | `Stewie Tweaks INI-66347-2-1-1562243757.zip` (9e494d981557ae2c) | As is: `nvse\plugins\nvse_stewie_tweaks.ini`. A two-line starter; Stewie fills in all ~4,500 lines on the first start. Without it the game shows a box at start and Stewie's switches itself off, leaving a hook that crashes the game. |
+| 19 | Stewie Tweaks | lStewieAl's Tweaks and Engine Fixes: hundreds of switchable fixes | 10.05 | nexusmods.com/newvegas/mods/66347 | `Stewie Tweaks 66347 10.05 2026-10-19T19-03Z ohyF293b.zip` (5142302c0ea8ed08) | As is: `NVSE\plugins\nvse_stewie_tweaks.dll`, `Menus\`, `Textures\`. |
+| 20 | NVTF - INI | The settings file for NVTF. **A SEPARATE download on the same page** | 1.06 | nexusmods.com/newvegas/mods/66537 | `NVTF - INI-66537-1-06-1751295478.7z` (7b1a4977ebe57720) | As is: `NVSE\Plugins\NVTF.ini`. Its `bFastExit = 1` stops the game hanging on Quit. |
+| 21 | NVTF | New Vegas Tick Fix: timing, stutter, faster loading | 10.61 | nexusmods.com/newvegas/mods/66537 | `NVTF-66537-10-61-1756195258.7z` (61463f4a3ff3134a) | As is: `NVSE\Plugins\NVTF.dll`. |
+| 22 | ShowOff INI | The settings file for ShowOff | 1 | nexusmods.com/newvegas/mods/72541 | `ShowOff INI-72541-1-1650847630.7z` (117028dcce80d985) | As is: `nvse\plugins\ShowOffNVSE.ini`. |
+| 23 | ShowOff NVSE | Extra script commands and small engine tweaks | 1.84 | nexusmods.com/newvegas/mods/72541 (release zip from the author's GitHub) | `ShowOffNVSE-1.84.zip` (cbf42c1bb315dbdb) | As is: `nvse\plugins\ShowOffNVSE.dll`. |
+| 24 | JohnnyGuitar NVSE - All Tweaks Preset | Settings for JohnnyGuitar with every tweak on | 5.28 | nexusmods.com/newvegas/mods/86200 | `JohnnyGuitar NVSE - All Tweaks Preset-86200-5-28-1780388096.7z` (bb31c3b7aa5ffd9a) | As is: `NVSE\Plugins\JohnnyGuitar.ini` (wins over the one inside JohnnyGuitar). |
+| 25 | JohnnyGuitar NVSE | Extra script commands and engine fixes | 5.28 | nexusmods.com/newvegas/mods/66927 (release zip from the author's GitHub) | `JohnnyGuitarNVSE-5.28.zip` (5ab249afd70bfbc7) | As is: `nvse\plugins\johnnyguitar.dll`. |
+| 26 | JIP LN Settings INI | The settings file for JIP | 56.24 | nexusmods.com/newvegas/mods/58277 | `JIP LN Settings INI-58277-56-24-1691190751.7z` (a178ff8f3f5f83a9) | As is: `nvse\plugins\jip_nvse.ini`. |
+| 27 | JIP LN NVSE Plugin | The big script-command pack most mods need | 57.30 | nexusmods.com/newvegas/mods/58277 | `JIP LN NVSE Plugin-58277-57-30-1716662080.7z` (729bfc143bc239c3) | As is: `nvse\plugins\jip_nvse.dll`. |
+| 28 | TTW NVSE | TTW's own helper plugin (ROOGNVSE) | 3.3.3b | nexusmods.com/newvegas/mods/77415 | `ROOGNVSE-77415-3-3-3b-1736213734.7z` (87a32a94a61d330e) | As is: `nvse\plugins\ttw_nvse.dll`, `TTW.ini`. |
+| - | Utilities_separator | a separator, no files | | | | |
+| 29 | TTW DC Flora Overhaul - Forested Edition | Capital Wasteland trees and plants (forested) | Nexus file 1.7 (the folder inside is named 3.3.1) | nexusmods.com/newvegas/mods/71839 | `TTW DC Flora Overhaul Forested Edition-71839-1-7-1670180801.zip` (996168a754c95fc4) | Use what is INSIDE the top folder `TTW DC Flora Overhaul - Forested Edition 3.3.1\` (`Flora Overhaul.esp`, `meshes`, `textures`). Above WFO so its files win. Plugin: `Flora Overhaul.esp`. |
+| 30 | Wasteland Flora Overhaul | Vurt's WFO: Mojave trees and plants | 3.85 | nexusmods.com/newvegas/mods/39856 | `Wasteland Flora Overhaul 3.85 39856 3.85 2026-10-23T16-51Z v2JwzjWE.zip` (eb7d0f6ee237b33a) | Use what is INSIDE the top folder `Wasteland Flora Overhaul 3.85\`. Plugin: `Vurt's WFO.esm`. Its optional `WFO-OtherModsCloseLODFix.esp` is NOT in the load order (only for other mods' trees). `Vurt's WFO.override` is an empty marker that makes its archive win; leave it. |
+| 31 | YUP TTW | The unofficial bug-fix patch, TTW version | 13.9.1 | mod.pub (TTW's own site, next to the TTW installer) | `YUPTTW 13.9.1-133-3.4.0-2026.05.09-[mod.pub].7z` (c9275a192e1fc1cc) | As is. Plugin: `YUPTTW.esm`. |
+| 32 | Tale of Two Wastelands | TTW itself (the installer's output) | 3.4 | section 1 | section 1 | The installer writes straight into this mod folder. |
+
+## 3. Our own mods: how each is made
+
+All commands are run from this repo's folder in Git Bash. The tools read the game's or the other mod's files and never
+change them; they write new files only.
+
+**TTW VR main menu picture**
+```
+python tools/menu_picture.py "<kit>/never get sol.png" "C:/Modlists/TTW VR/mods/TTW VR main menu picture/textures/interface/main/main_background.dds"
+```
+Tefa's poster `never get sol.png` (kit) becomes a 1920 x 1080 DDS. One file.
+
+**Bridge - Stewie grabbed weight off:** copy `bridge-mods/Bridge - Stewie grabbed weight off` as it is into `mods\`.
+Why: `modding-notes/2026-11-14-the-rung-5-crash-is-stewie-s-grabbed-weight-hook.md`.
+
+**Bridge - smooth sky** (needs Vanilla Plus Tonemapper installed first):
+```
+for f in ISHDRBLENDINSHADER ISHDRBLENDINSHADERCIN ISHDRBLENDINSHADERCINAM; do
+  python tools/dither_pso.py "C:/Modlists/TTW VR/mods/Vanilla Plus Tonemapper/Shaders/Loose/$f.pso" \
+    "C:/Modlists/TTW VR/mods/Bridge - smooth sky/Shaders/Loose/$f.pso" 2.5
+done
+```
+Strength 2.5 (1.25 colour levels each way): Tefa's pick on 2026-11-19 (*"this is a whole lot better!"*); 1.0 was not
+enough. The `.vso` files are not copied (Vanilla Plus Tonemapper's own are used). Background:
+`modding-notes/2026-11-19-what-test-a-does-differently-the-water-line-the-sky-rings.md`, `...2026-11-20c-sky-...md`.
+⚠️ These three files are changed copies of Vanilla Plus Tonemapper's: fine for us, but sharing them needs its author's
+permission or a patcher that changes the user's own copy (board row FO-020).
+
+**Bridge - water fades into the far look** (needs `bAllow30Shaders=1`, section 4):
+```
+python tools/water_blend.py --unpack "C:/Steam/steamapps/common/Fallout New Vegas/Data/Shaders/shaderpackage019.sdp" <temp>/game-water
+python tools/water_blend.py <temp>/game-water "C:/Modlists/TTW VR/mods/Bridge - water fades into the far look/Shaders/Loose"
+python tools/water_seam.py  <temp>/game-water "C:/Modlists/TTW VR/mods/Bridge - water fades into the far look/Shaders/Loose"
+```
+Result: 30 changed near-water pixel shaders (`WATER000-032.pso` except 011, 016, 028, which lack what the far look
+needs and stay the game's own; 033/034 are the far water itself; 036/037 are not lake water) plus `WATER000.vso` (the
+far water's tiles grown 64 units on all sides to close the crack). Settings: fade from 5120 to 8192 units; only the
+Capital Wasteland's own water types fade. Package **019** must be used: it is the ps_3_0 set the game runs with
+`bAllow30Shaders=1`; package 013 (what the game picked without it) is the older ps_2_x set the tools cannot change.
+Background: `modding-notes/2026-11-20b-the-water-line-cured.md`. Never commit the unpacked game shaders.
+
+## 4. Settings changed (profile `TTW VR`, its own INIs since `LocalSettings=true`)
+
+Files in `C:\Modlists\TTW VR\profiles\TTW VR\`. Scripts: `tools/ttw_vr_profile_inis.py` (the first three rows).
+
+| File | Setting | Value | Why |
+| --- | --- | --- | --- |
+| falloutcustom.ini | Best of Times' whole block (Audio, BackgroundLoad, Controls, Display, General, Grass, Water, BlurShaderHDR, BlurShader, PipBoy) | as in `tools/ttw_vr_profile_inis.py` | Best of Times' guide; includes `bUseBlurShader=0` (no screen blur, our VR rule) |
+| fallout.ini + falloutprefs.ini | `[General] SLocalSavePath` | `Saves\TTW VR\` | own save folder, apart from any other setup |
+| fallout.ini + falloutprefs.ini | `[Audio] fDefaultMusicVolume`, `fMainMenuMusicVolume` | 0 | music off (standing rule) |
+| fallout.ini + falloutprefs.ini | `[Display] bAllow30Shaders` | **1** (was 0) | 2026-12-07: makes the game use shader package 19 (ps_3_0), which our water fix and the tonemapper are built for. Backups `*.bak-2026-12-07-sm3`. `Documents\My Games\FalloutNV\RendererInfo.txt` should read `Shader Package : 19` after the next start (it read 13). |
+
+Mod Organizer: `ModOrganizer.ini` selected profile = `TTW VR`. Earlier profile files backed up as
+`*.bak-2026-12-07-flora` before the flora mods went in.
+
+## 5. Load order (plugins.txt = loadorder.txt)
+
+```
+FalloutNV.esm, DeadMoney.esm, HonestHearts.esm, OldWorldBlues.esm, LonesomeRoad.esm, GunRunnersArsenal.esm,
+Fallout3.esm, Anchorage.esm, ThePitt.esm, BrokenSteel.esm, PointLookout.esm, Zeta.esm, CaravanPack.esm,
+ClassicPack.esm, MercenaryPack.esm, TribalPack.esm, TaleOfTwoWastelands.esm, YUPTTW.esm,
+Vurt's WFO.esm, Flora Overhaul.esp
+```
+Every other mod is plugins and files only (no .esp/.esm).
+
+## 6. Putting it all back from nothing, step by step
+
+1. Steam: install Fallout 3 GOTY and Fallout: New Vegas. Start each once to the main menu, quit. Back up any saves
+   from `Documents\My Games\Fallout3` / `FalloutNV` first if they exist.
+2. Unpack the TTW installer to `C:\TTW install`. Unpack Mod Organizer 2.5.2 to `C:\Modlists\TTW VR`, start it,
+   make a portable instance, game = TTW / New Vegas, path = the New Vegas folder. Make profile `TTW VR`, tick
+   "use profile-specific game INI files".
+3. Run the TTW installer: source paths = the two Steam folders, output = `C:\Modlists\TTW VR\mods\Tale of Two Wastelands`.
+   Wait (it builds about 18 GB). Press F5 in Mod Organizer; tick the new mod.
+4. Game folder: unpack xNVSE 6.4.9 into it (the four files of section 1). Copy `FNVpatch.exe` from the 4GB Patcher
+   archive into it and run it once (it leaves `FalloutNV_backup.exe`).
+5. In Mod Organizer, install every archive of section 2 (Install a new mod from an archive, the box icon), with the
+   exact name of the "Mod Organizer name" column; where the notes say "use what is INSIDE the top folder", pick that
+   folder as the data folder in the install box. Or run `python tools/ttw_vr_install_mods.py` (archives in Downloads,
+   see its PLAN list) for the basics, then add Shader Loader, Vanilla Plus Tonemapper and the two flora mods by hand.
+6. Build our own four mods (section 3) into `mods\`.
+7. Put the mods in the section 2 order. ⚠️ Mod Organizer's left pane shows it UPSIDE DOWN compared with the table:
+   there the LOWEST mod wins, so the table's #1 goes at the bottom of the left pane and #32 at the top. Tick all. In the right pane (Plugins) tick the plugins and match section 5.
+8. Run `python tools/ttw_vr_profile_inis.py`, then set `bAllow30Shaders=1` in the profile's fallout.ini and
+   falloutprefs.ini (section 4).
+9. Quest 3: Virtual Desktop, Streaming settings > Forward Tracking Data on. Stand up straight, open Virtual Desktop,
+   start the game from Mod Organizer (`nvse_loader` is not needed with the 4GB patch). In game: both arms out, hold
+   both triggers until it buzzes (height). Controls: `docs/ttwvr-controls.md`.
+10. If it crashes: `CrashLogger.log` and `nvse.log` in the game folder; Stewie's and NVTF's settings boxes mean their
+    INI mod (rows 18, 20) is missing.
+
+## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-07 night: Shader Loader 1.4 and Vanilla Plus Tonemapper 1.1.2 added; our Bridge - smooth sky and Bridge -
+  water fades into the far look rebuilt for this setup; `bAllow30Shaders=1`. Not started in the game yet.
+- 2026-12-07 night: TTW DC Flora Overhaul - Forested Edition (Nexus file 1.7) and Wasteland Flora Overhaul 3.85 added.
+  Not started in the game yet.
+- 2026-12-07 evening: the fresh setup (sections 1 and 2, rows 1, 6-28, 31, 32) by Best of Times + TTWVR December
+  release; profile INIs per section 4 (first three rows).

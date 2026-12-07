@@ -9,6 +9,8 @@ instructions if we ever need to reinstall it all"*. This is the plain setup: Tal
 nothing has to be found on the web again unless a newer version is wanted. KUPOkinz's own guide is in it as
 `stepbystepTTRinstallguide.txt` (his weapon guide as `TTWVR Setting Up Custom Weapons.md`); the steps here follow it.
 
+**What is in the setup NOW, with every version, link, kit file and build command: `docs/ttw-vr-mod-trail.md`.**
+
 ## 2026-12-07 evening: the reinstall with the newer TTWVR (this is now the current setup)
 
 Done from nothing after the morning's clean-up, following KUPOkinz's Discord install guide: Best of Times
