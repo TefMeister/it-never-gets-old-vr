@@ -245,6 +245,8 @@ FNV LOD Supplementation's original-tree pictures) and ABOVE NMC (the guide: text
 Plugins on, at the end of the load order: Wasted LOD rocks.esp, TTW Fallout 3 LOD.esp, VNV LOD Plugins.esp,
 HighPriorityLOD.esp, HighPriorityLOD_TTW.esp. Profile files backed up as `*.bak-2026-12-08-lod`.
 
+**Added the same night (Begin Again uses them):** Wasted LOD - Cliffs of Mojave 1.0 (83316, `Version 1.0-83316-1-0-1696325110.zip`, plugin Wasted Mojave Rock LOD.esp after Wasted LOD rocks.esp), Red Rocket - LOD Improved 2.0 (88762, root folder `Red Rocket`), Wasted Return of LOD TTW 1.0 "Maine version" (90147, `Wasted Return of LOD.esm`, loaded right after YUPTTW.esm as Begin Again does: Megaton and Paradise Falls show the world outside). All three sit above Wasted LOD - Cliffs of DC in the `LOD` group. Every LOD download (and xLODGen) is copied to `D:\TTW VR install kit6-12-08 LOD resources\`.
+
 **xLODGen 132** (Tefa's download `xLODGen.132.7z`) unpacked to `C:\Modlists\TTW VR\tools\xLODGen`, added to Mod
 Organizer's programs as `xLODGen`: `xLODGenx64.exe -FNV -o:"C:\Modlists\_lodgen-output"` (backup
 `ModOrganizer.ini.bak-2026-12-08-xlodgen`). Output goes to that empty folder, never the game.
@@ -272,6 +274,9 @@ right-click the worldspace list > Select All.
 - Both output mods go at the very TOP of Mod Organizer's order (win over everything).
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 01:xx: PROJECT BACK IN WORK (Tefa unpaused it). Three more LOD resources from Begin Again's list added
+  (Cliffs of Mojave, Red Rocket LOD, Wasted Return of LOD TTW).
 
 - 2026-12-08 01:xx: CORRECTION: `bAllow30Shaders` back to 0 (it changed nothing: the game picks package 13 on this card
   either way). New mod `Bridge - TTWVR settings` above TTWVR: a copy of TTWVR.ini, so the in-game VR Settings write
