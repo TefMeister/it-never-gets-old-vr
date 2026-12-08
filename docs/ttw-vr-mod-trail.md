@@ -45,7 +45,9 @@ never used. Set up 2026-12-08:
   (68,657 functions, 2,602 classes) in `bridge\state\engine_map.json`.
 - Project file `bridge\projects\ttw-vr.json`: our Mod Organizer, **its own profile `TTW VR - MCP`** (a copy of `TTW VR`
   with its own saves `Saves\TTW VR MCP\`, seeded with Save 6 Megaton, and `bAlwaysActive=1`), run button "Tale of
-  Two Wastelands", `engine_control = "read"` (look only).
+  Two Wastelands", `engine_control = "full"` since 2026-12-08 (Tefa: *"you can make changes!"*; it may write memory,
+  call engine functions, run console lines and load code into the game; changes to the running game are journaled and
+  `fnv_undo` reverses them).
 - The companion (`fnvmcp_engine.dll`, build 74374f03f097ef5c) is the mod `fnvmcp engine companion`, ON only in
   `TTW VR - MCP`. The play profile `TTW VR` and the list are unchanged (`tools/install_guide_check.py` counts only the
   mods on in `TTW VR`).
@@ -310,6 +312,8 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 - NOT SEEN IN THE GAME YET. Next: the headset look.
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08: fnv-mcp switched to full control (Tefa: "you can make changes!"); still only in profile `TTW VR - MCP`.
 
 - 2026-12-08 ~12:xx: live connector fnv-mcp set up (section 1b): own profile `TTW VR - MCP` with the engine
   companion; the list (`TTW VR`) unchanged; install guide gone over, nothing to change.
