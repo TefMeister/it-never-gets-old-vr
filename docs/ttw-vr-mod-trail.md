@@ -181,7 +181,7 @@ Every other mod is plugins and files only (no .esp/.esm).
 10. If it crashes: `CrashLogger.log` and `nvse.log` in the game folder; Stewie's and NVTF's settings boxes mean their
     INI mod (rows 18, 20) is missing.
 
-## 6b. The far view (LOD): BEING BUILT (started 2026-12-08, Tefa: *"please do the far horizon work ... something that
+## 6b. The far view (LOD): GENERATED 2026-12-08, NOT YET SEEN IN THE HEADSET (started 2026-12-08, Tefa: *"please do the far horizon work ... something that
 can be made into a separate mod/folder that overwrites his files once we pack all what we are doing here into a
 wabbajack modlist"*)
 
@@ -273,7 +273,27 @@ right-click the worldspace list > Select All.
   objects LOD off, Normal off. Occlusion off. Output into a new mod `TTW VR LOD - Objects`.
 - Both output mods go at the very TOP of Mod Organizer's order (win over everything).
 
+**GENERATED 2026-12-08 morning (Claude ran both runs without clicks: `tools/xlodgen/`, settings read back level by
+level before each Generate; all 55 worldspaces the list offers, Capital Wasteland and the Mojave included):**
+- Run 1 terrain: 30 min, "LOD generation done", 47,979 files, 3.0 GB, into mod `TTW VR LOD - Terrain`. 4 warnings, all
+  one missing original ground picture (`BurntGround01`; xLODGen used `dirtwasteland01` instead).
+- Run 2 objects + trees: 5 min, done, 2,327 files, 3.3 GB, into mod `TTW VR LOD - Objects`. No errors. 440 notes: the
+  Forested Edition's 6 tree types (`VurtsTreeDead02-05`, `VurtsTreeWastelandEvergreen03/04`) have no flat tree
+  picture, but they went into the far view through their own `_lod.nif` models (their textures appear in the objects
+  pass, with flat normal maps) `[inferred-static]`; Point Lookout's `DLC04Tree01` has no far version at all, as in the
+  plain game (the guide's vanilla tree pack, left out on purpose, would add it).
+- The two mods share no file. Both at the very top of the order; High Priority Core ticked again and
+  `HighPriorityLOD.esp` back in the load order before `HighPriorityLOD_TTW.esp` (backups `*.bak-2026-12-08-lodgen`).
+- Both logs kept in the kit: `2026-12-08 LOD resources\xLODGen terrain run 2026-12-08.log` and
+  `...\xLODGen objects+trees run 2026-12-08.log`.
+- Marked for Wabbajack (`WABBAJACK_NOMATCH_INCLUDE`, `tools/wabbajack_mark_ours.py`): see `docs/wabbajack-packing.md`.
+- NOT SEEN IN THE GAME YET. Next: the headset look.
+
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 ~10:40: far view GENERATED (section 6b): `TTW VR LOD - Terrain` (3.0 GB) and `TTW VR LOD - Objects`
+  (3.3 GB) at the top of the order, High Priority Core back on. Our 7 own mods marked for Wabbajack. Not seen in the
+  game yet.
 
 - 2026-12-08 ~02:00: first headset look at everything so far: Tefa, *"it looks and plays amazing"* `[reported, n=1]`.
   From here: one mod or feature at a time, each tried and written down before the next (Tefa).
