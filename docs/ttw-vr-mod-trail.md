@@ -103,9 +103,10 @@ change them; they write new files only.
 
 **TTW VR main menu picture**
 ```
-python tools/menu_picture.py "<kit>/never gets old (menu) 2026-12-08.png" "C:/Modlists/TTW VR/mods/TTW VR main menu picture/textures/interface/main/main_background.dds"
+python tools/poster_vintage.py "<kit>/modlist it never gets old 2026-12-08.png" "<kit>/modlist it never gets old 2026-12-08 vintage.png"
+python tools/menu_picture.py "<kit>/modlist it never gets old 2026-12-08 vintage.png" "C:/Modlists/TTW VR/mods/TTW VR main menu picture/textures/interface/main/main_background.dds"
 ```
-Tefa's poster `never gets old (menu) 2026-12-08.png` (kit; 1672 x 941, resized whole) becomes a 1920 x 1080 DDS. One file. (Replaced 2026-12-08 on Tefa's word; the first poster `never get sol.png` and the old DDS `main_background.dds.before-2026-12-08` stay in the kit.)
+Tefa's sharp poster `modlist it never gets old 2026-12-08.png` (kit; 1672 x 941) given a gentle worn, vintage look by `tools/poster_vintage.py` (Tefa 2026-12-08: "could you make that worn and vintage instead? the other one is a bit over the top and blurry"; seed 1958; every strength is a named number in the tool), then resized whole to a 1920 x 1080 DDS. One file. The scan-line poster `never gets old (menu) 2026-12-08.png` it replaces stays in the kit. (Replaced 2026-12-08 on Tefa's word; the first poster `never get sol.png` and the old DDS `main_background.dds.before-2026-12-08` stay in the kit.)
 
 **Mod Organizer's start-up picture** (not a mod: a file in the list's own folder): Tefa's banner `MO2 pic 2026-12-08.png` (kit; 2048 x 768 with a see-through background) scaled to 1024 x 384, kept see-through, saved as `C:/Modlists/TTW VR/Splash.png` (the old one: `MO2 Splash.png.before-2026-12-08` in the kit):
 ```
