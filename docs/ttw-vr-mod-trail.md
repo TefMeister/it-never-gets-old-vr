@@ -103,9 +103,14 @@ change them; they write new files only.
 
 **TTW VR main menu picture**
 ```
-python tools/menu_picture.py "<kit>/never get sol.png" "C:/Modlists/TTW VR/mods/TTW VR main menu picture/textures/interface/main/main_background.dds"
+python tools/menu_picture.py "<kit>/never gets old (menu) 2026-12-08.png" "C:/Modlists/TTW VR/mods/TTW VR main menu picture/textures/interface/main/main_background.dds"
 ```
-Tefa's poster `never get sol.png` (kit) becomes a 1920 x 1080 DDS. One file.
+Tefa's poster `never gets old (menu) 2026-12-08.png` (kit; 1672 x 941, resized whole) becomes a 1920 x 1080 DDS. One file. (Replaced 2026-12-08 on Tefa's word; the first poster `never get sol.png` and the old DDS `main_background.dds.before-2026-12-08` stay in the kit.)
+
+**Mod Organizer's start-up picture** (not a mod: a file in the list's own folder): Tefa's banner `MO2 pic 2026-12-08.png` (kit; 2048 x 768 with a see-through background) scaled to 1024 x 384, kept see-through, saved as `C:/Modlists/TTW VR/Splash.png` (the old one: `MO2 Splash.png.before-2026-12-08` in the kit):
+```
+python -c "from PIL import Image; Image.open(r'<kit>/MO2 pic 2026-12-08.png').resize((1024, 384), Image.LANCZOS).save(r'C:/Modlists/TTW VR/Splash.png')"
+```
 
 **Bridge - Stewie grabbed weight off:** copy `bridge-mods/Bridge - Stewie grabbed weight off` as it is into `mods\`.
 Why: `modding-notes/2026-11-14-the-rung-5-crash-is-stewie-s-grabbed-weight-hook.md`.
