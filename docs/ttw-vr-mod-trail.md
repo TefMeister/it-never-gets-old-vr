@@ -33,6 +33,25 @@ Also in the game folder, origin not written down at the time: `atimgpud.dll`, `s
 evening) and `libvorbis.dll`, `libvorbisfile.dll` (20:53). Steam's own files are dated 20:42. `[inferred-static]`:
 they arrived during the evening's install; which step put them there is not recorded.
 
+### 1b. The live connector: fnv-mcp (for us only, NOT part of the list)
+
+HUNK2's fnv-mcp (github.com/HUNK2/fnv-mcp, MIT, beta 0.5.2b, commit 2941f46 of 2026-11-30; built on 2Shay's
+geck-mcp-nv): 139 `fnv_*` tools that read (and, when allowed, change) the running FalloutNV.exe through a small xNVSE
+plugin, the "engine companion", over a local named pipe (remote clients refused; no network code, read 2026-12-08).
+**TTW is all inside FalloutNV.exe, so it sees the Capital Wasteland as well as the Mojave**; Fallout 3's own exe is
+never used. Set up 2026-12-08:
+- Clone `~/github-backups/_outside/fnv-mcp`; its Python in `bridge\.venv` (pinned packages + capstone 5.0.7).
+- Zig 0.14.1 from the winget catalogue (`zig.zig`, quiet installer). Engine map from our fnv_decomp checkout on D:
+  (68,657 functions, 2,602 classes) in `bridge\state\engine_map.json`.
+- Project file `bridge\projects\ttw-vr.json`: our Mod Organizer, **its own profile `TTW VR - MCP`** (a copy of `TTW VR`
+  with its own saves `Saves\TTW VR MCP\`, seeded with Save 6 Megaton, and `bAlwaysActive=1`), run button "Tale of
+  Two Wastelands", `engine_control = "read"` (look only).
+- The companion (`fnvmcp_engine.dll`, build 74374f03f097ef5c) is the mod `fnvmcp engine companion`, ON only in
+  `TTW VR - MCP`. The play profile `TTW VR` and the list are unchanged (`tools/install_guide_check.py` counts only the
+  mods on in `TTW VR`).
+- Registered for every Claude Code session as MCP server `fnv` (user scope); its tools appear after a restart.
+- Not tried live yet: the first start of `TTW VR - MCP` in the headset, then `fnv_status`.
+
 ## 2. The mods, in Mod Organizer's order (top wins any file clash)
 
 `modlist.txt` lists them the same way (first line = top = wins). "Plugin" = the file that goes in the load order.
@@ -291,6 +310,9 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 - NOT SEEN IN THE GAME YET. Next: the headset look.
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 ~12:xx: live connector fnv-mcp set up (section 1b): own profile `TTW VR - MCP` with the engine
+  companion; the list (`TTW VR`) unchanged; install guide gone over, nothing to change.
 
 - 2026-12-08 ~11:30: `INSTALL.md` written (the guide for anyone; NMC in it as an optional build of your own, Tefa's
   choice). From now on it is gone over after every change to the list (`tools/install_guide_check.py`).

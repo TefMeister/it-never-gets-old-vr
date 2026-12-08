@@ -11,3 +11,5 @@ window through Virtual Desktop's window view. Answers there: short, plain, a few
   removed, updated or rebuilt, and every setting changed, goes into it (tables + change log) the same session.
 - The VR mod itself is KUPOkinz's TTWVR (Tale of Two Realities); our own modlist is being built (back in work 2026-12-08; see
   `claude-memory/next/it-never-gets-old-vr.md`). Wabbajack plan: `docs/wabbajack-packing.md`.
+- **Live connector:** MCP server `fnv` (HUNK2's fnv-mcp), profile `TTW VR - MCP` in Mod Organizer; see the trail, section 1b.
+  It sees all of TTW (Capital Wasteland too). Look-only (`engine_control = read`) until Tefa says otherwise.

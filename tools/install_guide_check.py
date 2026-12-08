@@ -45,9 +45,13 @@ def snapshot():
         p = os.path.join(PROFILE, name)
         snap['profile'][name] = file_hash(p) if os.path.exists(p) else 'missing'
     mods_dir = os.path.join(MO2, 'mods')
+    # only the mods ON in the list's own profile: dev-only mods (the fnv-mcp companion in profile "TTW VR - MCP")
+    # are not part of the list and never reach Wabbajack
+    on = {l[1:].strip() for l in open(os.path.join(PROFILE, 'modlist.txt'), encoding='utf-8').read().splitlines()
+          if l.startswith('+')}
     for mod in sorted(os.listdir(mods_dir)):
         d = os.path.join(mods_dir, mod)
-        if not os.path.isdir(d):
+        if not os.path.isdir(d) or (mod not in on and not mod.endswith('_separator')):
             continue
         count = sum(len(files) for _, _, files in os.walk(d))
         snap['mods'][mod] = {'version': mod_version(d), 'files': count}
