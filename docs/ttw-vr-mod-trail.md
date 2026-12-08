@@ -3,6 +3,7 @@
 Started 2026-12-07 (Tefa: *"please leave a very detailed trail of what we mod and what mods we use - links to nexus or
 wherever else we get them from and detailed install instructions, versions of the mod, super detailed"*).
 
+**The guide for anyone installing is `INSTALL.md`** (go over it after every change: `tools/install_guide_check.py`).
 **This file is the record.** Every mod added, removed, updated or rebuilt, and every setting changed, gets a line here
 in the same session (the change log at the bottom, and the tables kept current). `docs/ttw-vr-plain-install.md` keeps
 the story of how the setup came about; this file is what is in it now and how to make it again.
@@ -290,6 +291,9 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 - NOT SEEN IN THE GAME YET. Next: the headset look.
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-08 ~11:30: `INSTALL.md` written (the guide for anyone; NMC in it as an optional build of your own, Tefa's
+  choice). From now on it is gone over after every change to the list (`tools/install_guide_check.py`).
 
 - 2026-12-08 ~10:40: far view GENERATED (section 6b): `TTW VR LOD - Terrain` (3.0 GB) and `TTW VR LOD - Objects`
   (3.3 GB) at the top of the order, High Priority Core back on. Our 7 own mods marked for Wabbajack. Not seen in the

@@ -1,0 +1,274 @@
+{
+ "checked": "2026-12-08",
+ "fingerprint": "93187393c42f0780",
+ "mods": {
+  "ActorCause Save Bloat Fix": {
+   "files": 1,
+   "version": ""
+  },
+  "Bridge - Stewie grabbed weight off": {
+   "files": 2,
+   "version": "2026-11-14"
+  },
+  "Bridge - TTWVR settings": {
+   "files": 2,
+   "version": "2026-12-08"
+  },
+  "Bridge - smooth sky": {
+   "files": 4,
+   "version": "2026-12-07"
+  },
+  "Bridge - water fades into the far look": {
+   "files": 32,
+   "version": "2026-12-07"
+  },
+  "Console Paste": {
+   "files": 1,
+   "version": ""
+  },
+  "Crash Logger": {
+   "files": 2,
+   "version": ""
+  },
+  "Curated Rock LOD": {
+   "files": 455,
+   "version": "1.4"
+  },
+  "Decent LOD Kit": {
+   "files": 225,
+   "version": "1.12"
+  },
+  "Different LOD mods little tweaks and additions": {
+   "files": 15,
+   "version": "1.4"
+  },
+  "Engine Optimizations": {
+   "files": 2,
+   "version": ""
+  },
+  "FNV LOD Supplementation": {
+   "files": 59,
+   "version": "0.11a"
+  },
+  "FNV LOD Supplementation - Overpasses": {
+   "files": 6,
+   "version": "Overpass 0.01"
+  },
+  "Fast Weapon Lag Fix": {
+   "files": 1,
+   "version": ""
+  },
+  "High Priority Core - without NVMIM": {
+   "files": 2,
+   "version": "2.8"
+  },
+  "High Priority LOD - TTW": {
+   "files": 2,
+   "version": "2.5.2"
+  },
+  "Improved Console": {
+   "files": 2,
+   "version": ""
+  },
+  "JIP LN NVSE Plugin": {
+   "files": 3,
+   "version": ""
+  },
+  "JIP LN Settings INI": {
+   "files": 1,
+   "version": ""
+  },
+  "JohnnyGuitar NVSE": {
+   "files": 3,
+   "version": ""
+  },
+  "JohnnyGuitar NVSE - All Tweaks Preset": {
+   "files": 1,
+   "version": ""
+  },
+  "LOD Additions and Improvements": {
+   "files": 369,
+   "version": "1.07"
+  },
+  "LOD Fixes and Improvements - INI": {
+   "files": 2,
+   "version": "1.33"
+  },
+  "LOD Fixes and Improvements - NVSE": {
+   "files": 3,
+   "version": "1.33"
+  },
+  "LODIFY": {
+   "files": 71,
+   "version": "0.8"
+  },
+  "LODIFY FNV Wall_SoGB Editon": {
+   "files": 4,
+   "version": "0.8.1"
+  },
+  "LOD_separator": {
+   "files": 0,
+   "version": ""
+  },
+  "Mod Limit Fix": {
+   "files": 2,
+   "version": ""
+  },
+  "More LODs Additions and fixes": {
+   "files": 428,
+   "version": "1.9"
+  },
+  "Much Needed LOD": {
+   "files": 422,
+   "version": "1.2"
+  },
+  "Much Needed LOD fixed rocks color": {
+   "files": 40,
+   "version": "1.0"
+  },
+  "NMC Texture Pack for TTW": {
+   "files": 9,
+   "version": "1.0"
+  },
+  "NVTF": {
+   "files": 2,
+   "version": ""
+  },
+  "NVTF - INI": {
+   "files": 1,
+   "version": ""
+  },
+  "Nuclear LOD - Core": {
+   "files": 1031,
+   "version": "4.5.3"
+  },
+  "Nut Water Overhaul": {
+   "files": 3,
+   "version": "1.0.2"
+  },
+  "Physically Based LOD": {
+   "files": 224,
+   "version": "1.9"
+  },
+  "Red Rocket - LOD Improved": {
+   "files": 4,
+   "version": "2.0"
+  },
+  "Shader Loader - NVSE": {
+   "files": 3,
+   "version": "1.4"
+  },
+  "ShowOff INI": {
+   "files": 1,
+   "version": ""
+  },
+  "ShowOff NVSE": {
+   "files": 2,
+   "version": ""
+  },
+  "Sqeps Random TTW LOD Hub - RubbleBlockade LOD Fixed": {
+   "files": 2,
+   "version": "1.0"
+  },
+  "Stewie Tweaks": {
+   "files": 73,
+   "version": ""
+  },
+  "Stewie Tweaks INI": {
+   "files": 1,
+   "version": ""
+  },
+  "TCM's LOD Overhaul": {
+   "files": 223,
+   "version": "2.2"
+  },
+  "TTW DC Flora Overhaul - Forested Edition": {
+   "files": 1458,
+   "version": "3.3.1"
+  },
+  "TTW Fallout 3 LOD": {
+   "files": 472,
+   "version": "1.7.3"
+  },
+  "TTW NVSE": {
+   "files": 3,
+   "version": ""
+  },
+  "TTW VR LOD - Objects": {
+   "files": 2328,
+   "version": "2026-12-08"
+  },
+  "TTW VR LOD - Terrain": {
+   "files": 47980,
+   "version": "2026-12-08"
+  },
+  "TTW VR main menu picture": {
+   "files": 2,
+   "version": "2026-12-07"
+  },
+  "TTWVR": {
+   "files": 802,
+   "version": "1.2"
+  },
+  "Tale of Two Wastelands": {
+   "files": 288,
+   "version": ""
+  },
+  "UIO - User Interface Organizer": {
+   "files": 3,
+   "version": ""
+  },
+  "Utilities_separator": {
+   "files": 0,
+   "version": ""
+  },
+  "VATS Lag Fix": {
+   "files": 1,
+   "version": ""
+  },
+  "VNV LOD Guide Plugins Merge": {
+   "files": 2,
+   "version": "1.0"
+  },
+  "Vanilla Plus Tonemapper": {
+   "files": 7,
+   "version": "1.1.2"
+  },
+  "Wasted LOD - Cliffs of DC": {
+   "files": 67,
+   "version": "1.0"
+  },
+  "Wasted LOD - Cliffs of Mojave": {
+   "files": 108,
+   "version": "1.0"
+  },
+  "Wasted Return of LOD TTW": {
+   "files": 2,
+   "version": "1.0 (Maine version)"
+  },
+  "Wasteland Flora Overhaul": {
+   "files": 5,
+   "version": "3.85"
+  },
+  "World look_separator": {
+   "files": 0,
+   "version": ""
+  },
+  "YUP TTW": {
+   "files": 5,
+   "version": ""
+  },
+  "kNVSE": {
+   "files": 5,
+   "version": ""
+  }
+ },
+ "profile": {
+  "fallout.ini": "3872508c76dad745",
+  "falloutcustom.ini": "08ced2333941b74f",
+  "falloutprefs.ini": "88539859b76a2814",
+  "loadorder.txt": "7d6ee192186a924a",
+  "modlist.txt": "93e34e5f54e4541b",
+  "plugins.txt": "006d486acf603ae3"
+ }
+}
