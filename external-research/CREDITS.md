@@ -28,3 +28,13 @@ promptly.
 ## Sources (2026-11-25)
 
 - **df4l**, FNVVR Reborn releases v0.21.0 and v1.0.0 — https://github.com/df4l/FNVVR/releases
+
+## Sources (2026-12-12)
+
+- **Ashens2014**, Animated Foliage for Fallout New Vegas and Italian cypress trees Animated; the authors of Wasteland Trees Given Idle movement and Animated Interior Decorations, and the commenters on those pages — https://www.nexusmods.com/newvegas/mods/72237, https://www.nexusmods.com/newvegas/mods/72312, https://www.nexusmods.com/newvegas/mods/72597, https://www.nexusmods.com/newvegas/mods/72413, https://www.nexusmods.com/newvegas/mods/79502
+- **Nexus Mods forums**, "Tutorial: Working with the NiControllerManager" — https://forums.nexusmods.com/topic/984792-tutorial-working-with-the-nicontrollermanager/
+- **Beyond Skyrim wiki** contributors, NIF notes (the "Tree anim" shader flag) — https://wiki.beyondskyrim.org/wiki/User:Gamma_Metroid/sandbox
+- **UESP Construction Set wiki** contributors, Tree — https://cs.uesp.net/wiki/Tree
+- **momusdigital and the fnvdecomp.com contributors**, fnv_decomp (wind fields, SpeedTree wind; clang header work by NoahBPeterson) — https://github.com/momusdigital/fnv_decomp
+- **df4l**, FNVVR Reborn releases v1.1.0 to v1.2.2, with the reporters and suggesters named there (KainClozed, Darth-Postal, joschi127) — https://github.com/df4l/FNVVR/releases
+- **HUNK2**, fnv-mcp (checked, no change since 0.5.2b) — https://github.com/HUNK2/fnv-mcp
