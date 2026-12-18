@@ -1,4 +1,6 @@
-# IT NEVER GETS OLD WHEN SOMETHING BLOWS UP IN VR!
+# It never gets old
+
+An upcoming Wabbajack modlist.
 
 Tefa's own modlist for playing **Tale of Two Wastelands** (Fallout 3 and New Vegas as one game) in virtual reality,
 with **Tale of Two Realities (TTWVR)** as the VR mod underneath. This is our own work: the list's VR setup, its
