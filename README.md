@@ -2,18 +2,6 @@
 
 An upcoming Wabbajack modlist.
 
-Tefa's own modlist for playing **Tale of Two Wastelands** (Fallout 3 and New Vegas as one game) in virtual reality,
-with **Tale of Two Realities (TTWVR)** as the VR mod underneath. This is our own work: the list's VR setup, its
-fixes, its look and every tool in this repository were made here.
-
-**Built upon the work of others** (see Credits): the mod selection and the list's own patches come from
-SpringHeelJon's Begin Again modlist, which this list builds upon with his permission. This list is **not
-affiliated with or endorsed by Begin Again or its author**; please do not take questions or faults about this list
-to him, or to KUPOkinz (TTWVR) or the TTW team. Open an issue here instead.
-
-Earlier names of this project: `ba-ttr-vr-bridge` (2026-11-09), Atomic Fork VR (2026-11-19). Dated notes in this
-repository keep the name that was current when they were written; the raw logs in `runs/` are left as recorded.
-
 ## How we work
 
 - **The VR mod and the base list are never edited in place.** Whatever we change lives in our own small mods
@@ -43,6 +31,18 @@ repository keep the name that was current when they were written; the raw logs i
 - `reports/`: which files the VR mod and the list both supply, and who wins.
 
 ## Credits
+
+Tefa's own modlist for playing **Tale of Two Wastelands** (Fallout 3 and New Vegas as one game) in virtual reality,
+with **Tale of Two Realities (TTWVR)** as the VR mod underneath. This is our own work: the list's VR setup, its
+fixes, its look and every tool in this repository were made here.
+
+**Built upon the work of others:** the mod selection and the list's own patches come from
+SpringHeelJon's Begin Again modlist, which this list builds upon with his permission. This list is **not
+affiliated with or endorsed by Begin Again or its author**; please do not take questions or faults about this list
+to him, or to KUPOkinz (TTWVR) or the TTW team. Open an issue here instead.
+
+Earlier names of this project: `ba-ttr-vr-bridge` (2026-11-09), Atomic Fork VR (2026-11-19). Dated notes in this
+repository keep the name that was current when they were written; the raw logs in `runs/` are left as recorded.
 
 - **SpringHeelJon**: the Begin Again modlist, whose mod selection, patches, merges and settings this list builds
   upon. Thank you for allowing it.
