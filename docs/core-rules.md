@@ -283,3 +283,14 @@ What it changes:
   be bought. ❓ to read in the clinic's dialogue before building.
 - ❓ The same for skills (a bobblehead's +10 at a full skill, a book at 100)? Asked on the board together with the
   "at its ceiling" question.
+
+## 8. Read in the running game, 2026-12-22 (simulator, one run)
+
+- The level cap in this list is 60 (`GetGameSetting iMaxCharacterLevel`). `[verified-live, n=1]` Ours will be 50.
+- **SPECIAL from 0: the game takes the number but treats it as 1.** Strength set to 0 reads 0, yet carry weight stays
+  at the value for Strength 1 and the value the game works with stays 1. `[verified-live, n=1]` So "from 0" would be a
+  number on the screen whose first point does nothing; **the honest floor is 1**, and the sums of sections 1 and 2
+  hold: 63 SPECIAL points, 17 from the world, 46 for level-ups (no Intense Training needed), skills 13 x 99.
+  If Tefa wants the 0 anyway, our add-on would have to make 0 really count (carry weight, health and the rest worked
+  out by us): possible, more work. Asked on the board.
+- Detail: `modding-notes/2026-12-22-first-start-new-mods-core-rules-live-evp-fly-camera.md`.
