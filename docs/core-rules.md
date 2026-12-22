@@ -523,3 +523,5 @@ jump at the walk code's start; Titans needs kNVSE); the armor pool's hook is the
 they are"*. Read as (this session's reading): the bobbleheads keep giving their points, all 20, because the sums of
 sections 10 and 12 work with them as they are; nothing about them is rebuilt, Intense Training stays dropped. If he
 meant something else, the row comes back.
+
+Confirmed by Tefa the same afternoon ("14 yes"): the bobbleheads keep their points, all 20.
