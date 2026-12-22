@@ -1,4 +1,4 @@
-# 2026-12-22 (evening): skills from 0 for the player ONLY, the world's SPECIAL points counted by name, two screen fixes: BUILT, never started
+# 2026-12-22 (late afternoon, 16:30): skills from 0 for the player ONLY, the world's SPECIAL points counted by name, two screen fixes: BUILT, never started
 
 Session: /pd on the Build PC, Fable, no game running (Tefa: building only; a Silent Hill 2 window held the headset).
 Everything here is `[compile-verified]` and `[inferred-static]` (read off the game's rebuilt source, fnv_decomp, and
@@ -55,13 +55,13 @@ after about 150 rule checks (not at once, so a screen that cannot open does not 
 
 ## 4. FO-036: ⚠️ the afternoon's reading was read the wrong way round, and the fix for it
 
-The afternoon note says: "with Nerd Rage on, permanent Strength stays 0, so the overflow is a plain check on the
-permanent value passing 10". `[disproved 2026-12-22 evening, static]` **The reading is right, the conclusion is not:**
+The 15:00 note (2026-12-22c) says: "with Nerd Rage on, permanent Strength stays 0, so the overflow is a plain check on the
+permanent value passing 10". `[disproved 2026-12-22 late afternoon, static]` **The reading is right, the conclusion is not:**
 bobbleheads, implants, both spines and both ant perks give their point in exactly the same way Nerd Rage does, as a
 lasting ability (`tools/core_rules/perm_stats.py abilities`: `BobbleStrength` Strength +1, `ImplantStrengthBoost`
 +1, `NVDLC03ReinforcedSpineStrBoostAE` +2, ... beside `PerkNerdRage` Strength +10). No script line writes a stat for
 any of them. So the game counts NONE of the world's points as permanent: a check on the permanent value would never
-see a bobblehead. Two things followed that were wrong as built this afternoon:
+see a bobblehead. Two things followed that were wrong as built at 15:00:
 - the skill ceiling (rule 6) read only the permanent value, so a bobblehead would not have raised a ceiling;
 - "room for a SPECIAL point" read only the permanent value, so level points could fill a stat to 10 with the world's
   points wasted on top.
@@ -81,7 +81,7 @@ see a bobblehead. Two things followed that were wrong as built this afternoon:
 - **The overflow:** where the player's own points + the world's points pass 10, the surplus comes off the player's
   own points and waits as free SPECIAL points; the screen of rule 5 offers them. Same result as "the world point
   becomes a free point", in either order of building. *It runs in the main loop after every writer; the stat is
-  decided by the writers before it; it measures, acts (the same `SetAV` rule 4 uses, seen working this afternoon) and
+  decided by the writers before it; it measures, acts (the same `SetAV` rule 4 uses, seen working in the 15:00 start) and
   measures again, and counts nothing if the stat did not move as asked.*
 - The skill ceiling and "room for a point" now both read own + world.
 

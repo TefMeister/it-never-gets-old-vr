@@ -513,7 +513,7 @@ played); the Pip-Boy's own pages at 0; Intense Training's screen (it is off the 
 
 **FO-036, the reading:** with Nerd Rage on, Strength reads current 10, permanent 0. ~~A timed boost is not
 "permanent", so the overflow is a plain check on the permanent value passing 10. No list of sources needed.~~
-`[disproved 2026-12-22 evening]`: the bobbleheads, implants, spines and ant perks are lasting abilities exactly like
+`[disproved 2026-12-22 late afternoon]`: the bobbleheads, implants, spines and ant perks are lasting abilities exactly like
 Nerd Rage, so the game counts none of them as permanent either. Section 14 has what was built instead.
 
 **From the reader (static, `engine-research/2026-12-22-reader/`):** FO-037's cause is most likely kNVSE (it writes a
@@ -528,7 +528,7 @@ meant something else, the row comes back.
 
 Confirmed by Tefa the same afternoon ("14 yes"): the bobbleheads keep their points, all 20.
 
-## 14. Built 2026-12-22 evening, no game started (`[compile-verified]`, `[inferred-static]`): what changed after the desk start
+## 14. Built 2026-12-22 late afternoon, no game started (`[compile-verified]`, `[inferred-static]`): what changed after the desk start
 
 The full account, with every address: `modding-notes/2026-12-22d-player-only-skills-world-points-by-name-built.md`.
 
