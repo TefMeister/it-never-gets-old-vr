@@ -479,3 +479,47 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 17 | Armor as a pool for everyone | shape written (section 3), not started | FO-031 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
+
+## 13. The first desk start, 2026-12-22 afternoon (three short runs, simulator): what is proven, what is not
+
+The full account is `modding-notes/2026-12-22c-core-rules-first-desk-start-results.md`. In short `[verified-live 2026-12-22, n=1 each unless said]`:
+
+| Rule | On the desk |
+| --- | --- |
+| 1 SPECIAL 0 really counts | ✅ carry weight 150 at Strength 0, health follows Endurance 0 |
+| 2 six skill points per level-up | ✅ the game's 11 became 6, three level-ups |
+| 3 no tag skills, 3 SPECIAL points instead | ✅ no tag screen; after the opening film the game's own SPECIAL screen came with 3 points |
+| 4 SPECIAL starts at 0 | ❌ never ran as built (xNVSE runs commands from its own copy of the command table), ✅ after the fix: the two commands are taken at their own first bytes; a new character went 5 x 7 -> 0 x 7 with no screen |
+| 5 one SPECIAL point per level-up | ✅ waits for the level-up screen to close, then the SPECIAL screen with the waiting points |
+| 6 ceiling 10 x stat, with a bank | ✅ stops at the ceiling, banks the rest, gives it back when the stat rises |
+| 7 a book at a full skill waits | ✅ stays in the bag; with room it teaches 1 and is used up |
+
+**New character, read live:** all seven stats 0, every skill 0, health 100, carry weight 150, action points 65.
+
+**Not proven yet:** that the start quest carries on past the baby book and the G.O.A.T. (the birth scene was not
+played); the Pip-Boy's own pages at 0; Intense Training's screen (it is off the list anyway).
+
+**Three things the start turned up:**
+1. ❌ **NPCs lose their skills** (check 8, F-513). The same level 1 Raider: Guns 34, Melee 32, Unarmed 28, Explosives
+   15, Sneak 19 without our plugin; all 0 with it. The plugin's "skills from 0" settings (the two multipliers, the base
+   settings, the tag bonus) are the same sum NPCs without numbers of their own are made from. **So those settings must
+   come OUT of the plugin, and "the player starts every skill at 0" must be done by the add-on, for the player only**
+   (at the new game, beside rule 4: take the derived points off once; and keep SPECIAL from adding skill points to the
+   player later, since the engine re-derives when a stat changes: to read in `AVDeriveSkill`'s callers first).
+   Until that is built, enemies in the test profile are worse shots than they should be.
+2. **The SPECIAL point screen shows a 0 as 1** (F-512). It writes the right number. The picture only.
+3. **A SPECIAL screen closed without Done loses its points** (only a forced close does that today). Make rule 5 count
+   points as given when the stats have risen, not when the screen opens.
+
+**FO-036, the reading:** with Nerd Rage on, Strength reads current 10, permanent 0. A timed boost is not "permanent",
+so the overflow is a plain check on the permanent value passing 10. No list of sources needed.
+
+**From the reader (static, `engine-research/2026-12-22-reader/`):** FO-037's cause is most likely kNVSE (it writes a
+jump at the walk code's start; Titans needs kNVSE); the armor pool's hook is the health call inside `Actor::HitMe`
+(0x0089B287), with JIP LN already sitting on the damage sum and the wear block; 32 books per skill is the cheapest
+"same number for every skill" (416 books, about 11 small plugin edits).
+
+**FO-039, answered 2026-12-22 (Tefa, word for word):** *"and if bobbleheads don't need changing, then they good as
+they are"*. Read as (this session's reading): the bobbleheads keep giving their points, all 20, because the sums of
+sections 10 and 12 work with them as they are; nothing about them is rebuilt, Intense Training stays dropped. If he
+meant something else, the row comes back.

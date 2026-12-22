@@ -57,6 +57,7 @@ static const DWORD CHARGEN_CALLS[]     = { 0x005D71BC, 0x005D71D6, 0x005D725C, 0
 static const DWORD SLOT_SPECIAL_BOOK   = 0x01195568, FN_SPECIAL_BOOK = 0x005CEFE0; // command table: execute slot
 static const DWORD SLOT_LOVE_TESTER    = 0x011963C8, FN_LOVE_TESTER  = 0x005CF5E0;
 static const DWORD FN_MENU_MODE        = 0x0059C380; // the game's own MenuMode test (0 = any menu)
+static const BYTE  START_SCREEN_BYTES[] = { 0x55, 0x8B, 0xEC, 0x51, 0x83 };   // both commands begin like this
 static const BYTE  MENU_MODE_BYTES[]   = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x08 };
 static const DWORD BOOK_CHECK          = 0x00515131; // call edx (permanent skill); cmp eax, 200; (jge = do not teach)
 static const BYTE  BOOK_CHECK_BYTES[]  = { 0xFF, 0xD2, 0x3D, 0xC8, 0x00, 0x00, 0x00 };
@@ -169,12 +170,18 @@ static DWORD RepointCall(DWORD site, DWORD expect, void* to, const char* what)  
     if (!Write(site + 1, &rel, 4)) { Log("%s: could not write at 0x%08X", what, site); return 0; }
     return target;
 }
-static bool SwapSlot(DWORD slot, DWORD expect, void* to, const char* what)
+
+// A command is taken at its own first bytes, not in the game's command table: xNVSE runs every command from its own
+// copy of that table, so a slot changed in the game's table is never used (seen live 2026-12-22: the baby book opened).
+// The command is never run again, so a plain jump is enough; nothing of it has to be kept.
+static bool EntryJump(DWORD fn, void* to, const char* what)
 {
-    if (*(DWORD*)slot != expect) { Log("%s: slot 0x%08X holds 0x%08X, not 0x%08X: LEFT ALONE, this rule is OFF", what, slot, *(DWORD*)slot, expect); return false; }
-    DWORD v = (DWORD)to;
-    bool ok = Write(slot, &v, 4);
-    Log("%s: command slot 0x%08X %s", what, slot, ok ? "is ours now" : "could not be written");
+    if (!Same(fn, START_SCREEN_BYTES, sizeof(START_SCREEN_BYTES), what)) return false;
+    BYTE jump[5] = { 0xE9 };
+    LONG rel = (LONG)((DWORD)to - (fn + 5));
+    memcpy(jump + 1, &rel, 4);
+    bool ok = Write(fn, jump, 5);
+    Log("%s: the command at 0x%08X %s", what, fn, ok ? "is ours now" : "could not be written");
     return ok;
 }
 
@@ -357,8 +364,8 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
     if (gates) g_charGen = (CharGenCreate_t)FN_CHARGEN_CREATE;
     Log("lever 3: %d of %d screen calls go through us", gates, (int)(sizeof(CHARGEN_CALLS) / sizeof(DWORD)));
 
-    SwapSlot(SLOT_SPECIAL_BOOK, FN_SPECIAL_BOOK, (void*)&StartScreenGate, "lever 4 (baby book)");
-    SwapSlot(SLOT_LOVE_TESTER, FN_LOVE_TESTER, (void*)&StartScreenGate, "lever 4 (Vigor Tester)");
+    EntryJump(FN_SPECIAL_BOOK, (void*)&StartScreenGate, "lever 4 (baby book)");
+    EntryJump(FN_LOVE_TESTER, (void*)&StartScreenGate, "lever 4 (Vigor Tester)");
 
     if (Same(BOOK_CHECK, BOOK_CHECK_BYTES, sizeof(BOOK_CHECK_BYTES), "lever 7")) {
         BYTE patch[7] = { 0xE8, 0, 0, 0, 0, 0x85, 0xC0 };                 // call BookGate; test eax, eax  (jge follows)

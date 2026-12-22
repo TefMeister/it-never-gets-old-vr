@@ -18,6 +18,8 @@ for site in arr('CHARGEN_CALLS'):
 say(sorted(exe.calls(num['FN_CHARGEN_CREATE'])) == sorted(arr('CHARGEN_CALLS')), 'lever 3: those are ALL the callers')
 for slot, fn in (('SLOT_SPECIAL_BOOK', 'FN_SPECIAL_BOOK'), ('SLOT_LOVE_TESTER', 'FN_LOVE_TESTER')):
     say(struct.unpack_from('<I', exe.b, exe.off(num[slot]))[0] == num[fn], 'lever 4: %s holds the command' % slot)
+    want = bytes(arr('START_SCREEN_BYTES')); o = exe.off(num[fn])
+    say(exe.b[o:o + len(want)] == want, 'lever 4: %s begins with the bytes the jump expects' % fn)
 for site, name in (('FN_MENU_MODE', 'MENU_MODE_BYTES'), ('BOOK_CHECK', 'BOOK_CHECK_BYTES')):
     want = bytes(arr(name)); o = exe.off(num[site])
     say(exe.b[o:o + len(want)] == want, '%s: the bytes are the game\'s own' % site)
