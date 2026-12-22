@@ -5,7 +5,7 @@
 #   - skills start at 0 and SPECIAL hands out no skill points (the 14 skill bases and the two multipliers to 0);
 #   - no tag bonus; a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
 #   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
-#   - Almost Perfect and No Weakness can no longer be taken; Intense Training has 1 rank.
+#   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it).
 # How: settings are written as overrides where a master already has the record, as new records where only the engine
 # knows the name (the game matches settings by name). The three perks are TTW's own records copied whole with one
 # byte changed, so the master list is TTW's own list + TTW itself and every id inside the copies stays valid.
@@ -29,8 +29,8 @@ SKILLS = ['Barter', 'BigGuns', 'EnergyWeapons', 'Explosives', 'Lockpick', 'Medic
 SETTINGS = [('iMaxCharacterLevel', LEVEL_CAP), ('iLevelUpSkillPointsBase', SKILL_POINTS_PER_LEVEL),
             ('fAVDTagSkillBonus', 0.0), ('fBookPerkBonus', 1.0), ('fAVDSkillPrimaryBonusMult', 0.0), ('fAVDSkillLuckBonusMult', 0.0)] + \
            [('fAVDSkill%sBase' % s, 0.0) for s in SKILLS]
-PERK_NOT_TAKEABLE = ['DLC03AlmostPerfect', 'DLC03NoWeakness']        # DATA byte 3 = playable
-PERK_RANKS = {'IntenseTraining': 1}                                  # DATA byte 2 = ranks
+PERK_NOT_TAKEABLE = ['DLC03AlmostPerfect', 'DLC03NoWeakness', 'IntenseTraining']   # Intense Training: Tefa 2026-12-22 "if intense training not needed drop it"        # DATA byte 3 = playable
+PERK_RANKS = {}                                                     # DATA byte 2 = ranks
 BASE = 'taleoftwowastelands.esm'                                     # whose master list ours copies
 
 

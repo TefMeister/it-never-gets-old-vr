@@ -375,7 +375,7 @@ own and compares each perk with the master's record field by field: exactly one 
 `[verified-numerically]`. Its master list is TTW's own list + TTW. It carries: level cap 50 (both records named
 `iMaxCharacterLevel`), `iLevelUpSkillPointsBase` 6, `fAVDTagSkillBonus` 0, the 14 `fAVDSkill...Base` settings 0,
 `fAVDSkillPrimaryBonusMult` and `fAVDSkillLuckBonusMult` 0 (new records: no master has them, the engine knows the
-names), `fBookPerkBonus` 1, Almost Perfect and No Weakness not takeable, Intense Training 1 rank.
+names), `fBookPerkBonus` 1, Almost Perfect, No Weakness and (since section 12) Intense Training not takeable.
 
 Found on the way `[inferred-static]`:
 - **A book's value is already 1 / 2.** The engine teaches `fBookPerkBonus` points (TTW: 1) and Comprehension's perk
@@ -433,3 +433,49 @@ Books do wait unused (rule 7). The level-up screen still lets points be put abov
 - **The implant clinic** refuses a stat at 10 in its dialogue: our own version of that line (FO-036), not started.
 - **The eight traits, the starter kit, the books evened out:** proposals first (Tefa picks).
 - **Educated** does nothing any more (rule 2): it needs a new effect or to leave the list. To ask.
+
+## 12. Tefa's third answers, 2026-12-22 afternoon (word for word), and THE LIST OF WHAT NEEDS CHANGING LATER
+
+> 11 yes 12 we'll change it - please log down everything that needs changing later 13 bobbleheads give perks that are
+> otherwise unobtainable - needs thinking what 14 if intense training not needed drop it, same amount of skill books
+> 15 print and save
+
+- **11: the game may be started** for the desk start (section 11's eight checks).
+- **12: Educated will get a new effect** (FO-040). What: open.
+- **13: bobbleheads give perks that cannot be got any other way** (FO-039), instead of points. Which perk each one
+  gives: needs thinking, with Tefa. ❓ To confirm once: all 20 bobbleheads (the 7 SPECIAL ones and the 13 skill ones),
+  or only the skill ones the question was about.
+- **14: Intense Training is dropped** (the plugin now makes it not takeable; done the same hour) **and every skill has
+  the same number of books** (decided; the number and the placing are still to build).
+
+⚠️ **13 moves the sums, and it touches 14.** As built today the sums count bobblehead points:
+- SPECIAL: 49 level-ups + 3 at the start + 18 from the world = 70. If the 7 SPECIAL bobbleheads give perks instead
+  of points, the world gives 11 and **7 points are missing**. Then Intense Training IS needed again (7 ranks), or the
+  points come from somewhere else. So "drop it" holds only while the SPECIAL bobbleheads keep their point.
+- Skills: bobbleheads were 120 of the 1,300 points. Without them: 313 + 120 = 433 for level-ups and books to make up
+  (for example 8 per level-up = 392, the rest from the evened-out books).
+Nothing is rebuilt for this until Tefa has said which bobbleheads change.
+
+### Everything that needs changing later (one list; a line leaves it when it is built AND seen in the game)
+
+| # | What | State | ID |
+| --- | --- | --- | --- |
+| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | Tefa: "we'll change it"; what: open | FO-040 |
+| 2 | Bobbleheads: a perk that cannot be got any other way, instead of points; 20 perks to think up | needs thinking with Tefa; which bobbleheads: to confirm | FO-039 |
+| 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
+| 4 | The same number of books for every skill: pick the number, place or remove copies with our plugin, fix the four Honest Hearts crates | decided, not built | FO-030 |
+| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect | proposal to Tefa first | FO-029 |
+| 6 | The starter kit, one for everyone: its contents | proposal to Tefa first | FO-035 |
+| 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
+| 8 | The implant clinic refuses a stat at 10: our own version of that line | not started | FO-036 |
+| 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
+| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | to ask | FO-038 |
+| 11 | Comprehension stays as it is (2 instead of 1); Retention, Swift Learner untouched | nothing to do, listed so it is not asked again | - |
+| 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | later step of the add-on | FO-034 |
+| 13 | Quest skill rewards above the ceiling (Covert Ops, Survival Guru, the Speech talk): banked today | fine unless Tefa says otherwise | FO-034 |
+| 14 | Perks that only made sense with the old numbers, to go through one by one: Almost Perfect and No Weakness (off the list, done), Intense Training (off the list, done; see 3), skill-check perks with high SPECIAL needs at low levels | a read-through of all playable perks' requirements against the new start at 0 | FO-029 |
+| 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
+| 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
+| 17 | Armor as a pool for everyone | shape written (section 3), not started | FO-031 |
+| 18 | Simple resources and crafting | frame only | FO-032 |
+| 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
