@@ -23,7 +23,7 @@ unless it says otherwise.
 > cook, LEATHER, SCRAP METAL to fix and craft armor. we'll figure out the specifics for all that later. please start
 > the long journey for that.
 
-Feature IDs: FO-029 SPECIAL from 1, FO-030 skills from 1 to exactly 100, FO-031 armor as extra health, FO-032 simple
+Feature IDs (FO-034 the skill ceiling and FO-035 starter items came with the answers, section 6): FO-029 SPECIAL from 1, FO-030 skills from 1 to exactly 100, FO-031 armor as extra health, FO-032 simple
 resources and crafting, FO-033 the three mods Tefa named + the new TTWVR. EVP on Fallout is the existing FO-022.
 
 **How it survives updates:** everything is our own mod on top (one plugin `It Never Gets Old - Core Rules.esp` at the
@@ -232,3 +232,37 @@ which of the six resources.
    Comprehension is dropped?
 5. Is "skills no longer grow from SPECIAL" fine? (It has to be, for an exact 100.)
 6. Armor: player only, or enemies and companions too?
+
+## 6. Tefa's answers, 2026-12-22 (word for word) and what they change
+
+> 16 does the game accept everything starting from 0? 17 keep ones without points 18 no tag skills only starter items
+> 19 books can be read whenever, just comprehension is needed to get all the points 20 yes, skills can go up to 10
+> points per i level of special - so to have 20 lockpick i would need 2 perception - and so for all governing skills.
+> 21 everyone.
+
+- **Traits (choice 2): DECIDED.** The traits that give or take SPECIAL or skill points go out of the list (Small Frame,
+  Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded); the others stay.
+  ❓ or keep those eight with the point part taken off and the rest of their effect left: to ask once.
+- **Tag skills (choice 3): DECIDED, none.** No tag bonus, no Tag! perk. "Only starter items" (FO-035): ❓ a fixed
+  starter kit for everyone, or picked by the player in place of the tag screen: to ask once.
+- **Comprehension (choice 4): DECIDED.** Books can be read at any time: 1 point without the perk, 2 with it. Reading
+  early loses that point for good; that is accepted, the perk is what makes 100 reachable.
+- **Skills and SPECIAL (choice 5): DECIDED, and a new rule (FO-034): a skill can never be higher than 10 x its
+  governing SPECIAL stat.** SPECIAL no longer hands out skill points; it is the ceiling. Lockpick 20 needs
+  Perception 2. Governing stats as the game has them: Strength: Melee Weapons. Perception: Energy Weapons, Explosives,
+  Lockpick. Endurance: Survival, Unarmed. Charisma: Barter, Speech. Intelligence: Medicine, Repair, Science. Agility:
+  Guns, Sneak. Luck: none. So every skill at 100 needs six stats at 10; Luck's 10 is for the SPECIAL count only.
+  To build: our add-on holds the ceiling everywhere a skill can rise (level-up screen, books, bobbleheads, quest
+  rewards). ❓ a book or bobblehead used AT the ceiling: my advice is that it is not used up (the book stays in the
+  bag, "you cannot learn more yet"), otherwise 100 becomes unreachable by accident.
+- **Armor (choice 6): DECIDED, everyone:** player, companions, enemies, creatures with armor values.
+- **SPECIAL way (choice 1): still open**, because of the new question "from 0?":
+  - Skills from 0: certain to work, the game's own start script already sets every skill to 0. `[inferred-static]`
+  - SPECIAL from 0: not proven. `[hypothesis]` the game treats 1 as the floor of a SPECIAL stat (its own penalties
+    stop at 1, the screens show 1 to 10). One console line in the running game settles it
+    (`player.setav strength 0`, then look at the Pip-Boy, carry weight and health).
+  - The sums if 0 works: SPECIAL 7 x 10 = 70; the world gives 17; 53 left; one point on each of the 49 level-ups + 4:
+    **Intense Training with 4 ranks** fits exactly, and no level is left without a point. Skills 13 x 100 = 1,300;
+    the world gives about 1,031 minus the tag bonus (already not counted); about 269 for level-ups = 5 per level + 24
+    from a small fix.
+  - The sums if the floor is 1 (section 1 and 2 above): 46 level points for 49 level-ups, no Intense Training.
