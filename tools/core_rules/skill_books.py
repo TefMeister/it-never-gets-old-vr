@@ -6,6 +6,9 @@ from collections import defaultdict
 import esm
 
 OUT = sys.argv[1]
+# BOOK DATA holds the skill's own index (0 = Barter ... 13 = Unarmed), not an actor value number
+SK = ['Barter', 'Big Guns', 'Energy Weapons', 'Explosives', 'Lockpick', 'Medicine', 'Melee Weapons', 'Repair', 'Science',
+      'Guns', 'Sneak', 'Speech', 'Survival', 'Unarmed']
 books = {}
 for key, (fid, typ, edid, full, off) in esm.winners(('BOOK',)).items():
     _, flags, _, subs = esm.record(fid, off)
@@ -15,7 +18,7 @@ for key, (fid, typ, edid, full, off) in esm.winners(('BOOK',)).items():
     bflags, skill, value, weight = struct.unpack_from('<BbIf', d)
     if skill == -1:
         continue
-    books[key] = dict(edid=edid, name=full, skill=skill, skill_name=esm.AV.get(skill, str(skill)), flags=bflags,
+    books[key] = dict(edid=edid, name=full, skill=skill, skill_name=SK[skill] if 0 <= skill < len(SK) else str(skill), flags=bflags,
                       value=value, winner=esm.files[fid][1], script=None, uses=[])
     s = esm.first(subs, b'SCRI')
     if s:

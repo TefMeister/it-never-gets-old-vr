@@ -294,3 +294,35 @@ What it changes:
   If Tefa wants the 0 anyway, our add-on would have to make 0 really count (carry weight, health and the rest worked
   out by us): possible, more work. Asked on the board.
 - Detail: `modding-notes/2026-12-22-first-start-new-mods-core-rules-live-evp-fly-camera.md`.
+
+## 9. The reachability check of the skill books (2026-12-22, the session's background reader; all `[inferred-static]`)
+
+Full findings: `modding-notes/2026-12-22-reader-skill-book-reachability.md`. Second-hand until looked at in the game;
+the points marked ❓ there need one look each. What it changes:
+
+- **Obtainable skill books: 418, not 436** (413 if five doubtful copies are also out). Out of the count: 13 copies in
+  a door-less TTW test room, 2 in other developer rooms, one Vault 101 Barter book counted twice, and the player
+  homes' theme books (Megaton OR Tenpenny, never both).
+- Per skill, with the Megaton house / with the Tenpenny suite: Barter 32 / 32, Energy Weapons 32 / 31, Explosives 32,
+  Guns 32, Lockpick 32, Medicine 32, Melee Weapons 32, Repair 32, Science 33 / 34, Sneak 34, Speech 32, Survival 31,
+  Unarmed 32. So the world is far more even than the first count said: 32 nearly everywhere.
+- Doubtful: the two Enclave overpass-camp copies (TTW seems to have tied their switch in a circle, so they may never
+  appear), Derek Pacion's Grognak (a child who cannot be killed; pickpocket only), two copies that exist only if the
+  ghouls are let into Tenpenny Tower, and Ignacio Rivas's Science book (one of the HELIOS One endings).
+- The Wasteland Survival Guide gives TWO books (Science and Speech), each for an optional objective, not either/or.
+- **Honest Hearts crates:** 85 % of crates hold no book; on average the four crates give about one book in total, from
+  seven skills at random. They become fixed in our plugin (or lose their books).
+- **Lonesome Road does give one free SPECIAL point** (its end quest runs `AddSpecialPoints 1`; TTW gives it only while
+  some stat is under 10) **and one free extra TAG skill** (`AddTagSkills 1`): the tag has to go with "no tag skills".
+  So the world's SPECIAL points are **18**, not 17.
+
+### The sums again (floor 1)
+
+- SPECIAL: 63 needed, the world gives 18, **45 for the 49 level-ups** (one every level-up except four), no Intense
+  Training. With a real 0 as floor: 70 needed, 52 left: one every level-up + Intense Training with 3 ranks.
+- Skills: 1,287 needed. Books 418 x 2 = 836, bobbleheads 120, Covert Ops 9, Survival Guru 12, the Speech talk 10 =
+  987. Left for level-ups: 300 = **6 skill points per level-up** (294) + 6 from a small fix. With the five doubtful
+  copies out (826): 310, still 6 per level + 16. The exact last few points are set once the doubtful copies are
+  looked at in the game and the crates are fixed.
+- To settle exactness, the simplest lever is ours: our plugin can place or remove a handful of books so every skill
+  has the same number (for example 32 each = 416), which also makes "find everything" fair across skills.
