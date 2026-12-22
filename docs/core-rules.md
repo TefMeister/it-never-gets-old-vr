@@ -570,8 +570,8 @@ The full account, with every address: `modding-notes/2026-12-22e-level-up-screen
 add-on writes those two numbers when the game fills the row in. A click on the + arrow is checked once more in code,
 so a changed layout file cannot let a point through.
 
-**Decided by me, for Tefa to overrule:** skill points that find no room are carried to the next level-up (not lost,
-not banked on a skill of the game's choosing).
+**Decided (Tefa 2026-12-22 evening, asked whether to keep it: *"11 yes"*):** skill points that find no room are
+carried to the next level-up (not lost, not banked on a skill of the game's choosing).
 
 **Known rough edges:** on the SPECIAL screen a point put into a stat that then reads 1 cannot be taken back with the
 - arrow (the layout's own "lowest value" is 1); Reset on that screen still works. A perk's skill bonus previewed on
