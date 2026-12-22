@@ -476,7 +476,9 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 14 | Perks that only made sense with the old numbers, to go through one by one: Almost Perfect and No Weakness (off the list, done), Intense Training (off the list, done; see 3), skill-check perks with high SPECIAL needs at low levels | a read-through of all playable perks' requirements against the new start at 0 | FO-029 |
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
-| 17 | Armor as a pool for everyone | shape written (section 3), not started | FO-031 |
+| 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
+| 20 | Everything that gave Damage Resistance or Damage Threshold does nothing now and needs a new effect: Med-X, Slasher, Battle Brew and the other DR/DT chems and foods, Toughness, the Sub-Dermal Armor implant, Stonewall-type perks, the DT bonus of reinforced armor variants | list to make from the plugins, then a proposal | FO-031 |
+| 21 | The armor numbers: how much one condition point stops, helmets, power armor, the pool of creatures and robots | first numbers built as proposals (section 17); Tefa sets them | FO-031 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -600,3 +602,54 @@ The full account: `modding-notes/2026-12-22f-third-build-desk-start-own-points-a
   point placed on the SPECIAL screen in a stat that holds a world point.
 - **The clinic's number of implants:** no limit by Endurance in this list (YUP TTW's greeting has no script);
   `inbox/2026-12-22-mod-clinic-implant-count.md`. Whether to add one is Tefa's choice.
+
+## 17. Armor is extra health: BUILT 2026-12-23, no game started (`[compile-verified]`, `[inferred-static]`) (FO-031)
+
+Rule 13 of the add-on, in its own source file `core-rules/ngo_armor_pool.cpp` (the main file stays under the size
+budget; `ngo_shared.h` is what the two share). Installed in the test profile's mod folder; the file it replaced is
+kept beside the build (`core-rules/out/ngo_core_rules.installed-2026-12-22-1946.dll`, on this PC only).
+
+**What changed against section 3's plan:** in this list the hit maths is NOT the game's own. JIP LN's option
+`bIgnoreDTDRFix` is on (`JIP LN Settings INI`), so JIP's function `CalculateHitDamageHook` works out every hit
+`[measured: the ini; JIP's public source read 2026-12-23]`. `[disproved 2026-12-23]` the reader note's "make DR and DT
+read 0 at 0x009B5B33 and 0x009B5C85": those two reads are in the game's function, which never runs here.
+
+**Part (a): armor values reduce nothing.** Damage Resistance (actor value 18) and Damage Threshold (76) read 0 for
+every actor. Done where a value is READ: the "current value" functions (slots 2 and 3) in the function tables of the
+actor-value part of the four actor classes (`tools/core_rules/reader/av_tables.py` prints them from the program file:
+actor 0x0108418C, character 0x010869A4, creature 0x01086FE4, player 0x0108A974). JIP's maths and the game's both read
+the two values through these, so one change serves both. All eight slots must hold the game's own functions or
+nothing is written. Step order: 1 the value is read (ours) -> 2 the hit maths -> 3 the hit is applied.
+What is NOT switched off: blocking (it adds to the threshold inside the hit maths) and perks that change the
+threshold through the perk entry points.
+
+**Part (b): the pool.** At the health call inside `Actor::HitMe` (0x0089B287, 8 bytes become a call to ours):
+the worn piece is picked the game's way (head hit: the helmet; any other: the body armor), its condition is read,
+the actor's own "wear this piece" is asked to take the damage off it (so the "badly damaged" message, the perks on
+wear and god mode stay the game's), the condition is read again. If the piece went down, that much of the hit is
+stopped; the rest goes to health. The hit record's wear field is zeroed, so the game's (here: JIP's) own wear step
+later in the same hit does nothing. Step order: 1 hit maths -> 2 TTWVR's HitMe hook -> 3 HitMe up to the health call
+-> 4 OURS -> 5 health taken -> 6 the old wear step (now idle).
+
+**The numbers built (proposals, named in the file's settings table; Tefa sets them):**
+
+| Name | Value | Meaning |
+| --- | --- | --- |
+| `POOL_PER_CONDITION` | 1.0 | health damage one condition point stops |
+| `HEAD_HITS_USE_HELMET` | yes | a head hit eats the helmet; no helmet: straight to health |
+| `NATURAL_POOL_PER_DT` / `_PER_DR` | 10 / 2 | an actor wearing nothing (creatures, robots; never the player): a pool from its own DT and DR, remembered until the next load, not saved |
+| `POOL_SCALED_BY_DIFFICULTY` | yes | the pool takes the damage as the difficulty setting scales it, like health |
+
+**Known limits, to see in the game:** a hit of less than one point may not move the piece and then passes to health;
+an enemy's armor has no condition of its own until first hit, so it starts full (and is then looted damaged); a
+load refills the creatures' pools; falls, poison, radiation, chems and scripts do not pass through a hit and still
+take health directly; in god mode the player's piece does not wear, so nothing is stopped (the log says so).
+
+**The log proves it** (`ngo_core_rules.log`): at load `lever 13: on (...; DR and DT read 0 for everyone)`; at the
+first hit which hit maths is at work; then for each of the first 300 hits after a load:
+`lever 13: hit on <who>, body part N: damage X (x difficulty) -> body armor A -> B, health takes Y`.
+
+**The desk test (one start, the test save):** 1 the load line; 2 `player.getav damagethreshold` reads 0 with armor
+on; 3 god mode OFF, let one weak enemy hit the player: the armor's condition falls by the hit, health does not move;
+4 shoot an armored enemy: its line shows the pool, it dies later than before; 5 shoot a creature with DT (a
+radscorpion): "its own hide" counts down; 6 strip the armor: hits go straight to health.

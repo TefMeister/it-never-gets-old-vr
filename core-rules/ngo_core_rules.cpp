@@ -64,9 +64,11 @@
 //          one of the player's own points. Whatever plugin wins those lines, the change is made on the loaded line.
 // NOT here yet (docs/core-rules.md section 15): the changed traits, the starter kit.
 // Log: Documents\My Games\FalloutNV\ngo_core_rules.log
+// LEVER 13 Armor is extra health (FO-031): its own file, ngo_armor_pool.cpp.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include "ngo_shared.h"
 
 // ---- settings table: the rules ----
 static const int   SKILL_POINTS_PER_LEVEL = 6;
@@ -237,7 +239,7 @@ static MenuMode_t      g_menuMode;
 static DeriveSkill_t   g_deriveSkill;
 static ActorBase_t     g_actorBase;
 
-static void Log(const char* fmt, ...)
+void Log(const char* fmt, ...)
 {
     if (!g_logPath[0]) return;
     FILE* f = nullptr;
@@ -250,7 +252,7 @@ static void Log(const char* fmt, ...)
 static bool Few(int& counter) { return counter++ < LOG_REPEATS; }
 
 // ---- the player ----
-static void* Player() { return *(void**)PLAYER_PTR; }
+void* Player() { return *(void**)PLAYER_PTR; }
 static void* Owner()  { void* p = Player(); return p ? (char*)p + PLAYER_AV_OWNER : nullptr; }
 static int PermInt(int av) { void* o = Owner(); return ((OwnerInt_t)(*(void***)o)[VT_PERM_INT])(o, av); }
 // A SPECIAL stat's OWN points. Seen live 2026-12-22: a bobblehead's +1 is inside the permanent value (base 5 +
@@ -284,13 +286,13 @@ static int RoomForSpecial()     // points that can still be placed: the player's
 }
 
 // ---- patch helpers ----
-static bool Same(DWORD at, const BYTE* expect, int n, const char* what)
+bool Same(DWORD at, const BYTE* expect, int n, const char* what)
 {
     if (!memcmp((void*)at, expect, n)) return true;
     Log("%s: the bytes at 0x%08X are not the game's own (another add-on?): LEFT ALONE, this rule is OFF", what, at);
     return false;
 }
-static bool Write(DWORD at, const void* bytes, int n)
+bool Write(DWORD at, const void* bytes, int n)
 {
     DWORD old;
     if (!VirtualProtect((void*)at, n, PAGE_EXECUTE_READWRITE, &old)) return false;
@@ -632,13 +634,13 @@ static void OnSave(void*) { if (g_ser) g_ser->WriteRecord(RECORD_TYPE, RECORD_VE
 static void OnNewGame(void*)
 {
     memset(&g_state, 0, sizeof(g_state)); g_state.known = 1; g_state.levelSeen = 1; g_zeroGuard = 0;
-    g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world));
+    g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world)); ArmorPoolReset();
     Log("state: new game: level 1, nothing given yet");
 }
 static void OnLoad(void*)
 {
     memset(&g_state, 0, sizeof(g_state)); g_zeroGuard = 0;
-    g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world));
+    g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world)); ArmorPoolReset();
     UINT32 type, version, length;
     while (g_ser && g_ser->GetNextRecordInfo(&type, &version, &length)) {
         bool v1 = version == 1 && length == STATE_SIZE_V1, v2 = version == RECORD_VERSION && length == sizeof(g_state);
@@ -730,5 +732,6 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
         *(LONG*)(patch + 1) = (LONG)((DWORD)&BookGate - (BOOK_CHECK + 5));
         Log("lever 7: %s", Write(BOOK_CHECK, patch, 7) ? "on (a book at a full skill waits unused)" : "could not be written");
     }
+    ArmorPoolInstall();     // lever 13, in ngo_armor_pool.cpp
     return true;
 }
