@@ -360,3 +360,76 @@ the points marked ❓ there need one look each. What it changes:
 - **Skills, 1,300 points:** books 418 x 2 = 836, bobbleheads 120, Covert Ops 9, Survival Guru 12, the Speech talk 10
   = 987; left 313 for 49 level-ups = **6 per level-up (294) + 19** from evening the books out (still open: the same
   number of books for every skill, placed by our plugin; asked, not answered yet).
+
+## 11. What is built (2026-12-22 afternoon, no game started: everything `[compile-verified]` or `[inferred-static]`)
+
+**The build plan, in order:** 1 the plugin (settings and perks) · 2 the add-on, first version (seven rules) · 3 one desk
+start that proves both (the list below) · 4 the add-on, second part: the world-point overflow (FO-036), the implant
+clinic's "already at 10" line, Intense Training's own screen · 5 the traits and the starter kit, once Tefa has picked
+from a proposal · 6 the books evened out per skill · 7 armor as a pool (FO-031).
+
+### The plugin: `It Never Gets Old - Core Rules.esp` (24 records)
+
+Written by `tools/core_rules/build_plugin.py`, read back by `tools/core_rules/check_plugin.py` (walks the file on its
+own and compares each perk with the master's record field by field: exactly one field differs in each)
+`[verified-numerically]`. Its master list is TTW's own list + TTW. It carries: level cap 50 (both records named
+`iMaxCharacterLevel`), `iLevelUpSkillPointsBase` 6, `fAVDTagSkillBonus` 0, the 14 `fAVDSkill...Base` settings 0,
+`fAVDSkillPrimaryBonusMult` and `fAVDSkillLuckBonusMult` 0 (new records: no master has them, the engine knows the
+names), `fBookPerkBonus` 1, Almost Perfect and No Weakness not takeable, Intense Training 1 rank.
+
+Found on the way `[inferred-static]`:
+- **A book's value is already 1 / 2.** The engine teaches `fBookPerkBonus` points (TTW: 1) and Comprehension's perk
+  adds 1 (its entry "add 1" on the book value). So "1 point, 2 with Comprehension" needs no add-on work; our plugin
+  pins the 1 so a TTW update cannot move it.
+- **Skill points per level-up are not a setting.** The engine's sum is fixed in code (10 + half of Intelligence), then
+  the Educated perk adds 2. `iLevelUpSkillPointsBase` alone changes nothing, so the add-on sets the 6 (rule 2 below).
+
+### The add-on: `core-rules/ngo_core_rules.cpp` -> `ngo_core_rules.dll` (xNVSE, 32-bit, C++)
+
+Built with `core-rules/build.bat`, no warnings. `tools/core_rules/check_addon_sites.py` reads the addresses out of the
+source and checks each against the unpacked game program: all 15 as expected `[verified-numerically]`. At run time each
+rule checks again and switches itself off (with a log line) if another add-on already changed the spot.
+
+| Rule | How | Where it runs in the game's own order |
+| --- | --- | --- |
+| 1 SPECIAL 0 really counts | the "never under 1" mark is taken off the seven stats (data, no code changed) | before every reader: carry weight, health, action points and melee damage all read through that one clamp |
+| 2 skill points per level-up = 6 | takes the place of the perk step in the level-up screen | after the game's sum, in place of Educated, before the number is stored |
+| 3 no tag skills; the start screens give 3 SPECIAL points | stands in front of all 8 calls that open the tag / SPECIAL point screen | G.O.A.T. and Doc Mitchell: 3 points, once per character; Lonesome Road's tag and the Tag! perk: nothing |
+| 4 SPECIAL starts at 0 | takes the baby book's and the Vigor Tester's place in the command table | the screen does not open; all seven are set to 0, once, and held for a few seconds |
+| 5 one SPECIAL point per level-up | main loop: level went up, no menu open -> the game's own "add SPECIAL points" screen | after the level-up screen has closed |
+| 6 skill ceiling 10 x governing stat | main loop: what stands above the ceiling goes into a bank for that skill and comes back when the stat rises | after every writer (level-up screen, quests, bobbleheads, console) |
+| 7 a book at a full skill waits unused | the game's "skill under 200?" check before teaching becomes "under its ceiling?" | before the book teaches; at the ceiling the game takes its own "do not teach" way |
+
+State per save lives in xNVSE's co-save (level seen, points waiting, the two "once" marks, the 13 banks). A save made
+before the add-on is taken as it stands: nothing is given back or taken.
+
+⚠️ **Rule 6 is not quite Tefa's "waits unused" for bobbleheads and quest rewards:** those are scripts that add points
+with no "use" to refuse, so their points go into the bank and arrive when the stat is high enough. Nothing is lost.
+Books do wait unused (rule 7). The level-up screen still lets points be put above the ceiling; they are banked too
+(the screen refusing them is a later step).
+
+### What the first desk start has to prove (one start, new game, console)
+
+1. The log `ngo_core_rules.log` shows every rule "on" and no "LEFT ALONE" (another add-on at one of the spots).
+2. Rule 1: `player.setav strength 0`, then carry weight = 150 (it was 160 for Strength 1); health with Endurance 0.
+   The Pip-Boy and the SPECIAL screens show 0 and let a stat be raised from 0.
+3. Rule 4: the baby book / Vigor Tester does not open, the stats read 0 after it, and the start quest carries on
+   (❓ the start scripts may wait for the screen: the log line and the next quest step tell).
+4. Rule 3: at the G.O.A.T. (or Doc Mitchell) no tag screen; 3 SPECIAL points are offered once the menus are closed.
+5. Rule 5 and 2: `player.rewardxp 2000`: the level-up screen offers 6 skill points; after it closes, one SPECIAL point.
+   ❓ whether the game's "any menu open" test (called with 0) really means any menu.
+6. Rule 6: with Perception 2, `player.modav lockpick 30`: Lockpick stops at 20, the log shows 10 banked; Perception 3
+   brings 10 back.
+7. Rule 7: a skill book at the ceiling stays in the bag (❓ the "do not teach" way was only read, not seen).
+8. NPCs: one guard's Guns skill read before and after the plugin is ticked (❓ the two multipliers at 0 must not make
+   every NPC a worse shot; NPCs carry their own numbers, to be seen).
+
+### Not built yet, and why
+
+- **FO-036, a world point for a full stat:** the add-on has to tell a bobblehead or implant from Nerd Rage, Solar
+  Powered and the like (they also add to a stat while they last). One desk reading (what the game counts as
+  "permanent" with Nerd Rage active) decides between watching the 18 sources by name and a plain "over 10" check.
+- **Intense Training:** 1 rank in the plugin; whether its own screen works from 0 is seen in the desk start.
+- **The implant clinic** refuses a stat at 10 in its dialogue: our own version of that line (FO-036), not started.
+- **The eight traits, the starter kit, the books evened out:** proposals first (Tefa picks).
+- **Educated** does nothing any more (rule 2): it needs a new effect or to leave the list. To ask.

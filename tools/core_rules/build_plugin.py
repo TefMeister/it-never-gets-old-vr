@@ -1,0 +1,122 @@
+# build_plugin.py -- writes "It Never Gets Old - Core Rules.esp", our own plugin for the core rules.   [ID FO-029 FO-030]
+#
+# What it carries (docs/core-rules.md section 10; everything else is the add-on's job, core-rules/):
+#   - level cap 50;
+#   - skills start at 0 and SPECIAL hands out no skill points (the 14 skill bases and the two multipliers to 0);
+#   - no tag bonus; a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
+#   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
+#   - Almost Perfect and No Weakness can no longer be taken; Intense Training has 1 rank.
+# How: settings are written as overrides where a master already has the record, as new records where only the engine
+# knows the name (the game matches settings by name). The three perks are TTW's own records copied whole with one
+# byte changed, so the master list is TTW's own list + TTW itself and every id inside the copies stays valid.
+# Nothing downloaded is edited. Needs no running game. Read the result back with check_plugin.py.
+#
+#   python build_plugin.py [out folder]     default: build/ beside the repo's tools (not committed: the .esp is built)
+import os, struct, sys
+import esm
+
+NAME = 'It Never Gets Old - Core Rules.esp'
+AUTHOR = b'It Never Gets Old\0'
+DESC = (b'Core rules: level cap 50, skills from 0 to 100, no tag bonus, SPECIAL gives no skill points, '
+        b'Intense Training 1 rank. Needs the add-on ngo_core_rules.dll.\0')
+HEDR_VERSION = 1.34
+FIRST_NEW_ID = 0x800
+
+LEVEL_CAP = 50
+SKILL_POINTS_PER_LEVEL = 6
+SKILLS = ['Barter', 'BigGuns', 'EnergyWeapons', 'Explosives', 'Lockpick', 'Medicine', 'MeleeWeapons', 'Repair',
+          'Science', 'SmallGuns', 'Sneak', 'Speech', 'Survival', 'Unarmed']
+SETTINGS = [('iMaxCharacterLevel', LEVEL_CAP), ('iLevelUpSkillPointsBase', SKILL_POINTS_PER_LEVEL),
+            ('fAVDTagSkillBonus', 0.0), ('fBookPerkBonus', 1.0), ('fAVDSkillPrimaryBonusMult', 0.0), ('fAVDSkillLuckBonusMult', 0.0)] + \
+           [('fAVDSkill%sBase' % s, 0.0) for s in SKILLS]
+PERK_NOT_TAKEABLE = ['DLC03AlmostPerfect', 'DLC03NoWeakness']        # DATA byte 3 = playable
+PERK_RANKS = {'IntenseTraining': 1}                                  # DATA byte 2 = ranks
+BASE = 'taleoftwowastelands.esm'                                     # whose master list ours copies
+
+
+def sub(t, d):
+    return t + struct.pack('<H', len(d)) + d
+
+
+def rec(typ, formid, body, flags=0, tail=b'\0' * 8):
+    return typ + struct.pack('<III', len(body), flags, formid) + tail + body
+
+
+def grup(label, recs):
+    body = b''.join(recs)
+    return b'GRUP' + struct.pack('<I', 24 + len(body)) + label + struct.pack('<III', 0, 0, 0) + body
+
+
+def main():
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'build')
+    base_fid = next(f for f, (p, n) in esm.files.items() if n == BASE)
+    masters_lower = esm.masters_of[base_fid]                 # TTW's masters + TTW itself
+    proper = {n: os.path.basename(p) for p, n in esm.files.values()}
+    ours = len(masters_lower)                                # our own index in our file
+
+    def raw(key):
+        return (masters_lower.index(key[0]) << 24) | key[1]
+
+    next_id, gmst, report = FIRST_NEW_ID, [], []
+    known = {}
+    for key, (fid, typ, edid, full, off) in esm.winners(('GMST',)).items():
+        known.setdefault(edid, []).append(key)
+    for name, value in SETTINGS:
+        data = struct.pack('<f', value) if name[0] == 'f' else struct.pack('<i', value)
+        keys = [k for k in known.get(name, []) if k[0] in masters_lower]
+        if not keys:
+            keys = [None]
+        for k in keys:
+            if k is None:
+                fid_raw = (ours << 24) | next_id; next_id += 1
+                where = 'new'
+            else:
+                fid_raw = raw(k); where = 'override of ' + k[0]
+            gmst.append(rec(b'GMST', fid_raw, sub(b'EDID', name.encode() + b'\0') + sub(b'DATA', data)))
+            report.append('GMST %-28s = %-5s %08X (%s)' % (name, value, fid_raw, where))
+
+    perks = []
+    for key, (fid, typ, edid, full, off) in esm.winners(('PERK',)).items():
+        if edid not in PERK_NOT_TAKEABLE and edid not in PERK_RANKS:
+            continue
+        if esm.files[fid][1] != BASE:
+            sys.exit('%s is now won by %s, not %s: the master list has to follow' % (edid, esm.files[fid][1], BASE))
+        flags, data = esm.raw_data(fid, off)
+        tail = esm.blob(fid)[off + 16: off + 24]
+        i, out, done = 0, b'', False
+        while i + 6 <= len(data):
+            t, s = struct.unpack_from('<4sH', data, i)
+            d = data[i + 6: i + 6 + s]
+            if t == b'DATA' and not done and s in (4, 5):
+                b = bytearray(d)
+                before = (b[2], b[3])
+                if edid in PERK_NOT_TAKEABLE:
+                    b[3] = 0
+                if edid in PERK_RANKS:
+                    b[2] = PERK_RANKS[edid]
+                report.append('PERK %-28s ranks %d -> %d, takeable %d -> %d  %08X' %
+                              (edid, before[0], b[2], before[1], b[3], raw(key)))
+                d, done = bytes(b), True
+            out += sub(t, d)
+            i += 6 + s
+        if not done or i != len(data):
+            sys.exit('%s: could not find its DATA field, nothing written' % edid)
+        perks.append(rec(b'PERK', raw(key), out, flags & ~0x40000, tail))
+    if len(perks) != len(PERK_NOT_TAKEABLE) + len(PERK_RANKS):
+        sys.exit('a perk is missing from the masters, nothing written')
+
+    count = len(gmst) + len(perks) + 2                       # records + the two groups
+    head = sub(b'HEDR', struct.pack('<fiI', HEDR_VERSION, count, next_id)) + sub(b'CNAM', AUTHOR) + sub(b'SNAM', DESC)
+    for m in masters_lower:
+        head += sub(b'MAST', proper[m].encode() + b'\0') + sub(b'DATA', b'\0' * 8)
+    blob = rec(b'TES4', 0, head) + grup(b'GMST', gmst) + grup(b'PERK', perks)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, NAME)
+    with open(path, 'wb') as f:
+        f.write(blob)
+    print('\n'.join(report))
+    print('masters: ' + ', '.join(proper[m] for m in masters_lower))
+    print('written: %s (%d bytes, %d records)' % (NAME, len(blob), len(gmst) + len(perks)))
+
+
+main()
