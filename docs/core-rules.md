@@ -467,11 +467,11 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect | proposal to Tefa first | FO-029 |
 | 6 | The starter kit, one for everyone: its contents | proposal to Tefa first | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
-| 8 | The implant clinic refuses a stat at 10: our own version of that line | not started | FO-036 |
+| 8 | The implant clinic refuses a stat at 10: our own version of that line | BUILT 2026-12-22 evening (rule 12, section 15), never started | FO-036 |
 | 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
 | 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | to ask | FO-038 |
 | 11 | Comprehension stays as it is (2 instead of 1); Retention, Swift Learner untouched | nothing to do, listed so it is not asked again | - |
-| 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | later step of the add-on | FO-034 |
+| 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | BUILT 2026-12-22 evening (rule 10, section 15), never started | FO-034 |
 | 13 | Quest skill rewards above the ceiling (Covert Ops, Survival Guru, the Speech talk): banked today | fine unless Tefa says otherwise | FO-034 |
 | 14 | Perks that only made sense with the old numbers, to go through one by one: Almost Perfect and No Weakness (off the list, done), Intense Training (off the list, done; see 3), skill-check perks with high SPECIAL needs at low levels | a read-through of all playable perks' requirements against the new start at 0 | FO-029 |
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
@@ -554,3 +554,31 @@ armor pool.
 **The next desk start has to show** the six log lines of the note's section 5: the Raider's Guns 34 again, a new
 character's skills all 0, the screen's 0, a bobblehead counted, the overflow freeing a point, a forced-closed screen
 coming again.
+
+## 15. Built 2026-12-22 evening, no game started (`[compile-verified]`, `[inferred-static]`): the two screens and the clinic
+
+The full account, with every address: `modding-notes/2026-12-22e-level-up-screen-refuses-special-screen-shows-world-clinic.md`.
+
+| What | Before | Now |
+| --- | --- | --- |
+| The level-up screen and the skill ceiling (rule 10) | let points go above the ceiling; rule 6 banked them | below the level cap the screen refuses: the + arrow is gone at the ceiling and a click there does nothing. The screen cannot close with points unspent, so it hands out only what fits under all the ceilings together; **the rest is carried to the next level-up** (a message says how many). At the level cap (50) the old way stays: there is no later screen, so points may go above a ceiling and rule 6 banks them |
+| The SPECIAL point screen (rule 11) | showed the player's own points only and let a point go into a stat the world had filled; rule 9 handed it back | shows own + world points, and its + arrow is gone where own + world = 10. It still WRITES own points only. Rule 9 stays as the net under it |
+| The implant clinic (rule 12) | refused a stat that is 10 from the player's own points, so that implant's point could never be had | the 10 in the clinic's 14 dialogue conditions becomes 11 in memory after the data is loaded: the clinic sells, rule 9 frees one of the player's own points |
+
+**How the two screens are done:** both of the game's layout files already give every row an "extra value" and a
+"highest value" that the game obeys when it decides which arrow shows. Nothing of the layout files is changed; the
+add-on writes those two numbers when the game fills the row in. A click on the + arrow is checked once more in code,
+so a changed layout file cannot let a point through.
+
+**Decided by me, for Tefa to overrule:** skill points that find no room are carried to the next level-up (not lost,
+not banked on a skill of the game's choosing).
+
+**Known rough edges:** on the SPECIAL screen a point put into a stat that then reads 1 cannot be taken back with the
+- arrow (the layout's own "lowest value" is 1); Reset on that screen still works. A perk's skill bonus previewed on
+the level-up screen is cut at the ceiling in the preview (the game's own use of "highest value").
+
+**Not looked at:** where the clinic limits the NUMBER of implants (by Endurance): with own Endurance 0 it may sell
+none. Not found in the scripts by name; to read before the clinic is tested.
+
+**The next desk start has to show**, beside section 14's six lines: the note's section 5 (the level-up rows' highest
+values, a refused +, the carried points, the SPECIAL rows with the world's points, the 14 clinic conditions changed).

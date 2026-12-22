@@ -45,8 +45,24 @@
 //          points + the world's points pass 10, the surplus is taken off the player's own points and waits as free
 //          SPECIAL points (lever 5 offers them). The order a character is built in no longer matters.
 // State per save: xNVSE's co-save (record NGOC). An old save without it is taken as it stands: nothing is given back.
-// NOT here yet (docs/core-rules.md section 14): the level-up screen refusing points above the ceiling, the SPECIAL
-// screen showing the world's points, the changed traits, the starter kit.
+// LEVER 10 The level-up screen refuses skill points above the ceiling (below the level cap).  Three steps, in the
+//          screen's own order: (a) when the screen is made, the points it hands out are cut to the room left under all
+//          the ceilings, at the step that already writes the 6 (lever 2); what does not fit is CARRIED to the next
+//          level-up (the screen will not close with points unspent, so they cannot stay on it); (b) when a skill's
+//          row is filled in, its own "highest value" field (100 in the layout file) gets the ceiling, so the game's
+//          own layout hides the + arrow there; (c) the + arrow's click asks us last: at the ceiling it counts as not
+//          shown. At the level cap none of this runs: there is no later screen for carried points, so points go
+//          above the ceiling as before and lever 6 banks them.
+// LEVER 11 The SPECIAL point screen shows own + world points.  Each row has an "extra value" field the game reads
+//          (shown number = own + extra + added; the + arrow shows while that is under 10) and never writes. We fill
+//          it with the world's points when the row is made, just before the game draws the number. What the screen
+//          WRITES stays the player's own points. Lever 9's overflow stays as the net under it.
+// LEVER 12 The implant clinic sells an implant for a stat that is 10 from the player's own points.  Its 14 dialogue
+//          lines ask "own points == 10" (the refusal) or "own points < 10" (the offer). Once, after the game's data
+//          is loaded and before any dialogue runs, the 10 in those conditions becomes 11 in memory (data, no code):
+//          the refusal can never be true, the offer always is. The implant's point then meets lever 9, which frees
+//          one of the player's own points. Whatever plugin wins those lines, the change is made on the loaded line.
+// NOT here yet (docs/core-rules.md section 15): the changed traits, the starter kit.
 // Log: Documents\My Games\FalloutNV\ngo_core_rules.log
 #include <windows.h>
 #include <stdio.h>
@@ -61,6 +77,7 @@ static const int   ZERO_GUARD_CHECKS      = 30;     // rule checks the start sta
 static const int   LOG_REPEATS            = 40;     // a repeating line is logged this often at most
 static const int   SPECIAL_RETRY_CHECKS   = 150;    // rule checks before the SPECIAL screen comes again after it closed with points unplaced
 static const int   ABILITY_LIST_MAX       = 512;    // a longer ability list than this is not walked to its end
+static const int   LEVEL_CAP              = 50;     // the plugin's level cap: at it, lever 10 is off (no later screen)
 
 // ---- settings table: the game (FalloutNV.exe 1.4.0.525) ----
 static const DWORD PLAYER_PTR          = 0x011DEA3C; // PlayerCharacter* (global)
@@ -89,6 +106,37 @@ static const DWORD FN_ACTOR_BASE       = 0x004181E0; // Actor -> its base form (
 static const BYTE  ACTOR_BASE_BYTES[]  = { 0x55, 0x8B, 0xEC, 0x51, 0x89, 0x4D, 0xFC };
 static const DWORD BASE_ABILITY_NODE   = 0x80;       // base form -> first node { item, next } of its ability list
 static const DWORD FORM_ID = 0x0C, FORM_FILES = 0x10, FILE_NAME = 0x20;   // form -> id, first file; file -> its name
+
+static const DWORD LEVELUP_MENU_PTR    = 0x011D9FDC; // LevelUpMenu* (global), LEVELUP_SKILL_LIST = its list of skill rows
+static const DWORD LEVELUP_SKILL_LIST  = 0x64, CHARGEN_ATTR_LIST = 0x58;   // CharGenMenu -> its list of rows
+static const DWORD CALL_ARROW_SHOWN    = 0x00785BA2, FN_TILE_NONZERO = 0x00A01230; // LevelUpMenu::DoClick: "is the arrow shown"
+static const DWORD CALL_SKILL_ROW_BASE = 0x00785653, FN_TILE_SET_INT = 0x00700320; // LevelUpMenu::InitLists: row's base value
+static const DWORD CALL_ATTR_ROW_SHOWN = 0x00753AE2, FN_CHARGEN_SHOW = 0x007545A0; // CharGenMenu::InitAttributeList: draw the number
+static const DWORD FN_LIST_ITEM        = 0x007E1110; // list (row) -> the actor value the row stands for
+static const DWORD FN_TILE_GET         = 0x00A011B0, FN_TILE_SET_FLOAT = 0x00A012D0, FN_TRAIT_ID = 0x00A00940;
+static const BYTE  LIST_ITEM_BYTES[]   = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x0C, 0x89, 0x4D };
+static const BYTE  TILE_GET_BYTES[]    = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x0C, 0x89, 0x4D };
+static const BYTE  TILE_SET_FLOAT_BYTES[] = { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68, 0x62, 0xCD };
+static const BYTE  TRAIT_ID_BYTES[]    = { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68, 0x94, 0xCC };
+static const DWORD CHARGEN_EXTRA_TRAIT = 0x011D9214; // holds the number of the rows' "_ExtraValue" field
+static const DWORD TILE_PARENT         = 0x28;       // a screen part -> the part it sits in
+static const DWORD TRAIT_VISIBLE       = 0xFA3, TRAIT_ID = 0xFAA;
+static const int   ARROW_UP            = 14;         // the level-up screen's + arrow (13 is the - arrow)
+static const DWORD FN_FORM_BY_ID       = 0x004839C0; // TESForm::GetFormByNumericID
+static const BYTE  FORM_BY_ID_BYTES[]  = { 0x55, 0x8B, 0xEC, 0x51, 0xC7, 0x45, 0xFC, 0x00 };
+static const DWORD INFO_CONDITION_NODE = 0x18;       // dialogue line -> first node { condition, next } of its list
+static const DWORD COND_FLAGS = 0x00, COND_VALUE = 0x04, COND_FUNCTION = 0x08, COND_PARAM = 0x0C;
+static const DWORD COND_FLAG_GLOBAL = 0x4, COND_FN_BASE_AV = 277, COND_FN_MASK = 0xFFF;   // GetBaseActorValue
+static const int   CONDITION_LIST_MAX  = 64;
+// The clinic's lines (FalloutNV.esm): per stat the "already 10" refusal and the offer. tools/core_rules/check_clinic.py
+// reads this list and checks each against the winning record.
+static const DWORD CLINIC_LINES[]      = { 0x14C50B, 0x14B0B9,    // Strength
+                                           0x14C507, 0x14B0B5,    // Perception
+                                           0x14CCB2, 0x14B0BA,    // Endurance
+                                           0x14CCD2, 0x14CCD3,    // Charisma
+                                           0x14CCC5, 0x14B0BB,    // Intelligence
+                                           0x14CCBA, 0x14B0B7,    // Agility
+                                           0x14CCC1, 0x14CCC2 };  // Luck
 
 enum { AV_STRENGTH = 5, AV_PERCEPTION, AV_ENDURANCE, AV_CHARISMA, AV_INTELLIGENCE, AV_AGILITY, AV_LUCK,
        AV_FIRST_SKILL = 32, AV_SKILLS = 14 };
@@ -139,7 +187,7 @@ struct Serialization { UINT32 version;
     bool (*GetNextRecordInfo)(UINT32*, UINT32*, UINT32*); UINT32 (*ReadRecordData)(void*, UINT32); };
 enum { IFACE_SERIALIZATION = 0, IFACE_CONSOLE = 1, IFACE_MESSAGING = 2 };
 enum { MSG_EXIT_TO_MENU = 2, MSG_PRELOAD = 6, MSG_POSTLOAD = 8, MSG_NEWGAME = 14, MSG_DEFERRED = 18, MSG_LOOP = 20 };
-static const UINT32 RUNTIME_1_4_0_525 = 0x040020D0, RECORD_TYPE = 'NGOC', RECORD_VERSION = 1;
+static const UINT32 RUNTIME_1_4_0_525 = 0x040020D0, RECORD_TYPE = 'NGOC', RECORD_VERSION = 2;
 
 // ---- state (per save) ----
 struct State {
@@ -149,7 +197,9 @@ struct State {
     UINT32 startPointsGiven;   // the 3 points in place of the tag skills
     UINT32 specialZeroed;      // the start screens were turned into "all seven to 0"
     INT32  bank[AV_SKILLS];    // skill points held above the ceiling
+    UINT32 carrySkill;         // level-up skill points that found no room under the ceilings (record version 2)
 };
+static const UINT32 STATE_SIZE_V1 = sizeof(State) - sizeof(UINT32);
 static State g_state;
 static int   g_zeroGuard, g_tick, g_inGame;
 static int   g_world[7];                 // the world's points per stat, counted at every rule check (lever 9)
@@ -166,6 +216,21 @@ typedef unsigned short (__thiscall* OwnerLevel_t)(void*);
 typedef void (__thiscall* ModAV_t)(void*, int, float, void*);
 typedef float (__cdecl* DeriveSkill_t)(void*, int, unsigned char);
 typedef void* (__thiscall* ActorBase_t)(void*);
+typedef unsigned char (__thiscall* TileNonZero_t)(void*, DWORD);
+typedef void  (__thiscall* TileSetInt_t)(void*, DWORD, int);
+typedef void  (__thiscall* TileSetFloat_t)(void*, DWORD, float, unsigned char);
+typedef float (__thiscall* TileGet_t)(void*, DWORD);
+typedef int   (__thiscall* ListItem_t)(void*, void*);
+typedef DWORD (__cdecl* TraitId_t)(const char*, int);
+typedef void  (__thiscall* CharGenShow_t)(void*, void*);
+static TileNonZero_t   g_tileNonZero;
+static TileSetInt_t    g_tileSetInt;
+static TileSetFloat_t  g_tileSetFloat;
+static TileGet_t       g_tileGet;
+static ListItem_t      g_listItem;
+static TraitId_t       g_traitId;
+static CharGenShow_t   g_charGenShow;
+typedef void* (__cdecl* FormById_t)(DWORD);
 static CharGenCreate_t g_charGen;
 static MenuMode_t      g_menuMode;
 static DeriveSkill_t   g_deriveSkill;
@@ -198,6 +263,13 @@ static int Ceiling(int skill)   // skill = 0..13
     int stat = SKILL_STAT[skill];
     if (!stat) return SKILL_MAX;
     return Clamp(PermInt(stat) + g_world[stat - AV_STRENGTH], 0, SPECIAL_MAX) * SKILL_PER_STAT;
+}
+static int Top(int skill) { int top = Ceiling(skill); return top > SKILL_MAX ? SKILL_MAX : top; }
+static int SkillRoom()          // skill points that still fit under all the ceilings together
+{
+    int room = 0;
+    for (int s = 0; s < AV_SKILLS; s++) { if (!SKILL_STAT[s]) continue; int free = Top(s) - PermInt(AV_FIRST_SKILL + s); if (free > 0) room += free; }
+    return room;
 }
 static int SpecialSum() { int sum = 0; for (int av = AV_STRENGTH; av <= AV_LUCK; av++) sum += PermInt(av); return sum; }
 static int RoomForSpecial()     // points that can still be placed: the player's own + the world's points fill a stat
@@ -274,8 +346,70 @@ static void __cdecl SkillPointsStep(int, void*, float* value)
 {
     static int n;
     float before = *value;
-    *value = (float)SKILL_POINTS_PER_LEVEL;
-    if (Few(n)) Log("lever 2: skill points this level-up: the game's sum %.0f -> %.0f", before, *value);
+    int want = SKILL_POINTS_PER_LEVEL + (int)g_state.carrySkill, give = want, room = -1, level = Level();
+    if (g_tileSetFloat && level < LEVEL_CAP) { room = SkillRoom(); if (give > room) give = room; }   // lever 10 (a)
+    g_state.carrySkill = (UINT32)(want - give);
+    *value = (float)give;
+    if (Few(n)) Log("lever 2: skill points this level-up: the game's sum %.0f -> %d (%d + %d carried)", before, give,
+                    SKILL_POINTS_PER_LEVEL, want - SKILL_POINTS_PER_LEVEL);
+    if (room >= 0 && Few(n)) Log("lever 10: level %d, room under the ceilings %d: %d handed out, %u carried to the next level-up",
+                                 level, room, give, g_state.carrySkill);
+    if (room < 0 && Few(n)) Log("lever 10: off for this screen (%s): points may go above a ceiling, lever 6 banks them",
+                                g_tileSetFloat ? "the level cap is reached, there is no later screen" : "its spots were left alone");
+    if (g_state.carrySkill) { char line[160]; sprintf_s(line, "MessageEx \"%u skill point(s) find no room yet. They wait for your next level.\"", g_state.carrySkill); Say(line); }
+}
+
+// ---- LEVER 10 (b) and (c), LEVER 11: the two screens' rows ----
+static int RowSkill(void* row)  // the level-up screen's row -> skill 0..13, -1 = not one of ours
+{
+    void* menu = *(void**)LEVELUP_MENU_PTR;
+    if (!menu || !row || !g_listItem) return -1;
+    int s = g_listItem((char*)menu + LEVELUP_SKILL_LIST, row) - AV_FIRST_SKILL;
+    return s >= 0 && s < AV_SKILLS && SKILL_STAT[s] ? s : -1;
+}
+// (b) LevelUpMenu::InitLists, per row: step 1 the row is made, step 2 its base value is written (HERE, after the
+// game's own write), step 3 the layout works out which arrows show. The ceiling goes into the row's own maximum.
+static void __fastcall SkillRowGate(void* row, void*, DWORD trait, int value)
+{
+    static int n;
+    static DWORD maxTrait;
+    g_tileSetInt(row, trait, value);
+    int s = Level() < LEVEL_CAP ? RowSkill(row) : -1;
+    if (s < 0) return;
+    if (!maxTrait) maxTrait = g_traitId("_MaxValue", -1);
+    float before = g_tileGet(row, maxTrait);
+    g_tileSetFloat(row, maxTrait, (float)Top(s), 1);
+    if (Few(n)) Log("lever 10: the level-up row of %s (now %d): highest value %.0f -> %.0f", SKILL_NAME[s], value, before, g_tileGet(row, maxTrait));
+}
+// (c) LevelUpMenu::DoClick, arrows: step 1 "is this arrow shown" (HERE), step 2 the point is counted and written.
+// Mouse, game pad and VR controller all come through this one check.
+static unsigned char __fastcall ArrowShownGate(void* arrow, void*, DWORD trait)
+{
+    static int n;
+    unsigned char shown = g_tileNonZero(arrow, trait);
+    if (!shown || trait != TRAIT_VISIBLE || !arrow || Level() >= LEVEL_CAP) return shown;
+    if ((int)g_tileGet(arrow, TRAIT_ID) != ARROW_UP) return shown;
+    int s = RowSkill(*(void**)((char*)arrow + TILE_PARENT));
+    if (s < 0) return shown;
+    int have = PermInt(AV_FIRST_SKILL + s), top = Top(s);
+    if (have < top) return shown;
+    if (Few(n)) Log("lever 10: + on %s refused: %d is its ceiling (%d)", SKILL_NAME[s], have, top);
+    return 0;
+}
+// LEVER 11. CharGenMenu::InitAttributeList, per row: step 1 own points and "added 0" are written, step 2 the number
+// is drawn (HERE, just before the game's own draw), step 3 the layout works out which arrows show.
+static void __fastcall AttrRowGate(void* menu, void*, void* row)
+{
+    static int n;
+    DWORD extra = *(DWORD*)CHARGEN_EXTRA_TRAIT;
+    int i = menu && row && g_listItem ? g_listItem((char*)menu + CHARGEN_ATTR_LIST, row) - AV_STRENGTH : -1;
+    if (extra && i >= 0 && i < 7) {
+        float before = g_tileGet(row, extra);
+        g_tileSetFloat(row, extra, (float)g_world[i], 1);
+        if (Few(n)) Log("lever 11: the SPECIAL row of %s: own %d, the world's points shown beside them %.0f -> %.0f",
+                        STAT_NAME[i], PermInt(AV_STRENGTH + i), before, g_tileGet(row, extra));
+    }
+    g_charGenShow(menu, row);
 }
 
 // ---- LEVER 3 ----
@@ -381,6 +515,33 @@ static void WorldOverflow()     // own points + world points over 10: the surplu
     }
 }
 
+// ---- LEVER 12 ----
+static void ClinicSellsAtTen()  // once, after the data is loaded: "own points == 10 / < 10" becomes "== 11 / < 11"
+{
+    if (!Same(FN_FORM_BY_ID, FORM_BY_ID_BYTES, sizeof(FORM_BY_ID_BYTES), "lever 12")) return;
+    int lines = 0, changed = 0;
+    for (DWORD id : CLINIC_LINES) {
+        char* info = (char*)((FormById_t)FN_FORM_BY_ID)(id);
+        if (!info || *(DWORD*)(info + FORM_ID) != id) { Log("lever 12: dialogue line %06X is not loaded: left alone", id); continue; }
+        lines++;
+        int here = 0, items = 0;
+        for (void** node = (void**)(info + INFO_CONDITION_NODE); node && items < CONDITION_LIST_MAX; node = (void**)node[1], items++) {
+            char* c = (char*)node[0];
+            if (!c) continue;
+            DWORD fn = *(WORD*)(c + COND_FUNCTION) & COND_FN_MASK, stat = *(DWORD*)(c + COND_PARAM);
+            float* value = (float*)(c + COND_VALUE);
+            if (fn != COND_FN_BASE_AV || stat < AV_STRENGTH || stat > AV_LUCK || (*(BYTE*)(c + COND_FLAGS) & COND_FLAG_GLOBAL) || *value != (float)SPECIAL_MAX) continue;
+            *value = (float)(SPECIAL_MAX + 1);
+            here++;
+            Log("lever 12: line %06X: 'own %s (operator bits 0x%02X) %d' -> %.0f", id, STAT_NAME[stat - AV_STRENGTH], *(BYTE*)(c + COND_FLAGS) & 0xE0, SPECIAL_MAX, *value);
+        }
+        if (!here) Log("lever 12: line %06X has no 'own points against %d' condition (%d read): nothing changed there", id, SPECIAL_MAX, items);
+        changed += here;
+    }
+    Log("lever 12: %d of %d clinic lines found, %d condition(s) changed (the clinic sells an implant at own 10; lever 9 frees the point)",
+        lines, (int)(sizeof(CLINIC_LINES) / sizeof(DWORD)), changed);
+}
+
 // ---- LEVER 7 ----
 static int __fastcall BookGate(void* owner, void*, int av)   // -1 = teach, 0 = the game's own "do not teach" path
 {
@@ -468,17 +629,18 @@ static void OnLoad(void*)
     g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world));
     UINT32 type, version, length;
     while (g_ser && g_ser->GetNextRecordInfo(&type, &version, &length)) {
-        if (type != RECORD_TYPE || version != RECORD_VERSION || length != sizeof(g_state)) continue;
-        g_ser->ReadRecordData(&g_state, sizeof(g_state));
-        Log("state: loaded: level seen %u, %u point(s) waiting, start points %u, zeroed %u", g_state.levelSeen,
-            g_state.pendingSpecial, g_state.startPointsGiven, g_state.specialZeroed);
+        bool v1 = version == 1 && length == STATE_SIZE_V1, v2 = version == RECORD_VERSION && length == sizeof(g_state);
+        if (type != RECORD_TYPE || (!v1 && !v2)) continue;      // a version 1 record has no carried skill points: 0
+        g_ser->ReadRecordData(&g_state, length);
+        Log("state: loaded (record version %u): level seen %u, %u point(s) waiting, start points %u, zeroed %u, %u skill point(s) carried",
+            version, g_state.levelSeen, g_state.pendingSpecial, g_state.startPointsGiven, g_state.specialZeroed, g_state.carrySkill);
     }
 }
 
 static void OnMessage(Message* m)
 {
     switch (m->type) {
-    case MSG_DEFERRED: SpecialFloorZero(); ScreenFloorZero(); break;
+    case MSG_DEFERRED: SpecialFloorZero(); ScreenFloorZero(); ClinicSellsAtTen(); break;
     case MSG_PRELOAD: case MSG_EXIT_TO_MENU: g_inGame = 0; break;
     case MSG_POSTLOAD: g_inGame = m->data != nullptr; break;
     case MSG_NEWGAME: g_inGame = 1; break;
@@ -510,6 +672,24 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
     msg->RegisterListener(me, "NVSE", OnMessage);
 
     if (Same(FN_MENU_MODE, MENU_MODE_BYTES, sizeof(MENU_MODE_BYTES), "menu test")) g_menuMode = (MenuMode_t)FN_MENU_MODE;
+
+    // levers 10 and 11 first: lever 2 asks whether lever 10's screen parts are in place
+    bool tiles = Same(FN_LIST_ITEM, LIST_ITEM_BYTES, sizeof(LIST_ITEM_BYTES), "levers 10 and 11 (row -> actor value)")
+              && Same(FN_TILE_GET, TILE_GET_BYTES, sizeof(TILE_GET_BYTES), "levers 10 and 11 (read a field)")
+              && Same(FN_TILE_SET_FLOAT, TILE_SET_FLOAT_BYTES, sizeof(TILE_SET_FLOAT_BYTES), "levers 10 and 11 (write a field)")
+              && Same(FN_TRAIT_ID, TRAIT_ID_BYTES, sizeof(TRAIT_ID_BYTES), "lever 10 (a field's number by name)");
+    if (tiles) {
+        g_listItem = (ListItem_t)FN_LIST_ITEM; g_tileGet = (TileGet_t)FN_TILE_GET; g_traitId = (TraitId_t)FN_TRAIT_ID;
+        g_tileNonZero = (TileNonZero_t)FN_TILE_NONZERO; g_tileSetInt = (TileSetInt_t)FN_TILE_SET_INT; g_charGenShow = (CharGenShow_t)FN_CHARGEN_SHOW;
+        // the + arrow's click is the one that counts: without it nothing is cut; without the row only the arrow's look is off
+        bool row = RepointCall(CALL_SKILL_ROW_BASE, FN_TILE_SET_INT, (void*)&SkillRowGate, "lever 10 (the row's highest value)") != 0;
+        bool arrow = RepointCall(CALL_ARROW_SHOWN, FN_TILE_NONZERO, (void*)&ArrowShownGate, "lever 10 (the + arrow)") != 0;
+        if (arrow) g_tileSetFloat = (TileSetFloat_t)FN_TILE_SET_FLOAT;      // lever 2 cuts the points only when the click is refused
+        Log("lever 10: %s (row %s, + arrow %s; the level-up screen refuses skill points above the ceiling, the rest is carried)",
+            arrow ? "on" : "OFF: points may go above a ceiling, lever 6 banks them", row ? "on" : "left alone", arrow ? "on" : "left alone");
+        bool attr = RepointCall(CALL_ATTR_ROW_SHOWN, FN_CHARGEN_SHOW, (void*)&AttrRowGate, "lever 11") != 0;
+        Log("lever 11: %s (the SPECIAL screen shows own + world points)", attr ? "on" : "OFF: the screen shows the player's own points only");
+    }
 
     if (RepointCall(CALL_SKILL_POINT_PERKS, FN_PERK_ADJUST, (void*)&SkillPointsStep, "lever 2"))
         Log("lever 2: on (skill points per level-up = %d)", SKILL_POINTS_PER_LEVEL);

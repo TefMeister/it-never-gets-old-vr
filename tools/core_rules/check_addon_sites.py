@@ -34,4 +34,26 @@ o = exe.off(0x008C3305)      # Actor::AddSpell: add eax, 0x7c -> the ability lis
 say(exe.b[o:o + 3] == b'\x83\xc0\x7c' and num['BASE_ABILITY_NODE'] == 0x7C + 4, 'lever 9: the ability list is where the add-on reads it')
 o = exe.off(num['BOOK_CHECK'] + 7)
 say(exe.b[o:o + 2] == b'\x0f\x8d', 'lever 7: a "jump if not less" follows the check')
+for site, fn, what in (('CALL_ARROW_SHOWN', 'FN_TILE_NONZERO', 'lever 10: the arrow click asks "is it shown" there'),
+                       ('CALL_SKILL_ROW_BASE', 'FN_TILE_SET_INT', 'lever 10: the skill row\'s base value is written there'),
+                       ('CALL_ATTR_ROW_SHOWN', 'FN_CHARGEN_SHOW', 'lever 11: the SPECIAL row\'s number is drawn there')):
+    say(call_target(num[site]) == num[fn], what)
+for site, name in (('FN_LIST_ITEM', 'LIST_ITEM_BYTES'), ('FN_TILE_GET', 'TILE_GET_BYTES'),
+                   ('FN_TILE_SET_FLOAT', 'TILE_SET_FLOAT_BYTES'), ('FN_TRAIT_ID', 'TRAIT_ID_BYTES')):
+    want = bytes(arr(name)); o = exe.off(num[site])
+    say(exe.b[o:o + len(want)] == want, '%s: the bytes are the game\'s own' % site)
+def has(addr, want, what):
+    o = exe.off(addr); say(exe.b[o:o + len(want)] == want, what)
+has(num['CALL_ARROW_SHOWN'] - 8, b'\x68' + struct.pack('<I', num['TRAIT_VISIBLE']), 'lever 10: the arrow check asks for the "shown" field')
+has(0x00785BBE, b'\x83\xc1' + bytes([num['LEVELUP_SKILL_LIST']]), 'lever 10: the skill rows\' list is where the add-on looks it up')
+has(0x00785BC1, b'\xe8', 'lever 10: the game looks the row\'s skill up with a call there'); say(call_target(0x00785BC1) == num['FN_LIST_ITEM'], 'lever 10: ... with the same function the add-on uses')
+has(num['CALL_SKILL_ROW_BASE'] - 9, b'\xa1' + struct.pack('<I', 0x011D9FE4), 'lever 10: the value written there is the row\'s base value')
+has(0x0045CD6A, b'\x8b\x40' + bytes([num['TILE_PARENT']]), 'lever 10: a screen part\'s parent is where the add-on reads it')
+has(0x007538C5, b'\x83\xc1' + bytes([num['CHARGEN_ATTR_LIST']]), 'lever 11: the SPECIAL rows\' list is where the add-on looks it up')
+say(call_target(0x007538C8) == num['FN_LIST_ITEM'], 'lever 11: ... with the same function')
+say(num['CHARGEN_EXTRA_TRAIT'] in [struct.unpack_from('<I', exe.b, exe.off(r))[0] for r in exe.refs(num['CHARGEN_EXTRA_TRAIT'])] and
+    any(num['FN_CHARGEN_SHOW'] <= r < num['FN_CHARGEN_SHOW'] + 228 for r in exe.refs(num['CHARGEN_EXTRA_TRAIT'])),
+    'lever 11: the function that draws the number reads the "extra value" field')
+say(num['LEVELUP_MENU_PTR'] in [struct.unpack_from('<I', exe.b, exe.off(r))[0] for r in exe.refs(num['LEVELUP_MENU_PTR'])] and
+    any(0x00784C80 <= r < 0x00784C80 + 1217 for r in exe.refs(num['LEVELUP_MENU_PTR'])), 'lever 10: the level-up screen keeps itself at that global')
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)
