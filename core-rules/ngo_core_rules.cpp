@@ -85,6 +85,7 @@ static const DWORD PLAYER_AV_OWNER     = 0xA4;       // PlayerCharacter -> its A
 static const DWORD AV_INFO_TABLE       = 0x011D61C8; // ActorValueInfo* [77]
 static const DWORD AV_INFO_FLAGS       = 0x44;       // ActorValueInfo -> uFlags
 static const DWORD AV_FLAG_FLOOR_ONE   = 0x8000, AV_FLAG_SPECIAL = 0x8;
+static const int   VT_BASE_INT = 0;                 // ActorValueOwner virtual GetBaseActorValue: the points the player placed
 static const int   VT_PERM_INT = 7, VT_LEVEL = 10;   // ActorValueOwner virtuals (GetPermanentActorValue, level)
 static const int   VT_PLAYER_MOD_AV    = 0x3A4 / 4;  // PlayerCharacter virtual the book code teaches with
 static const DWORD CALL_SKILL_POINT_PERKS = 0x00784F01, FN_PERK_ADJUST = 0x005E58F0;
@@ -252,6 +253,9 @@ static bool Few(int& counter) { return counter++ < LOG_REPEATS; }
 static void* Player() { return *(void**)PLAYER_PTR; }
 static void* Owner()  { void* p = Player(); return p ? (char*)p + PLAYER_AV_OWNER : nullptr; }
 static int PermInt(int av) { void* o = Owner(); return ((OwnerInt_t)(*(void***)o)[VT_PERM_INT])(o, av); }
+// A SPECIAL stat's OWN points. Seen live 2026-12-22: a bobblehead's +1 is inside the permanent value (base 5 +
+// bobblehead = permanent 6), so the permanent value is own + world; only the base value is the player's own.
+static int OwnInt(int av)  { void* o = Owner(); return ((OwnerInt_t)(*(void***)o)[VT_BASE_INT])(o, av); }
 static int Level()         { void* o = Owner(); return ((OwnerLevel_t)(*(void***)o)[VT_LEVEL])(o); }
 static void ModSkill(int av, int by) { void* p = Player(); ((ModAV_t)(*(void***)p)[VT_PLAYER_MOD_AV])(p, av, (float)by, nullptr); }
 static bool AnyMenu() { double r = 0; if (!g_menuMode) return true; g_menuMode(nullptr, nullptr, nullptr, &r); return r != 0; }
@@ -262,7 +266,7 @@ static int Ceiling(int skill)   // skill = 0..13
 {
     int stat = SKILL_STAT[skill];
     if (!stat) return SKILL_MAX;
-    return Clamp(PermInt(stat) + g_world[stat - AV_STRENGTH], 0, SPECIAL_MAX) * SKILL_PER_STAT;
+    return Clamp(OwnInt(stat) + g_world[stat - AV_STRENGTH], 0, SPECIAL_MAX) * SKILL_PER_STAT;
 }
 static int Top(int skill) { int top = Ceiling(skill); return top > SKILL_MAX ? SKILL_MAX : top; }
 static int SkillRoom()          // skill points that still fit under all the ceilings together
@@ -271,11 +275,11 @@ static int SkillRoom()          // skill points that still fit under all the cei
     for (int s = 0; s < AV_SKILLS; s++) { if (!SKILL_STAT[s]) continue; int free = Top(s) - PermInt(AV_FIRST_SKILL + s); if (free > 0) room += free; }
     return room;
 }
-static int SpecialSum() { int sum = 0; for (int av = AV_STRENGTH; av <= AV_LUCK; av++) sum += PermInt(av); return sum; }
+static int SpecialSum() { int sum = 0; for (int av = AV_STRENGTH; av <= AV_LUCK; av++) sum += OwnInt(av); return sum; }
 static int RoomForSpecial()     // points that can still be placed: the player's own + the world's points fill a stat
 {
     int room = 0;
-    for (int i = 0; i < 7; i++) { int free = SPECIAL_MAX - PermInt(AV_STRENGTH + i) - g_world[i]; if (free > 0) room += free; }
+    for (int i = 0; i < 7; i++) { int free = SPECIAL_MAX - OwnInt(AV_STRENGTH + i) - g_world[i]; if (free > 0) room += free; }
     return room;
 }
 
@@ -404,10 +408,14 @@ static void __fastcall AttrRowGate(void* menu, void*, void* row)
     DWORD extra = *(DWORD*)CHARGEN_EXTRA_TRAIT;
     int i = menu && row && g_listItem ? g_listItem((char*)menu + CHARGEN_ATTR_LIST, row) - AV_STRENGTH : -1;
     if (extra && i >= 0 && i < 7) {
-        float before = g_tileGet(row, extra);
+        static DWORD baseTrait;
+        if (!baseTrait) baseTrait = g_traitId("_BaseValue", -1);
+        float before = g_tileGet(row, extra), gameBase = baseTrait ? g_tileGet(row, baseTrait) : -1;
+        int own = OwnInt(AV_STRENGTH + i);
+        if (baseTrait) g_tileSetFloat(row, baseTrait, (float)own, 1);   // or Done would write the world's point into the own points
         g_tileSetFloat(row, extra, (float)g_world[i], 1);
-        if (Few(n)) Log("lever 11: the SPECIAL row of %s: own %d, the world's points shown beside them %.0f -> %.0f",
-                        STAT_NAME[i], PermInt(AV_STRENGTH + i), before, g_tileGet(row, extra));
+        if (Few(n)) Log("lever 11: the SPECIAL row of %s: the game's base %.0f -> own %d, the world's points shown beside them %.0f -> %.0f",
+                        STAT_NAME[i], gameBase, own, before, g_tileGet(row, extra));
     }
     g_charGenShow(menu, row);
 }
@@ -434,10 +442,10 @@ static void ZeroSpecial(const char* why)
 {
     if (!Owner()) return;
     char line[64], before[64] = "", *b = before;
-    for (int i = 0; i < 7; i++) b += sprintf_s(b, before + sizeof(before) - b, "%d ", PermInt(AV_STRENGTH + i));
+    for (int i = 0; i < 7; i++) b += sprintf_s(b, before + sizeof(before) - b, "%d ", OwnInt(AV_STRENGTH + i));
     for (int i = 0; i < 7; i++) { sprintf_s(line, "player.SetAV %s 0", STAT_NAME[i]); Say(line); }
     char after[64] = ""; b = after;
-    for (int i = 0; i < 7; i++) b += sprintf_s(b, after + sizeof(after) - b, "%d ", PermInt(AV_STRENGTH + i));
+    for (int i = 0; i < 7; i++) b += sprintf_s(b, after + sizeof(after) - b, "%d ", OwnInt(AV_STRENGTH + i));
     Log("lever 4: SPECIAL set to 0 (%s): %s-> %s", why, before, after);
 }
 static bool __cdecl StartScreenGate(void*, void*, void*, void*, void*, void*, double*, UINT32*)
@@ -501,12 +509,12 @@ static void WorldOverflow()     // own points + world points over 10: the surplu
 {
     static int n;
     for (int i = 0; i < 7; i++) {
-        int av = AV_STRENGTH + i, own = PermInt(av), over = own + g_world[i] - SPECIAL_MAX;
+        int av = AV_STRENGTH + i, own = OwnInt(av), over = own + g_world[i] - SPECIAL_MAX;
         if (over <= 0 || own <= 0) continue;
         int take = min(over, own);
         char line[160];
         sprintf_s(line, "player.SetAV %s %d", STAT_NAME[i], own - take); Say(line);
-        int after = PermInt(av);
+        int after = OwnInt(av);
         bool landed = after == own - take;
         if (landed) g_state.pendingSpecial += take;
         if (Few(n)) Log("lever 9: %s own %d + world %d = %d: own -> %d, %d free point(s) wait now%s", STAT_NAME[i], own, g_world[i],
@@ -518,7 +526,11 @@ static void WorldOverflow()     // own points + world points over 10: the surplu
 // ---- LEVER 12 ----
 static void ClinicSellsAtTen()  // once, after the data is loaded: "own points == 10 / < 10" becomes "== 11 / < 11"
 {
-    if (!Same(FN_FORM_BY_ID, FORM_BY_ID_BYTES, sizeof(FORM_BY_ID_BYTES), "lever 12")) return;
+    // This function is only CALLED here, never changed, so another add-on's faster version of it in the same place
+    // is fine (seen 2026-12-22: the test profile has one; the strict check switched this lever off). What it returns
+    // is checked below: a form whose own id is the id asked for.
+    if (memcmp((void*)FN_FORM_BY_ID, FORM_BY_ID_BYTES, sizeof(FORM_BY_ID_BYTES)) != 0)
+        Log("lever 12: the form lookup at 0x%08X was rewritten by another add-on: used as it is, its answers are checked", FN_FORM_BY_ID);
     int lines = 0, changed = 0;
     for (DWORD id : CLINIC_LINES) {
         char* info = (char*)((FormById_t)FN_FORM_BY_ID)(id);
@@ -566,7 +578,7 @@ static void RuleCheck()
     }
     if (g_zeroGuard > 0) {     // lever 4: hold the start stats at 0 while the start script may still write
         g_zeroGuard--;
-        int sum = 0; for (int av = AV_STRENGTH; av <= AV_LUCK; av++) sum += PermInt(av);
+        int sum = 0; for (int av = AV_STRENGTH; av <= AV_LUCK; av++) sum += OwnInt(av);
         if (sum) ZeroSpecial("something wrote them after the start screen");
     }
     UINT32 level = (UINT32)Level();

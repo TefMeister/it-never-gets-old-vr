@@ -373,3 +373,4 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
   Not started in the game yet.
 - 2026-12-07 evening: the fresh setup (sections 1 and 2, rows 1, 6-28, 31, 32) by Best of Times + TTWVR December
   release; profile INIs per section 4 (first three rows).
+- 2026-12-22 evening: `It Never Gets Old - Core Rules` add-on rebuilt and put into `mods\` again after its desk start (own points read from the base value; rule 12 no longer refuses a rewritten form lookup). The add-on it replaced is kept in `build/core-rules-2026-12-22-evening-third/`. Test profile only; the plugin is unchanged.

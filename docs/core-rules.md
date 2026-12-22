@@ -582,3 +582,21 @@ none. Not found in the scripts by name; to read before the clinic is tested.
 
 **The next desk start has to show**, beside section 14's six lines: the note's section 5 (the level-up rows' highest
 values, a refused +, the carried points, the SPECIAL rows with the world's points, the 14 clinic conditions changed).
+
+## 16. The third build's desk start, 2026-12-22 evening: two faults fixed, the rest proven on the test save
+
+The full account: `modding-notes/2026-12-22f-third-build-desk-start-own-points-are-the-base-value.md`.
+
+- **"Own points" are the stat's BASE value** `[measured live, n=2]`: a bobblehead's point sits inside the permanent
+  value (base 5 + bobblehead = permanent 6). Sections 14 and 15 read "own" from the permanent value; with a bobblehead
+  held rule 9 looped and the SPECIAL screen counted the point twice. Fixed in the add-on (`OwnInt`), installed.
+  `[disproved 2026-12-22 evening]` section 14's "the game keeps a bobblehead's +1 in the same place as Nerd Rage's".
+- **Rule 12 was off** (another add-on rewrites the form lookup we call; our strict check refused). Fixed: 14 of 14
+  clinic lines, 14 conditions changed `[verified-live, n=1]`.
+- Proven on the test save `[verified-live, n=1 each]`: the Raider's Guns 34 (F-513 fixed), a bobblehead counted, the
+  overflow frees a point and the screen shows own + world with no + arrow at 10, a force-closed screen comes again,
+  the level-up row's ceiling and no + arrow there, 0 handed out and 6 carried at all stats 0, 12 at the next level-up.
+- **Not seen yet:** a new character (skills 0, the screen's 0 for F-512), the birth scene, the clinic's dialogue, a
+  point placed on the SPECIAL screen in a stat that holds a world point.
+- **The clinic's number of implants:** no limit by Endurance in this list (YUP TTW's greeting has no script);
+  `inbox/2026-12-22-mod-clinic-implant-count.md`. Whether to add one is Tefa's choice.
