@@ -1,0 +1,234 @@
+# The core rules of our Fallout: what must survive every mod and VR update
+
+Started 2026-12-22 (Build PC, Fable, desk work, no game started). This file is the design and the counted facts behind
+it. Every number here was read from the plugin files of the profile `TTW VR` (TTW 3.4 + YUP TTW, 27 plugins) with the
+scripts in `tools/core_rules/`; nothing was checked in a running game yet, so every count is `[inferred-static]`
+unless it says otherwise.
+
+## Tefa's words (2026-12-22, word for word)
+
+> ok, i'll write down the core of what i want to do with Fallout, something that has to survive all the mod updates and
+> newer VR mod versions. the game to have the SPECIAL stats all start out as 1. and every SKILL the same. so for this i
+> really need you to rummage through the game, and find out how many skill books the game has, so it is only ever
+> possible to obtain 100 SKILL points for all skills, not a point more or less, considering that the player has to have
+> COMPREHENSION perk, that gives 2 skill points instead of 1 (our value). so with the level cap of 50, every level must
+> give the player 1 SPECIAL point to distribute, INTENSE TRAINING perk must have 13 ranks so each 7 SPECIAL stats can be
+> raised to 10 - actually this one, i'm not sure, if you can find info on how many permanent SPECIAL points the game
+> gives the player, these numbers have to change, the idea is that to MAX out a character, player must do basically
+> everything and find everything there is to do and find. then we need to make EVP work with Fallout today. this is a
+> huge change to how the game works, i know. Also, Armor must now work as armor does in older video games, it gets
+> depleted first, then health, tougher armor just means basically more extra health, degrades faster than armor does in
+> normal game and has to be repaired more frequently after battles. and a simplified resources and crafting system,
+> where every animal gives MEAT, LEATHER. SCRAP METAL, GUNPOWDER to craft bullets and shell, MEAT, VEGGIES AND FRUIT to
+> cook, LEATHER, SCRAP METAL to fix and craft armor. we'll figure out the specifics for all that later. please start
+> the long journey for that.
+
+Feature IDs: FO-029 SPECIAL from 1, FO-030 skills from 1 to exactly 100, FO-031 armor as extra health, FO-032 simple
+resources and crafting, FO-033 the three mods Tefa named + the new TTWVR. EVP on Fallout is the existing FO-022.
+
+**How it survives updates:** everything is our own mod on top (one plugin `It Never Gets Old - Core Rules.esp` at the
+end of the load order for records, one xNVSE add-on of ours for what records cannot do). Nothing of TTW's, TTWVR's or
+any downloaded mod is edited. After a TTW or mod update, `tools/core_rules/` is run again and compares the counts with
+this file: a new or removed skill book or SPECIAL source shows up as a difference, and the numbers are re-balanced.
+
+---
+
+## 1. SPECIAL (FO-029)
+
+### What the game gives for good today
+
+| Source | Points | Which stat | Note |
+| --- | --- | --- | --- |
+| Start (TTW: the baby book / Doc Mitchell's machine) | 5 each + 5 to place = 40 | any | `VCG04ActivatorScript` sets all seven to 5 |
+| Bobbleheads (Capital Wasteland) | 7 | one each | abilities `BobbleStrength` ... `BobbleLuck`, +1 each |
+| New Vegas clinic implants | 7 | one each | perks `ImplantStrengthPerk` ...; the engine allows as many implants as Endurance (9 implants exist: 7 SPECIAL + Sub-Dermal Armor + Monocyte Breeder, so Endurance 9 is needed for all) |
+| Old World Blues spine | 2 | Strength | Spineless +1, then Reinforced Spine +2 in its place |
+| Those! (Capital Wasteland quest) | 1 | Strength OR Perception | Ant Might or Ant Sight, one of the two |
+| Intense Training (level-up perk) | 10 ranks | any | TTW's version; opens the engine's own "add a point" screen |
+| Almost Perfect (level 50 perk, TTW) | sets all seven to 9 | all | `DLC03CreatorQuest`; must go or it breaks the whole idea |
+| No Weakness (level 44 perk, TTW) | lifts every stat under 5 to 5 | all | the same; must go |
+| Lonesome Road ending | not found in the scripts | - | ❓ I remembered a free SPECIAL point there; no script line hands one out. To check in the game before it is counted. |
+| Lucky 8-Ball (quest item) | +1 while carried | Luck | an item, not a permanent point |
+
+Not counted because they come and go: Solar Powered, Atomic!, Night Person, Nerd Rage, Alertness, Walker Instinct,
+companion perks (Clover +1 Luck, Cross +1 Agility), clothing, drugs, food.
+
+**Traits** change SPECIAL from the first minute and would break "do everything": Small Frame (+1 Agility for free),
+Four Eyes, Claustrophobia, Early Bird, Hoarder, Hot Blooded. They need a rule (question 2 below).
+
+### The arithmetic
+
+All seven from 1 to 10 = **63 points**. Fixed points the world already hands out, with everything found:
+7 bobbleheads + 7 implants + 2 spine + 1 ant perk = **17** (18 if Lonesome Road really gives one).
+So **46 points** are left for level-ups and perks. Levels 2 to 50 are **49 level-ups**.
+
+**So one point on every level-up is already 3 too many, before Intense Training exists at all.** With the world's
+sources kept, Intense Training is not needed; with 13 ranks of it the player would be 16 points over.
+
+Also: the fixed points are tied to a stat. Strength gets 4 or 5 of them (bobblehead, implant, spine 2, maybe Ant
+Might), every other stat 2 (Perception 3 with Ant Sight). A player who puts level points into Strength first wastes
+them. The level-up screen has to refuse a point that could never be used (a stat may only be raised by level points up
+to "10 minus what the world still holds for it"), or the player is told plainly.
+
+### Ways to make it exactly 63 (Tefa picks; my advice first)
+
+- **A (advice): world sources stay, level points fill the rest exactly.** 46 points over 49 level-ups: one point every
+  level, except none on levels 2, 3 and 4 (the first hours are the weakest: fits "start at 1"). Intense Training is
+  removed from the perk list. Maxing a character needs every bobblehead, every implant, Those!, Old World Blues and
+  level 50: "do everything, find everything".
+- **B: one point every level, no exceptions (49), and the world gives 14.** Three world points are taken away (for
+  example the spine's +2 becomes carry weight, and the ant perk loses its point). Simplest rule to explain.
+- **C: Tefa's first shape, 49 level points + 13 Intense Training ranks = 62, +1 from somewhere, and the world gives
+  none.** Bobbleheads and implants would have to give something else. Throws away the reason to hunt them.
+
+### What changes in the game for it
+
+- Start: all seven set to 1, no points to place (our override of the two start scripts' numbers, or our add-on setting
+  them after the start screen). ⚠️ Everything that hangs on SPECIAL starts tiny: health 20 x Endurance, carry weight
+  150 + 10 x Strength = 160, action points 65 + 3 x Agility. That is the point of the idea, but the first hours will
+  be brutal; health and carry weight formulas are single game settings if they need a cushion.
+- A point per level-up: the engine has no setting for it. Our add-on opens the engine's own "add one SPECIAL point"
+  screen (the one Intense Training uses) at each level-up. ❓ to prove in the game.
+- Almost Perfect and No Weakness removed from the perk list (records in our plugin).
+- Implants: the "as many as your Endurance" limit stays true to the idea (Endurance 9 needed for all nine).
+- Level cap: Tefa's 50. The files carry two records named `iMaxCharacterLevel` (30 in FalloutNV.esm, 60 in
+  TaleOfTwoWastelands.esm) and a script that reads it; which one the running game uses is ❓ to read live
+  (`GetGameSetting iMaxCharacterLevel`). Our plugin sets 50 either way.
+
+---
+
+## 2. Skills (FO-030)
+
+### The skills
+
+13 skills in play: Barter, Energy Weapons, Explosives, Guns, Lockpick, Medicine, Melee Weapons, Repair, Science,
+Sneak, Speech, Survival, Unarmed. Big Guns still exists as a leftover value: its one book lies in a TTW test room and
+its bobblehead's skill line is commented out in TTW's script, so it is not part of the count.
+
+Start at 1 each, end at exactly 100 each: **13 x 99 = 1,287 points** to hand out in total.
+
+### Skill books: counted
+
+17 book records teach a skill; 13 are the real ones (one per skill; TTW folded Fallout 3's books into New Vegas's).
+Copies a player can get, all one-time (no respawning container, no shop, no random loot hands them out:
+the random list `LootSkillBooks05` is used by nothing):
+
+| Skill | Lying loose | In a container | On a person | Quest / script | Old World Blues recipe | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Barter | 32 | 0 | 1 | 1 | 1 | 35 |
+| Energy Weapons | 30 | 2 | 0 | 0 | 1 | 33 |
+| Explosives | 31 | 1 | 0 | 0 | 1 | 33 |
+| Guns | 30 | 2 | 0 | 0 | 1 | 33 |
+| Lockpick | 32 | 0 | 0 | 0 | 1 | 33 |
+| Medicine | 32 | 0 | 0 | 0 | 1 | 33 |
+| Melee Weapons | 29 | 1 | 1 | 1 | 1 | 33 |
+| Repair | 31 | 1 | 0 | 0 | 1 | 33 |
+| Science | 30 | 0 | 2 | 2 | 1 | 35 |
+| Sneak | 30 | 3 | 0 | 1 | 1 | 35 |
+| Speech | 31 | 0 | 0 | 2 | 1 | 34 |
+| Survival | 29 | 1 | 1 | 0 | 1 | 32 |
+| Unarmed | 32 | 1 | 0 | 0 | 1 | 34 |
+| **All** | | | | | | **436** |
+
+Plus **4 Honest Hearts workbench crates** (three survivalist caves and one more), whose loot list can hand out a
+book picked at random from seven skills (Barter, Lockpick, Medicine, Repair, Science, Sneak, Speech) and names
+Science once more directly; how many books a crate really gives is ❓ to read in the game. For "not a point more
+or less" the random pick has to become fixed books. So about **440 books**.
+
+Loose copies by origin: Capital Wasteland 21 to 25 per skill, Mojave 4, Dead Money 1 (Unarmed 2), Lonesome Road 1, Old
+World Blues 1 for Science and Sneak, TTW 1 or 2. This matches what players know (25 per skill in Fallout 3, 4 in New
+Vegas), which is a good sign the count is right.
+
+Still to be settled one by one before the number is final (`reports/core-rules/skill-books.json` has every copy with its
+place):
+- 13 loose copies are "switched on later" by a quest or event (for example the Enclave camp at the overpass battle):
+  can every one really be reached in one playthrough?
+- Copies on people (Derek Pacion, Gallo, the Ant Researcher, a dead scientist that starts switched off, a raider boss):
+  killed or pickpocketed; is each one reachable without failing something else?
+- Quest ones: the Vault 101 birthday Grognak, the Wasteland Survival Guide (two special books `MS03ScienceBook`,
+  `MS03MotivationalBook` exist in a list only: likely either/or), Paradise Lost in Underworld, one New Vegas dialogue
+  reward (Science), the X-13 safe (Sneak).
+- Old World Blues recipes: each needs its one recipe item, which is used up, so one book per skill, once. (25 blank
+  books each: enough ruined books exist.)
+- Missable places (the Vault 101 copies, areas that lock after a quest): a player who misses one can never reach 100.
+  That is the idea ("find everything"), but the truly unreachable ones must be taken out of the count or moved.
+
+### What a book gives
+
+Our value: 1 point, 2 with Comprehension (TTW already has the bonus setting at 1: `fBookPerkBonus`; the base value is
+inside the engine, to be set by our add-on). 440 books x 2 = **880 points**, and only if Comprehension (level 4 perk)
+is taken BEFORE the first book is read. A player who reads one book too early can never reach 100 in that skill. Fair
+warning has to be on screen (our add-on can simply hold books unread until Comprehension is owned, or the 2 can be the
+plain value and Comprehension something else: question 4).
+
+### Everything else that raises a skill for good
+
+| Source | Points | Note |
+| --- | --- | --- |
+| Skill bobbleheads (Capital Wasteland) | +10 x 12 skills = 120 | Survival has none; Big Guns's is dead |
+| Operation Anchorage "Covert Ops" (all 10 intel cases) | +3 Lockpick, +3 Guns, +3 Science = 9 | |
+| Wasteland Survival Guide ending perk | up to +6 and +6 (Science + Medicine, or Speech + Sneak) = 12 | which pair depends on how the player answered; smaller versions +2 / +4 |
+| One Fallout 3 dialogue | +10 Speech | `INFO 05A648`, TTW's version; ❓ which talk it is |
+| Tag skills | +15 x 3 at the start, +15 more with the Tag! perk | a setting (`fAVDTagSkillBonus`); my advice: 0, tags then mean nothing, or tags stay as a cheaper-to-raise mark |
+| Traits | Skilled +5 everywhere, Good Natured +5 / -5 | same question as for SPECIAL |
+| From SPECIAL itself | 2 points per point of the skill's own stat + half a point per Luck | ⚠️ the big one: raising SPECIAL from 1 to 10 would add about 22 points to EVERY skill by itself. For an exact 100 this link has to be cut (two engine settings, `fAVDSkillPrimaryBonusMult` and `fAVDSkillLuckBonusMult`, to 0) |
+| Level-ups | today 8 + half of Intelligence per level (TTW's `iLevelUpSkillPointsBase` = 8), +2 with Educated | becomes a fixed number, below |
+
+Old Fallout 3 skill perks (Gun Nut, Little Leaguer, Thief, Daddy's Boy, Scoundrel, Size Matters) are leftovers in the
+files; no perk a player can take uses them any more. Temporary things (magazines, clothing, drugs, Impartial Mediation,
+Broad Daylight, companions) are not counted: they do not raise the skill itself. ⚠️ The engine stops a skill at 100
+including those, so a magazine at 95 wastes nothing permanently.
+
+### The arithmetic
+
+Needed: 1,287. Fixed sources with the numbers above: books 880 + bobbleheads 120 + Covert Ops 9 + Survival Guru 12 +
+the Speech talk 10 = **1,031**. Left for 49 level-ups: **256 = 5.2 per level**.
+
+So the shape is: **5 skill points on every level-up (245), Intelligence and Educated no longer change it, and the last
+11 points come from tuning one fixed source** once the book list is final (for example bobbleheads worth 11 instead of
+10 gives +12; or 6 points on five milestone levels). No skill overflows: the fullest one (Science) gets 35 x 2 + 10 + 3
++ 6 = 89 from the world, under 99.
+
+Per skill the world gives between 64 (Survival) and 89 (Science); the player places the 5 per level where the world
+gives least. The level-up screen should show "points the world still holds for this skill" so nobody overspends, or
+the points are simply lost at 100 (the engine will not let a skill pass 100).
+
+---
+
+## 3. Armor as extra health (FO-031)
+
+What the game does now `[inferred-static, from the game's rebuilt source (fnv_decomp) and settings]`: a hit is worked
+out in one place (`HitData`, filled when a hit lands; `Actor::HitMe` applies it). Armor takes away its threshold (DT)
+and resistance (DR), the rest goes to health; the armor piece loses condition by a share of the hit
+(`fDamageToArmorPercentage` = 0.35). Each armor has a "health" number (its condition bar).
+
+The shape that fits Tefa's words, using what is already there:
+- **The armor's condition bar IS the armor.** A hit takes its full damage off the worn armor's condition first; health
+  is untouched while any is left. DT and DR no longer reduce anything. Tougher armor = a bigger condition number.
+- At 0 the armor is "broken": the hit's remainder and everything after goes to health. It stays worn (looks) but
+  protects nothing until repaired.
+- "Degrades faster, repaired more often" comes by itself: every hit eats it.
+- Built as part of our xNVSE add-on at the point where the hit's damage is final and before health is taken
+  (step order: 1 hit worked out, 2 OUR step moves damage to the armor, 3 health taken; ours is before the value is
+  used, and it logs damage in, armor before/after, health damage out, so a run proves it).
+- A HUD bar for armor is needed (TTWVR draws its own HUD: the left-hand vitals are his; ours would be our own element).
+
+To decide later (Tefa said specifics later): the same rule for enemies and companions or the player only; helmets as a
+second small pool or added to the body armor; power armor; what limb damage and poison do; how big the numbers are.
+
+## 4. Simple resources and crafting (FO-032)
+
+Only the frame for now: MEAT, LEATHER from every animal; SCRAP METAL + GUNPOWDER make bullets and shells; MEAT,
+VEGGIES, FRUIT cook; LEATHER + SCRAP METAL fix and make armor. First desk job when it is picked up: list what every
+creature drops today (their death lists), every recipe (676 in the files) and every food, to see what gets folded into
+which of the six resources.
+
+## 5. Questions for Tefa (numbered on the board too)
+
+1. SPECIAL: way A (advice), B or C above?
+2. Traits: gone entirely (advice: yes, they hand out free points), or kept without any SPECIAL / skill effect?
+3. Tag skills: no bonus at all (advice), or something else?
+4. Comprehension: stays "2 instead of 1" and books cannot be read without it (advice), or books always give 2 and
+   Comprehension is dropped?
+5. Is "skills no longer grow from SPECIAL" fine? (It has to be, for an exact 100.)
+6. Armor: player only, or enemies and companions too?

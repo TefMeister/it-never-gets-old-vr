@@ -1,0 +1,103 @@
+falloutnv.esm|PerkSolarPowered|Solar Powered|Strength +2
+falloutnv.esm|PerkLittleLeaguer1|Little Leaguer (1)|Explosives +5; Melee Weapons +5
+falloutnv.esm|PerkLittleLeaguer2|Little Leaguer (2)|Explosives +10; Melee Weapons +10
+falloutnv.esm|PerkLittleLeaguer3|Little Leaguer (3)|Explosives +15; Melee Weapons +15
+falloutnv.esm|PerkDaddysBoy1|Daddy's Boy (1)|Medicine +5; Science +5
+falloutnv.esm|PerkDaddysBoy2|Daddy's Boy (2)|Medicine +10; Science +10
+falloutnv.esm|PerkDaddysBoy3|Daddy's Boy (3)|Medicine +15; Science +15
+falloutnv.esm|PerkGunNut1|Gun Nut (1)|Repair +5; Guns +5
+falloutnv.esm|PerkGunNut2|Gun Nut (2)|Repair +10; Guns +10
+falloutnv.esm|PerkGunNut3|Gun Nut (3)|Repair +15; Guns +15
+falloutnv.esm|PerkScoundrel2|Scoundrel (2)|Speech +10; Barter +10
+falloutnv.esm|PerkScoundrel3|Scoundrel (3)|Speech +15; Barter +15
+falloutnv.esm|PerkImpartialMediation|Impartial Mediation|Speech +30
+falloutnv.esm|PerkNerdRage|Nerd Rage!|Strength +10
+falloutnv.esm|PerkScoundrel1|Scoundrel (1)|Speech +5; Barter +5
+falloutnv.esm|DukovSharpshooter|Sharpshooter|Guns +50
+falloutnv.esm|BobbleStrength|Strength Boost|Strength +1
+falloutnv.esm|BobblePerception|Perception Boost|Perception +1
+falloutnv.esm|BobbleEndurance|Endurance Boost|Endurance +1
+falloutnv.esm|BobbleCharisma|Charisma Boost|Charisma +1
+falloutnv.esm|BobbleIntelligence|Intelligence Boost|Intelligence +1
+falloutnv.esm|BobbleAgility|Agility Boost|Agility +1
+falloutnv.esm|BobbleLuck|Luck Boost|Luck +1
+falloutnv.esm|BobbleBarter|Barter Boost|Barter +10
+falloutnv.esm|BobbleEnergyWeapons|Energy Weapons Boost|Energy Weapons +10
+falloutnv.esm|BobbleExplosives|Explosives Boost|Explosives +10
+falloutnv.esm|BobbleLockpick|Lockpick Boost|Lockpick +10
+falloutnv.esm|BobbleMedicine|Medicine Boost|Medicine +10
+falloutnv.esm|BobbleMeleeWeapons|Melee Weapons Boost|Melee Weapons +10
+falloutnv.esm|BobbleRepair|Repair Boost|Repair +10
+falloutnv.esm|BobbleScience|Science Boost|Science +10
+falloutnv.esm|BobbleGuns|Guns Boost|Guns +10
+falloutnv.esm|BobbleSneak|Sneak Boost|Sneak +10
+falloutnv.esm|BobbleSpeech|Speech Boost|Speech +10
+falloutnv.esm|BobbleUnarmed|Unarmed Boost|Unarmed +10
+falloutnv.esm|MS03PerkRCBargain|Better Rivet City Prices|Barter +15
+falloutnv.esm|MS03PerkSlySurvivalGuru|Sly Wasteland Survival Guru|Speech +6; Sneak +6
+falloutnv.esm|MS03PerkSmartSurvivalGuru|Smart Wasteland Survival Guru|Science +6; Medicine +6
+falloutnv.esm|MS03PerkSlySurvivalExpert|Sly Wasteland Survival Expert|Speech +4; Sneak +4
+falloutnv.esm|MS03PerkSmartSurvivalExpert|Smart Wasteland Survival Expert|Science +4; Medicine +4
+falloutnv.esm|MS03PerkSlySurvivalAssistant|Sly Wasteland Survival Assistant|Speech +2; Sneak +2
+falloutnv.esm|MS03PerkSmartSurvivalAssistant|Smart Wasteland Survival Assistant|Science +2; Medicine +2
+falloutnv.esm|MS12GimpGuards||Guns -100; Explosives -100; Energy Weapons -100; Melee Weapons -100; Unarmed -100; Big Guns -100
+falloutnv.esm|PerkDaddysGirl1|Daddy's Girl (1)|Medicine +5; Science +5
+falloutnv.esm|PerkDaddysGirl2|Daddy's Girl (2)|Medicine +10; Science +10
+falloutnv.esm|PerkDaddysGirl3|Daddy's Girl (3)|Medicine +15; Science +15
+falloutnv.esm|StealthBoyInvisibilitySpell|Stealth Boy Invis Spell|Sneak +100
+falloutnv.esm|PerkNightPerson|Night Person|Intelligence +2; Perception +2
+falloutnv.esm|TrainingMedicine|Improved Medicine|Medicine +25
+falloutnv.esm|TrainingScience|Improved Science|Science +25
+falloutnv.esm|TrainingRepair|Improved Repair|Repair +25
+falloutnv.esm|TrainingBarter|Improved Barter|Barter +25
+falloutnv.esm|TrainingSpeech|Improved Speech|Speech +25
+falloutnv.esm|TrainingBarterHigh|Improved Barter|Barter +50
+falloutnv.esm|TrainingMedicineHigh|Improved Medicine|Medicine +50
+falloutnv.esm|TrainingRepairHigh|Improved Repair|Repair +50
+falloutnv.esm|TrainingScienceHigh|Improved Science|Science +50
+falloutnv.esm|TrainingSpeechHigh|Improved Speech|Speech +50
+falloutnv.esm|MS04StrengthBoost|Ant Strength|Strength +1
+falloutnv.esm|MS04PerceptionBoost|Ant Senses|Perception +1
+falloutnv.esm|MS01Lucky8BallAbility|Good Luck|Luck +1
+falloutnv.esm|FourEyesPerceptionPenalty|Four Eyes Perception Penalty|Perception -1
+falloutnv.esm|SmallFrameAgility|Small Frame Agility Boost|Agility +1
+falloutnv.esm|PerkGoodNatured|Good Natured|Medicine +5; Barter +5; Repair +5; Science +5; Speech +5; Guns -5; Energy Weapons -5; Explosives -5; Melee Weapons -5; Unarmed -5
+falloutnv.esm|ImplantStrengthBoost|Hypertrophy Accelerator|Strength +1
+falloutnv.esm|ImplantAgilityBoost|Reflex Booster|Agility +1
+falloutnv.esm|ImplantPerceptionBoost|Optics Enhancer|Perception +1
+falloutnv.esm|ImplantEnduranceBoost|Nociception Regulator|Endurance +1
+falloutnv.esm|ImplantCharismaBoost|Empathy Synthesizer|Charisma +1
+falloutnv.esm|ImplantIntelligenceBoost|Logic Co-Processor|Intelligence +1
+falloutnv.esm|ImplantLuckBoost|Probability Calculator|Luck +1
+falloutnv.esm|PerkCompanionSuite|Companion Suite|Sneak +100
+honesthearts.esm|NVDLC02QuietWatersPerkEffect|Quiet as the Waters Perk Effect|Perception -3
+oldworldblues.esm|NVDLC03AtomicStrBoostAE|Atomic Strength|Strength +2
+oldworldblues.esm|NVDLC03SpinelessStrBoostAE|Spineless Strength|Strength +1
+oldworldblues.esm|NVDLC03TraitEarlyBirdAmAE|Early Bird Bonus|Strength +2; Perception +2; Endurance +2; Charisma +2; Intelligence +2; Agility +2; Luck +2
+oldworldblues.esm|NVDLC03TraitEarlyBirdPmAE|Early Bird Penalty|Strength -1; Perception -1; Endurance -1; Charisma -1; Intelligence -1; Agility -1; Luck -1
+oldworldblues.esm|NVDLC03TraitHotBloodedAE|Hot Blooded Penalty|Perception -2; Agility -2
+oldworldblues.esm|NVDLC03TraitHoarderAE|Hoarder Penalty|Strength -1; Perception -1; Endurance -1; Charisma -1; Intelligence -1; Agility -1; Luck -1
+oldworldblues.esm|NVDLC03TraitClaustrophobiaBonusAE|Claustrophobia Bonus|Strength +1; Perception +1; Endurance +1; Charisma +1; Intelligence +1; Agility +1; Luck +1
+oldworldblues.esm|NVDLC03TraitClaustrophobiaPenaltyAE|Claustrophobia Penalty|Agility -1; Charisma -1; Endurance -1; Intelligence -1; Luck -1; Perception -1; Strength -1
+oldworldblues.esm|NVDLC03TraitClaustrophobiaAE|Claustrophobia Bonus/Penalty|Strength +1; Perception +1; Endurance +1; Charisma +1; Intelligence +1; Agility +1; Luck +1; Agility -1; Charisma -1; Endurance -1; Intelligence -1; Luck -1; Perception -1; Strength -1
+oldworldblues.esm|NVDLC03ReinforcedSpineStrBoostAE|Reinforced Spine|Strength +2
+lonesomeroad.esm|NVDLC04AlertnessPerkEffect|Alertness|Perception +2
+lonesomeroad.esm|NVDLC04CertifiedTechPerkEffect|Certified Tech|Sneak +15
+lonesomeroad.esm|NVDLC04BroadDaylightPerkEffect|Broad Daylight|Sneak +15
+lonesomeroad.esm|NVDLC04WalkerInstinctPerkEffect|Walker Instinct|Agility +1; Perception +1
+lonesomeroad.esm|NVDLC04MarkedMenPerceptionPenalty|Marked Men Perception Penalty|Perception -8
+lonesomeroad.esm|NVDLC04BowieKnifeUniqueAE|Blood-Nap Bonuses|Sneak +10
+fallout3.esm|PerkSilentRunning|Silent Running|Sneak +10
+fallout3.esm|PerkThief1|Thief (1)|Sneak +5; Lockpick +5
+fallout3.esm|PerkThief2|Thief (2)|Sneak +10; Lockpick +10
+fallout3.esm|PerkThief3|Thief (3)|Sneak +15; Lockpick +15
+fallout3.esm|BobbleBigGuns|Big Guns Boost|Big Guns +10
+fallout3.esm|PerkSizeMatters1|Size Matters (1)|Big Guns +15
+fallout3.esm|PerkSizeMatters2|Size Matters (2)|Big Guns +30
+fallout3.esm|PerkSizeMatters3|Size Matters (3)|Big Guns +45
+anchorage.esm|DLC02PerkCovertOpsAbility|Covert Ops|Lockpick +3; Guns +3; Science +3
+taleoftwowastelands.esm|TTWFollowerCloverAbility|Get Lucky|Luck +1
+taleoftwowastelands.esm|TTWFollowerCrossAbility|Second Skin|Agility +1
+yupttw.esm|NVDLC01GhostSneak|In My Footsteps|Sneak +10
+yupttw.esm|YUPNoCrippling|No Dismemberment|Explosives +10
+yupttw.esm|SecuritronMk2Buff|Securitron Mk 2|Guns +20; Explosives +20; Energy Weapons +20

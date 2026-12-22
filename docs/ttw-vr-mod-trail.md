@@ -65,7 +65,12 @@ never used. Set up 2026-12-08:
 | 3 | Bridge - water fades into the far look | **OURS.** Near water fades into the far water's look; the crack between them closed (FO-002) | 2026-12-07 | built, section 3 | `our built mods\` | Needs Shader Loader and `bAllow30Shaders=1` (section 4). |
 | 4 | Vanilla Plus Tonemapper | Replaces the game's brightness/colour step (the base our smooth sky is built on) | 1.1.2 | nexusmods.com/newvegas/mods/91500 | `Vanilla Plus Tonemapper-91500-1-1-2-1742872805.7z` (2afb804fad68135f) | Unpack as is: `Shaders\Loose\ISHDRBLENDINSHADER*.pso/.vso` (6 files). Needs Shader Loader. |
 | 5 | Shader Loader - NVSE | Lets the game load loose shader files (`Shaders\Loose`) | 1.4 | nexusmods.com/newvegas/mods/87814 | `Shader Loader - NVSE-87814-1-4-1771548403.7z` (187fa69b67ba7c50) | Unpack as is: `nvse\plugins\Fallout Shader Loader.dll` (+ `.pdb`). |
-| 6 | TTWVR | **KUPOkinz's VR mod** (Tale of Two Realities): the whole VR side, one xNVSE plugin plus its files | December 2026 release (files dated 2026-12-01; Mod Organizer's "1.2" label is left over) | TTWVR Discord (KUPOkinz) | `TTWVR December 2026.zip` (19cbc89f2d70a3c8; the kit's `TTWVR 1.2.zip` is the SAME file) | Laid out as a mod already: unpack as is (`NVSE`, `menus`, `meshes`, `music`, `textures`). Settings: `NVSE\Plugins\TTWVR\TTWVR.ini`, or in game Settings > VR Settings. |
+| 5a | Bridge - Titans settings for VR | **OURS.** Titans' settings with the screen effects off for VR: no blood on the screen, no explosion shake, no footstep or landing camera shake | 2026-12-22 | `tools/core_rules/add_mods_2026_12_22.py` | built | One file, `config\TNW_Titans.ini`, a copy of the INI download with `iBloodSplatters = 2`, `iExplosionShake = 2`, `iFootstepCameraShake = 0`, `iLandingCameraShake = 0`. Must sit above the INI download. |
+| 5b | Titans of The New West INI | The settings file of Titans of The New West | 2.1.50 | nexusmods.com/newvegas/mods/78688 | `2026-12-22\Titans of The New West INI-78688-2-1-50-1767521419.7z` (7294eb512661e8cc) | As is: `config\TNW_Titans.ini`. |
+| 5c | Titans of The New West | Power armor made big and heavy: new models, animations, footsteps, stats (Tefa 2026-12-22: one of the mods "we definitely need") | 2.1.51d | nexusmods.com/newvegas/mods/78688 | `2026-12-22\Titans of The New West-78688-2-1-51d-1771136133.7z` (d546a14ecbb9034d) | As is. Plugin `Titans of The New West.esp` (last in the load order). Its scripts ask for JIP LN, JohnnyGuitar, ShowOff and kNVSE: all in the list. NOT STARTED YET with TTWVR: how its third-person armor and animations sit with the VR body is to be seen. |
+| 5d | Bridge - NV Destruction settings | **OURS.** NV Destruction's settings with its view shake off for VR | 2026-12-22 | `tools/core_rules/add_mods_2026_12_22.py` | built | One file, `NVSE\Plugins\NVDestruction.ini`, a copy with `bCollapseShake=0`. Must sit above NV Destruction. |
+| 5e | NV Destruction | Breakable cover: rounds cut holes in fences, barricades, crates, vehicles; walls give way (momusdigital; one xNVSE plugin, no .esp) | 1.0.0 | nexusmods.com/newvegas/mods/101160 | `2026-12-22\NV Destruction 1.0.0 101160 1.0.0 2026-12-20T00-59Z ijCUEU3J.zip` (b10e43119dbcf8a3) | As is: `NVSE\Plugins\NVDestruction.dll`, `.ini`, three `.tsv`. Its readme: Tale of Two Wastelands "not tested". NOT STARTED YET here. Proof it runs: `NVDestruction.log` beside the DLL says `NV Destruction 1.0.0`. |
+| 6 | TTWVR 2026-12-21 | **KUPOkinz's VR mod** (Tale of Two Realities), the newest version Tefa downloaded 2026-12-22 | 1.3h4 (its own meta.ini; files to 2026-12-21) | TTWVR Discord (KUPOkinz) | `2026-12-22\TTWVR (1).zip` (6fe0011c396cf013) | Unpacked exactly as downloaded into its own mod folder. Against the December release 5 of 802 files differ: `TTWVR.dll`, `TTWVR.ini` (his defaults now Sharpness 75 %, Fov Render 75 %; ours in `Bridge - TTWVR settings` still win), `ttwvr_dlss_host.exe`, `ttwvr_rt_host.exe`, `ttwvr_voice_host.exe`; the data pack `TTWVR.dat` is the same. The December release stays in the list as mod `TTWVR`, unticked, to go back to. NOT STARTED YET. |
 | 7 | Bridge - Stewie grabbed weight off | **OURS.** One Stewie's Tweaks option off: cures a start crash with TTWVR (FO-003) | 2026-11-14 | this repo, `bridge-mods\` | `our built mods\` | One file, `NVSE\Plugins\Tweaks\INIs\zzBridgeFixes.ini`: `[Tweaks] bEncumbranceIncludesGrabbedItems = 0`. |
 | 8 | Console Paste | Copy and paste in the console | 2.3 | nexusmods.com/newvegas/mods/65906 | `Console Paste-65906-2-3-1705873242.zip` (a54c3bedd5b63a77) | As is: `NVSE\Plugins\nvse_console_clipboard.dll`. |
 | 9 | Improved Console | Better console: history, scrolling | 3 | nexusmods.com/newvegas/mods/70801 | `Improved Console-70801-3-1702935922.7z` (0e465fb4028c14f2) | As is: `nvse\plugins\improved_console.dll`. |
@@ -180,7 +185,7 @@ Mod Organizer: `ModOrganizer.ini` selected profile = `TTW VR`. Earlier profile f
 FalloutNV.esm, DeadMoney.esm, HonestHearts.esm, OldWorldBlues.esm, LonesomeRoad.esm, GunRunnersArsenal.esm,
 Fallout3.esm, Anchorage.esm, ThePitt.esm, BrokenSteel.esm, PointLookout.esm, Zeta.esm, CaravanPack.esm,
 ClassicPack.esm, MercenaryPack.esm, TribalPack.esm, TaleOfTwoWastelands.esm, YUPTTW.esm,
-Vurt's WFO.esm, Flora Overhaul.esp
+Vurt's WFO.esm, Flora Overhaul.esp, (the LOD plugins), Titans of The New West.esp
 ```
 Every other mod is plugins and files only (no .esp/.esm).
 
@@ -318,6 +323,8 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 - NOT SEEN IN THE GAME YET. Next: the headset look.
 
 ## 7. Change log (newest first; one line per change, the same session)
+
+- 2026-12-22: Tefa's four downloads in, both profiles (`TTW VR`, `TTW VR - MCP`), nothing started yet: TTWVR 1.3h4 as mod `TTWVR 2026-12-21` (the December one unticked), NV Destruction 1.0.0, Titans of The New West 2.1.51d + its INI, and two settings mods of ours that switch their screen shakes and screen blood off for VR (rows 5a to 6). Profile files backed up beside themselves as `.bak-2026-12-22`. Install guide gone over: Wabbajack fetches the two Nexus mods by itself; nothing new for a person to do by hand. Also started: the core rules (`docs/core-rules.md`).
 
 - 2026-12-08: fnv-mcp switched to full control (Tefa: "you can make changes!"); still only in profile `TTW VR - MCP`.
 

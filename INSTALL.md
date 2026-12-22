@@ -10,7 +10,7 @@ anything about computers or mods. Do the steps in order. Do not skip one.
 > Lines marked **⏳ NOT READY YET** are parts that do not exist yet (the list is still being built). Lines marked
 > **❓ NOT TRIED YET** were written from what we know but have not been done by someone following this page.
 
-**Guide checked against the list:** 2026-12-08.
+**Guide checked against the list:** 2026-12-22.
 
 ---
 
@@ -150,4 +150,4 @@ How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `93187393c42f0780`
+*List fingerprint (for us, to know when this page must be checked again):* `cd52cccedd6c39ec`

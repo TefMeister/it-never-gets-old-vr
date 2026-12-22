@@ -1,0 +1,6543 @@
+{
+ "falloutnv.esm:160227": {
+  "edid": "BookSkillSurvival",
+  "name": "Scout Handbook",
+  "skill": 12,
+  "skill_name": "12",
+  "flags": 0,
+  "value": 50,
+  "winner": "taleoftwowastelands.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:161412",
+    "ref_edid": null,
+    "where": "SLScavengerPlatform \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:161413",
+    "ref_edid": null,
+    "where": "SLAbandonedAnimalFarm \"\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:161428",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:161429",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD34",
+    "ref_edid": null,
+    "where": "NVDLC04DivideSLWasteDisposal \"Waste Disposal Station\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CA5A1",
+    "ref_edid": null,
+    "where": "zCarDealership \"Car Dealership\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F14",
+    "ref_edid": null,
+    "where": "EvergreenMillsSouthSideBossHouse \"Southern Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CA79C",
+    "ref_edid": null,
+    "where": "FriendshipMetroUtility \"Farragut West Station\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C55E5",
+    "ref_edid": null,
+    "where": "zDCint11b \"La Maison Beauregard Lobby\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB21B",
+    "ref_edid": null,
+    "where": "CapitolBuilding01 \"Capitol Building West Entrance\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBE39",
+    "ref_edid": null,
+    "where": "FranklinMetro01 \"Franklin Metro Utility\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB64A",
+    "ref_edid": null,
+    "where": "LLMurderPass \"Murder Pass\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CA463",
+    "ref_edid": null,
+    "where": "zcArlingtonToFalls \"Arlington/Falls Church Metro\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0F",
+    "ref_edid": null,
+    "where": "MetroCenter06 \"Arlington Utility\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F06",
+    "ref_edid": null,
+    "where": "zWheatonArmory \"Wheaton Armory\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F24",
+    "ref_edid": null,
+    "where": "NtlGuardDepot06 \"National Guard Armory\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EFC",
+    "ref_edid": null,
+    "where": "zDCint05b \"Auto Shop\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0AC39E",
+    "ref_edid": null,
+    "where": "AnchorageWM03 \"Memorial Service Entrance\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB193",
+    "ref_edid": null,
+    "where": "zDCWorld03B \"Sunken Sewer\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0A33A7",
+    "ref_edid": null,
+    "where": "LenfantTunnel \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0466DC",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB42F",
+    "ref_edid": null,
+    "where": "OnRamp \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F09",
+    "ref_edid": null,
+    "where": "FFWastelandEncounter04 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FBD2",
+    "ref_edid": null,
+    "where": "FFRaiderCamp22 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B841",
+    "ref_edid": null,
+    "where": "FFRaiderCamp07 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:02DC14",
+    "ref_edid": null,
+    "where": "PS04 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:03055E",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BE693",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009412",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:060C4C",
+    "edid": "FFEU16TreasureBox",
+    "name": "John's Treasure Box",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD6",
+    "edid": "NVDLC03RecipeSkillBookSurvival",
+    "name": "Skill Book: Survival",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookSurvivalITEM \"Recipes - Survival Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillSurvival \"Scout Handbook\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "NPC_",
+    "rec": "fallout3.esm:0CB55F",
+    "edid": "BethRuinsLvlRaiderBoss",
+    "name": "Raider",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1
+   }
+  ]
+ },
+ "falloutnv.esm:0BACFE": {
+  "edid": "FFUndeworldParadiseLostBook",
+  "name": "Paradise Lost",
+  "skill": 11,
+  "skill_name": "Luck",
+  "flags": 0,
+  "value": 1,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "INFO",
+    "rec": "fallout3.esm:0BA3DA",
+    "edid": null,
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:06A80C": {
+  "edid": "BookSkillExplosives",
+  "name": "Duck and Cover!",
+  "skill": 3,
+  "skill_name": "3",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F8",
+    "ref_edid": null,
+    "where": "MojaveOutpostBarracks01 \"Mojave Outpost Barracks\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0E7613",
+    "ref_edid": null,
+    "where": "QJBarracks \"Worker Barracks\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:104EE0",
+    "ref_edid": null,
+    "where": "NellisBarracks01 \"Pearl's Barracks\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:17B9A1",
+    "ref_edid": null,
+    "where": "RSFoxtrot \"\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B57",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "yupttw.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3D",
+    "ref_edid": null,
+    "where": "NVDLC04RoadTunnel \"Collapsed Overpass Tunnel\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CE6",
+    "ref_edid": null,
+    "where": "FFRadioCache08 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051D24",
+    "ref_edid": null,
+    "where": "Vault92aOverseer \"Vault 92 Overseer's Office\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046772",
+    "ref_edid": null,
+    "where": "ShacktownInterior07 \"Abandoned Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9706",
+    "ref_edid": null,
+    "where": "HamiltonsHideaway01 \"Hamilton's Hideaway\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0A8BCA",
+    "ref_edid": null,
+    "where": "AlexandriaArms01 \"Alexandria Arms\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BC439",
+    "ref_edid": null,
+    "where": "FranklinMetro02 \"Falls Church/Mason Dst Metro\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR FranklinMasterLight \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04461E",
+    "ref_edid": null,
+    "where": "OldOlney01 \"Olney Sewers\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:080B2C",
+    "ref_edid": null,
+    "where": "EvergreenMillsFoundry \"Evergreen Mills Foundry\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CAF32",
+    "ref_edid": null,
+    "where": "SpringvaleSchool01 \"Springvale Elementary School\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB684",
+    "ref_edid": null,
+    "where": "NtlGuardDepot05 \"Depot Offices\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F1E",
+    "ref_edid": null,
+    "where": "NtnlArchives02 \"Archives Sub-Basement\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F0C",
+    "ref_edid": null,
+    "where": "FortC03 \"Launch Control Bunker\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CC051",
+    "ref_edid": null,
+    "where": "NtnlArchives01 \"The National Archives\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F00",
+    "ref_edid": null,
+    "where": "CitadelLab \"Citadel - Laboratory\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EFB",
+    "ref_edid": null,
+    "where": "zDCint09a \"Bunker\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B844",
+    "ref_edid": null,
+    "where": "FFRaiderCamp14 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FC06",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BEF39",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0A",
+    "ref_edid": null,
+    "where": "FFRaiderCamp21 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051C53",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:05EA76",
+    "ref_edid": null,
+    "where": "FFEnclaveCamp31 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C0BBC",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C6ED1",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B83D",
+    "ref_edid": null,
+    "where": "FFRaiderCamp02 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009409",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:0C3293",
+    "edid": "DClawFootlocker01",
+    "name": "Footlocker",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FCD",
+    "edid": "NVDLC03RecipeSkillBookExplosives",
+    "name": "Skill Book: Explosives",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookExplosivesITEM \"Recipes - Explosives Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillExplosives \"Duck and Cover!\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:034048": {
+  "edid": "BookSkillBigGuns",
+  "name": "U.S. Army: 30 Handy Flamethrower Recipes",
+  "skill": 1,
+  "skill_name": "1",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009407",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:034046": {
+  "edid": "BookSkillLockpicking",
+  "name": "Tumblers Today",
+  "skill": 4,
+  "skill_name": "4",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FC",
+    "ref_edid": null,
+    "where": "SLSilverPeakMineShackINT \"Silver Peak Mine Shack\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FD",
+    "ref_edid": null,
+    "where": "3CBSRecreationOffice \"Bitter Springs Recreation Office\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:102624",
+    "ref_edid": null,
+    "where": "FarmerShackInt01 \"Wolfhorn Farmhouse\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:171D3B",
+    "ref_edid": null,
+    "where": "SLprospectorsDenINT02 \"The Prospector's Den\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B54",
+    "ref_edid": null,
+    "where": "NVDLC01Casino \"Sierra Madre Casino\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3B",
+    "ref_edid": null,
+    "where": "NVDLC04SLHopeVilleMensBarracks \"Hopeville Men's Barracks\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9794",
+    "ref_edid": null,
+    "where": "MetroCenter03 \"Freedom Street Station\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F26",
+    "ref_edid": null,
+    "where": "ShacktownInterior06 \"Abandoned Shack\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C92F8",
+    "ref_edid": null,
+    "where": "GermPoliceHQ02 \"Police HQ - Basement\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5574",
+    "ref_edid": null,
+    "where": "zDCint12b \"Sewer\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B889",
+    "ref_edid": null,
+    "where": "MamaDolces02 \"Mama Dolce's Food Distribution\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04609A",
+    "ref_edid": null,
+    "where": "MinefieldInterior01 \"Gibson House\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F01",
+    "ref_edid": null,
+    "where": "MerestiMetro01 \"Meresti Service Tunnel\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:05B42C",
+    "ref_edid": null,
+    "where": "zJuryStreetGrocer \"Gold Ribbon Grocers\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR ? \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5CAC",
+    "ref_edid": null,
+    "where": "Vault112Garage \"Smith Casey's Garage\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBDF1",
+    "ref_edid": null,
+    "where": "FranklinMetro01 \"Franklin Metro Utility\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CDE",
+    "ref_edid": null,
+    "where": "RooseveltHS03 \"Roosevelt Arts and Athletics Hall\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C3849",
+    "ref_edid": null,
+    "where": "zDCint17a \"Office Building\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7EE",
+    "ref_edid": null,
+    "where": "ArlingtonLibrary03 \"Arlington Library Media Archive\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF3",
+    "ref_edid": null,
+    "where": "NukaColaPlant01 \"Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F20",
+    "ref_edid": null,
+    "where": "LOBEnterprises03 \"L.O.B. Enterprises East Wing\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:031C63",
+    "ref_edid": null,
+    "where": "zAnnandaleTalonHQ \"Talon Company Camp\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051B97",
+    "ref_edid": null,
+    "where": "Vault106c \"Vault 106 Science Labs\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB4A9",
+    "ref_edid": null,
+    "where": "FFRadioCache03 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01CF2B",
+    "ref_edid": null,
+    "where": "Vault108a \"Vault 108 - Entrance\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CAB2D",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FB1B",
+    "ref_edid": null,
+    "where": "FFRaiderCamp20 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B848",
+    "ref_edid": null,
+    "where": "FFRaiderCamp16 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C2737",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B840",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051BAE",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940B",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FCF",
+    "edid": "NVDLC03RecipeSkillBookLockpicking",
+    "name": "Skill Book: Lockpick",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookLockpickingITEM \"Recipes - Lockpick Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillLockpicking \"Tumblers Today\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:034045": {
+  "edid": "BookSkillSneak",
+  "name": "Chinese Army: Spec. Ops. Training Manual",
+  "skill": 10,
+  "skill_name": "Agility",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F9",
+    "ref_edid": null,
+    "where": "SharecropperBarracks01 \"Sharecropper Barracks\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FA",
+    "ref_edid": null,
+    "where": "GSHouseInterior01 \"Goodsprings Home\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160108",
+    "ref_edid": null,
+    "where": "CampSearchlightChurch \"Searchlight Church Basement\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160113",
+    "ref_edid": null,
+    "where": "Vault3b \"Vault 3 - Living Quarters\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B5B",
+    "ref_edid": null,
+    "where": "NVDLC01Gala02 \"Puesta del Sol Switching Station\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "oldworldblues.esm:014D73",
+    "ref_edid": null,
+    "where": "NVDLC03X13 \"X-13 Testing Facility\"",
+    "in_file": "oldworldblues.esm",
+    "origin": "oldworldblues.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD36",
+    "ref_edid": null,
+    "where": "NVDLC04DivideStartBldg \"Sunstone Tower\"",
+    "in_file": "yupttw.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:053806",
+    "ref_edid": null,
+    "where": "MetroCenter07 \"Museum Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046092",
+    "ref_edid": null,
+    "where": "FortC02 \"CO Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:03926D",
+    "ref_edid": null,
+    "where": "FFRadioCache06 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F27",
+    "ref_edid": null,
+    "where": "zcGeorgetownToMall \"Georgetown/The Mall Metro\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BDBE7",
+    "ref_edid": null,
+    "where": "MirelurkHole \"Mirelurk Nesting Hole\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7EBE",
+    "ref_edid": null,
+    "where": "IrradiatedSewer01 \"Irradiated Metro\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01FAE5",
+    "ref_edid": null,
+    "where": "zBethOffice02 \"Bethesda Offices East\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F02",
+    "ref_edid": null,
+    "where": "MuseumAmerican03 \"Museum of History Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F21",
+    "ref_edid": null,
+    "where": "LOBEnterprises04 \"L.O.B. Enterprises Archives\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045EFE",
+    "ref_edid": null,
+    "where": "CapitolBuilding02 \"Hall of Columns\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0469EB",
+    "ref_edid": null,
+    "where": "SpringvaleSchool02 \"Springvale School Lower Level\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070BA5",
+    "ref_edid": null,
+    "where": "StatesmanHotel02 \"Statesman Hotel Mid Level\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:088597",
+    "ref_edid": null,
+    "where": "SatcomArray01a \"Satellite Facility\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C41AF",
+    "ref_edid": null,
+    "where": "zFairfaxMetro \"Fairfax Metro Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F28",
+    "ref_edid": null,
+    "where": "zDCint08a \"Hotel\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F13",
+    "ref_edid": null,
+    "where": "CliffsideCavern01 \"Raider Outpost\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BDEEC",
+    "ref_edid": null,
+    "where": "TaftTunnel02 \"Taft Tunnels\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CEB",
+    "ref_edid": null,
+    "where": "MamaDolcesCourtyard \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9F02",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0744DE",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FC07",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:055415",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009410",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:01DD0B",
+    "edid": "FFWaste04DriversFootlocker",
+    "name": "Personal Footlocker",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:04588F",
+    "edid": "ScavengerBarnFootlocker",
+    "name": "Personal Footlocker",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:04F52B",
+    "edid": "NukaColaPlant01FilingCabinet",
+    "name": "Filing Cabinet",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "SCPT",
+    "rec": "oldworldblues.esm:015003",
+    "edid": "NVDLC03X13CompSwitchSCRIPT",
+    "name": null,
+    "in_file": "oldworldblues.esm",
+    "origin": "oldworldblues.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD4",
+    "edid": "NVDLC03RecipeSkillBookSneak",
+    "name": "Skill Book: Sneak",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookSneakITEM \"Recipes - Sneak Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillSneak \"Chinese Army: Spec. Ops. Training Manual\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:034044": {
+  "edid": "BookSkillSpeech",
+  "name": "Lying, Congressional Style",
+  "skill": 11,
+  "skill_name": "Luck",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160107",
+    "ref_edid": null,
+    "where": "FreesideRobotShop \"Cerulean Robotics\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:16010D",
+    "ref_edid": null,
+    "where": "NCRPrisonAdministration \"NCR CF Administration\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:16010F",
+    "ref_edid": null,
+    "where": "SLLuckyJimMineHouseINT \"Lucky Jim Mine House\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160116",
+    "ref_edid": null,
+    "where": "SLTumbleweedRanchINT \"Tumbleweed Ranch House\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B5C",
+    "ref_edid": null,
+    "where": "NVDLC01Theater \"The Tampico\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD35",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:02E4D1",
+    "ref_edid": null,
+    "where": "Tenpenny03 \"Penthouse Suites\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046024",
+    "ref_edid": null,
+    "where": "CorvegaFactory01 \"Corvega Factory - Entrance\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B7E",
+    "ref_edid": null,
+    "where": "TakomaStation \"Vernon East/Takoma Park\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04DDA0",
+    "ref_edid": null,
+    "where": "Tenpenny03Attack \"Penthouse Suites\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:02E653",
+    "ref_edid": null,
+    "where": "MerestiMetro02 \"Meresti Metro Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9670",
+    "ref_edid": null,
+    "where": "CapitolBuilding04 \"Conference Hall\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F17",
+    "ref_edid": null,
+    "where": "Forge03 \"Mechanist's Forge\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0D",
+    "ref_edid": null,
+    "where": "MetroCenter02 \"Dupont Circle Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9302",
+    "ref_edid": null,
+    "where": "GermPoliceHQ01 \"Police HQ - Ground Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBF3E",
+    "ref_edid": null,
+    "where": "FriendshipMetro02 \"Tenleytown/Friendship Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046278",
+    "ref_edid": null,
+    "where": "Vault108c \"Vault 108 - Cloning Lab\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5439",
+    "ref_edid": null,
+    "where": "zScrapyardShackInterior \"Scrapyard Office\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF5",
+    "ref_edid": null,
+    "where": "NukaColaPlant03 \"Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB219",
+    "ref_edid": null,
+    "where": "JuryStStation02 \"Jury St. Tunnels\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CC063",
+    "ref_edid": null,
+    "where": "NtnlArchives03 \"Archival Secure Wing East\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B8D5",
+    "ref_edid": null,
+    "where": "ArlingtonLibrary02 \"Arlington Library Children's Wing\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB470",
+    "ref_edid": null,
+    "where": "RobcoFactory01 \"RobCo Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F2B",
+    "ref_edid": null,
+    "where": "zDCint11a \"Townhome\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C901F",
+    "ref_edid": "LoveSpeech01",
+    "where": "Tenpenny03Player \"Tenpenny Tower - Empty Suite\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR HD02LoveTheme \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F2C",
+    "ref_edid": null,
+    "where": "zDCint05a \"Factory\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C90A5",
+    "ref_edid": "Love02Book03",
+    "where": "MegatonPlayerHouse \"Empty House\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR HD01LoveTheme \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:06421A",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:03E43A",
+    "ref_edid": null,
+    "where": "FFSuperMutantCamp04 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR MQ11EnclaveStructureMarker \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BE400",
+    "ref_edid": null,
+    "where": "FFRaiderCamp13 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009411",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD5",
+    "edid": "NVDLC03RecipeSkillBookSpeech",
+    "name": "Skill Book: Speech",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookSpeechITEM \"Recipes - Speech Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillSpeech \"Lying, Congressional Style\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "QUST",
+    "rec": "fallout3.esm:014E96",
+    "edid": "MS03",
+    "name": "Wasteland Survival Guide",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:034043": {
+  "edid": "BookSkillMedicine",
+  "name": "D.C. Journal of Internal Medicine",
+  "skill": 5,
+  "skill_name": "Strength",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160103",
+    "ref_edid": null,
+    "where": "SafehouseFollowersINT \"Followers Safehouse\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0CDED9",
+    "ref_edid": null,
+    "where": "HELIOSOnePlant \"HELIOS One Power Plant\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0CE966",
+    "ref_edid": null,
+    "where": "NovacAndysRoom \"Ranger Andy's Bungalow\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160110",
+    "ref_edid": null,
+    "where": "SLHellsMotel \"Hell's Motel\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B58",
+    "ref_edid": null,
+    "where": "NVDLC01ClinicBasement \"Villa Clinic Basement\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3A",
+    "ref_edid": null,
+    "where": "NVDLC04DivideCaveBldg \"Buried Buildings\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7D5",
+    "ref_edid": null,
+    "where": "FFRadioCache02 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:05BA8E",
+    "ref_edid": null,
+    "where": "RedRacer01 \"Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EFD",
+    "ref_edid": null,
+    "where": "GermPoliceHQ03 \"Police HQ - Top Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F07",
+    "ref_edid": null,
+    "where": "zToxicDump01 \"Office\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBEA8",
+    "ref_edid": null,
+    "where": "FranklinMetro02 \"Falls Church/Mason Dst Metro\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB192",
+    "ref_edid": null,
+    "where": "zDCWorld06 \"Sewer\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5BB5",
+    "ref_edid": null,
+    "where": "zToxicDumpShackInterior \"Makeshift Shack\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C302E",
+    "ref_edid": null,
+    "where": "ShacktownInterior05 \"Abandoned Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0B18E4",
+    "ref_edid": null,
+    "where": "BigTownRedClinic \"Big Town, Red's Clinic\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0461E2",
+    "ref_edid": null,
+    "where": "CapitolBuilding02 \"Hall of Columns\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF8",
+    "ref_edid": null,
+    "where": "OurLadyHope02 \"Our Lady of Hope Hospital 2nd Lvl\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CCA5E",
+    "ref_edid": null,
+    "where": "Vault92b \"Living Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB3BF",
+    "ref_edid": null,
+    "where": "OurLadyHope01 \"Our Lady of Hope Hospital\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F03",
+    "ref_edid": null,
+    "where": "MuseumAmerican01 \"Museum of History Lower Halls\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0AF33D",
+    "ref_edid": null,
+    "where": "OasisCave01 \"Sunken Chambers\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C97AC",
+    "ref_edid": null,
+    "where": "MetroCenter05 \"DCTA Tunnel 014-B Potomac\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB4C2",
+    "ref_edid": null,
+    "where": "RobcoFactory02 \"Offices and Cafeteria\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045EFB",
+    "ref_edid": null,
+    "where": "MinefieldInterior03 \"Benson House\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045EE7",
+    "ref_edid": null,
+    "where": "RCLowerDeckFore \"Broken Bow\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CC024",
+    "ref_edid": null,
+    "where": "AnchorageWM02 \"Anchorage Memorial Facility\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CDF",
+    "ref_edid": null,
+    "where": "RooseveltHS01 \"Roosevelt Academy\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB211",
+    "ref_edid": null,
+    "where": "FortC04 \"Bomb Storage\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04656B",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C38",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0C",
+    "ref_edid": null,
+    "where": "Church03 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940C",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD0",
+    "edid": "NVDLC03RecipeSkillBookMedicine",
+    "name": "Skill Book: Medicine",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookMedicineITEM \"Recipes - Medicine Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillMedicine \"D.C. Journal of Internal Medicine\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:034042": {
+  "edid": "BookSkillBarter",
+  "name": "Tales of a Junktown Jerky Vendor",
+  "skill": 0,
+  "skill_name": "0",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F7",
+    "ref_edid": null,
+    "where": "SLCapCounterfeiterINT \"Cap Counterfeiting Shack\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FE",
+    "ref_edid": null,
+    "where": "SLAlliedTechnologiesOfficesINT \"Allied Technologies Offices\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160109",
+    "ref_edid": null,
+    "where": "Vault22e \"Vault 22 - Pest Control\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160115",
+    "ref_edid": null,
+    "where": "BisonSteve01 \"The Bison Steve Hotel\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B55",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3F",
+    "ref_edid": null,
+    "where": "NVDLC04SLBasement \"Basement\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:019CE6",
+    "ref_edid": null,
+    "where": "Vault101Demo \"Vault 101\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04BDFC",
+    "ref_edid": null,
+    "where": "Tenpenny02Attack \"Tenpenny Suites\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C8C5A",
+    "ref_edid": null,
+    "where": "zBethSewer \"Bethesda Underworks\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB194",
+    "ref_edid": null,
+    "where": "zDupontBoutique \"Lady Frumperton's Fashions\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:035138",
+    "ref_edid": null,
+    "where": "zTenpennyGas \"Willy's Grocer\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9652",
+    "ref_edid": null,
+    "where": "CapitolBuilding01b \"Capitol Building East Entrance\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB21A",
+    "ref_edid": null,
+    "where": "SuperDuperMart \"Super-Duper Mart\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C921C",
+    "ref_edid": null,
+    "where": "zFFRaiderCamp19House \"The Raid Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB67E",
+    "ref_edid": null,
+    "where": "NtlGuardDepot04 \"Depot Training Wing\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B7F",
+    "ref_edid": null,
+    "where": "HubrisComics01 \"Hubris Comics Publishing\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB649",
+    "ref_edid": null,
+    "where": "LLMurderPass \"Murder Pass\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B8E",
+    "ref_edid": null,
+    "where": "StatesmanHotel01 \"The Statesman Hotel\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CCA2F",
+    "ref_edid": null,
+    "where": "Vault92a \"Vault 92\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7D7",
+    "ref_edid": null,
+    "where": "ArlingtonLibrary03 \"Arlington Library Media Archive\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:06B66D",
+    "ref_edid": null,
+    "where": "VaultTecHQ01 \"Vault-Tec Guest Relations\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0A53BA",
+    "ref_edid": null,
+    "where": "NtnlArchives04 \"Archival Strongroom\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C25F3",
+    "ref_edid": null,
+    "where": "ShackTownInterior02 \"Abandoned Shack\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:02DFC8",
+    "ref_edid": null,
+    "where": "Tenpenny02 \"Tenpenny Suites\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C6E",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F2C",
+    "ref_edid": null,
+    "where": "FFEnclaveCamp38 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR LDFFOverpassBattleEnableREF \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B83C",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0751B4",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C3A40",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F86",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009406",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:079080",
+    "ref_edid": "BookSkillBarterVault101dMS16Ref",
+    "where": "Vault101dMS16 \"Vault 101 Lower Level\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": true
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FCB",
+    "edid": "NVDLC03RecipeSkillBookBarter",
+    "name": "Skill Book: Barter",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookBarterITEM \"Recipes - Barter Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillBarter \"Tales of a Junktown Jerky Vendor\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "NPC_",
+    "rec": "fallout3.esm:064D47",
+    "edid": "Friendship01GhoulNPC",
+    "name": "Gallo",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1
+   },
+   {
+    "how": "SCPT",
+    "rec": "taleoftwowastelands.esm:07907D",
+    "edid": "TTWBookSkillBarterVault101dScript",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:034041": {
+  "edid": "BookSkillEnergyWeapons",
+  "name": "Nikola Tesla and You",
+  "skill": 2,
+  "skill_name": "2",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0E8C11",
+    "ref_edid": null,
+    "where": "RepconHQ02 \"REPCONN Office 2nd Floor\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:16010A",
+    "ref_edid": null,
+    "where": "HiddenValley01 \"Hidden Valley Bunker L1\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0EB709",
+    "ref_edid": null,
+    "where": "RepconHQ01 \"REPCONN Office Main Floor\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160112",
+    "ref_edid": null,
+    "where": "SLNuclearTestShackINT \"Nuclear Test Shack\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3E",
+    "ref_edid": null,
+    "where": "NVDLC04RoadHQ \"Hopeville Missile Base HQ\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051B75",
+    "ref_edid": null,
+    "where": "RedRacer03 \"CEO Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9328",
+    "ref_edid": null,
+    "where": "FortBannister01 \"Commanding Officer's Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:07C61B",
+    "ref_edid": null,
+    "where": "Vault92c \"Sound Testing\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0E",
+    "ref_edid": null,
+    "where": "MetroCenter04 \"Foggy Bottom Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F1B",
+    "ref_edid": null,
+    "where": "IsolatedCamp04Interior \"Abandoned Tent\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BDE43",
+    "ref_edid": null,
+    "where": "TaftTunnel01 \"Taft Tunnel\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F1D",
+    "ref_edid": null,
+    "where": "NtlGuardDepot01 \"National Guard Depot\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B7A",
+    "ref_edid": null,
+    "where": "zGasStation02 \"Jocko's Pop Stop\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C2F86",
+    "ref_edid": null,
+    "where": "ShacktownInterior05 \"Abandoned Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F04",
+    "ref_edid": null,
+    "where": "MuseumTech01NEW \"Museum of Technology Atrium\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:018977",
+    "ref_edid": null,
+    "where": "zPS03Interior \"Power Substation\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045EFA",
+    "ref_edid": null,
+    "where": "CapitolBuilding01 \"Capitol Building West Entrance\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0A0CDB",
+    "ref_edid": null,
+    "where": "Vault106b \"Vault 106 Living Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F16",
+    "ref_edid": null,
+    "where": "Forge01 \"Robot Repair Center\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:05B42D",
+    "ref_edid": null,
+    "where": "zJuryStreetGrocer \"Gold Ribbon Grocers\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR ? \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:07276B",
+    "ref_edid": null,
+    "where": "DclawSanc01 \"Deathclaw Sanctuary\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB4C5",
+    "ref_edid": null,
+    "where": "RobcoFactory02 \"Offices and Cafeteria\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:07C611",
+    "ref_edid": null,
+    "where": "EverGreenMillsBazaar \"Evergreen Mills Bazaar\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F1C",
+    "ref_edid": null,
+    "where": "MuseumAmericanEntrance \"Museum of History Entrance\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CCAA7",
+    "ref_edid": null,
+    "where": "Vault87c \"Reactor Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0A3641",
+    "ref_edid": "ScienceMSkillbook01",
+    "where": "MegatonPlayerHouse \"Empty House\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR HD01ScienceTheme \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:044068",
+    "ref_edid": null,
+    "where": "AlexandriaArmsExterior \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:051CB6",
+    "ref_edid": null,
+    "where": "FFRaiderCamp23 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C3A85",
+    "ref_edid": null,
+    "where": "xCalvertonSW \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009408",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:04EDAF",
+    "edid": "FFDCzDCint16aSafe",
+    "name": "Safe",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "CONT",
+    "rec": "deadmoney.esm:012084",
+    "edid": "NVDLC01VaultSinclairBag",
+    "name": "Sinclair's Bag",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FCC",
+    "edid": "NVDLC03RecipeSkillBookEnergyWeap",
+    "name": "Skill Book: Energy Weapons",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookEnergyWeapITEM \"Recipes - Energy Weapons Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillEnergyWeapons \"Nikola Tesla and You\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:034040": {
+  "edid": "BookSkillMelee",
+  "name": "Grognak the Barbarian",
+  "skill": 6,
+  "skill_name": "Perception",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F5",
+    "ref_edid": null,
+    "where": "CannibalJohnsonCave \"Cannibal Johnson's Cave\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160104",
+    "ref_edid": null,
+    "where": "JacobstownBungalow01 \"Jacobstown Bungalow\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160111",
+    "ref_edid": null,
+    "where": "CampSearchlightHiddenCave \"Hidden Supply Cave\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160114",
+    "ref_edid": null,
+    "where": "CottonwoodCoveAurelius \"Office of Aurelius of Phoenix\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B59",
+    "ref_edid": null,
+    "where": "NVDLC01PoliceStationBasement \"Villa Police Station Basement\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD39",
+    "ref_edid": null,
+    "where": "NVDLC04SLHopeVilleWomensBarracks \"Hopeville Women's Barracks\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C97D2",
+    "ref_edid": null,
+    "where": "MetroCenter07 \"Museum Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:092E34",
+    "ref_edid": null,
+    "where": "YaoGuaiDen01 \"Yao Guai Tunnels\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBD74",
+    "ref_edid": null,
+    "where": "zBethSewer \"Bethesda Underworks\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BCEC3",
+    "ref_edid": null,
+    "where": "MegatonJerichosHouse \"Jericho's House\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBF5A",
+    "ref_edid": null,
+    "where": "FriendshipMetro02 \"Tenleytown/Friendship Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EFA",
+    "ref_edid": null,
+    "where": "StatesmanHotel03 \"Statesman Hotel Restaurant\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:06B66C",
+    "ref_edid": null,
+    "where": "VaultTecHQ03 \"Vault-Tec Administration\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:071F83",
+    "ref_edid": null,
+    "where": "AndaleTheSmithsBasement \"The Smith's House Basement\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046080",
+    "ref_edid": null,
+    "where": "FortC01 \"Personnel Offices\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B87",
+    "ref_edid": null,
+    "where": "HubrisComics02 \"Hubris Comics Printing\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C4763",
+    "ref_edid": null,
+    "where": "ShacktownInterior03 \"Abandoned Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CCAB6",
+    "ref_edid": null,
+    "where": "CliffsideCavern01 \"Raider Outpost\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB4AA",
+    "ref_edid": null,
+    "where": "FFRadioCache07 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CA0E9",
+    "ref_edid": null,
+    "where": "zcChevyToVernon \"Metro Junction\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0460A5",
+    "ref_edid": null,
+    "where": "MinefieldInterior02 \"Gillian House\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5067",
+    "ref_edid": null,
+    "where": "GeorgetownShoppes \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F32",
+    "ref_edid": null,
+    "where": "FFEnclaveCamp38 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR LDFFOverpassBattleEnableREF \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B83F",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FC05",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C37",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CA692",
+    "ref_edid": null,
+    "where": "CarFort \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C1090",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940D",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:060C4C",
+    "edid": "FFEU16TreasureBox",
+    "name": "John's Treasure Box",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "QUST",
+    "rec": "falloutnv.esm:014E84",
+    "edid": "CG02",
+    "name": "Growing Up Fast",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD1",
+    "edid": "NVDLC03RecipeSkillBookMeleeWeap",
+    "name": "Skill Book: Melee Weapons",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookMeleeWeapITEM \"Recipes - Melee Weapons Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillMelee \"Grognak the Barbarian\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "NPC_",
+    "rec": "fallout3.esm:031EC7",
+    "edid": "DerekPacion",
+    "name": "Derek Pacion",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1
+   }
+  ]
+ },
+ "falloutnv.esm:03403F": {
+  "edid": "BookSkillUnarmed",
+  "name": "Pugilism Illustrated",
+  "skill": 13,
+  "skill_name": "13",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F3",
+    "ref_edid": null,
+    "where": "SLniptonRoadMarketINT \"Nipton Road General Store\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F6",
+    "ref_edid": null,
+    "where": "2ETopsPresidentialSuite \"The Tops Presidential Suite\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160100",
+    "ref_edid": null,
+    "where": "Vault11b \"Vault 11 Living Quarters\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160106",
+    "ref_edid": null,
+    "where": "SLFishermansShackINT \"Fisherman's Pride Shack\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:006CCA",
+    "ref_edid": null,
+    "where": "NVDLC01Toolbox \"Level Design Toolbox Cell\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B5D",
+    "ref_edid": null,
+    "where": "NVDLC01fountain \"\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD33",
+    "ref_edid": null,
+    "where": "NVDLC04DivideSLWaterPlant \"Wastewater Treatment Plant\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:023587",
+    "ref_edid": null,
+    "where": "WarringtonStation02 \"Warrington Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7C6",
+    "ref_edid": null,
+    "where": "FFRadioCache09 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B70",
+    "ref_edid": null,
+    "where": "ArefuAbandonedShack \"Abandoned Residence\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB5D7",
+    "ref_edid": null,
+    "where": "ChryslusBuilding02 \"Chryslus Building Lower Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046272",
+    "ref_edid": null,
+    "where": "Vault108b \"Vault 108 - Living Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBF95",
+    "ref_edid": null,
+    "where": "LOBEnterprises01 \"L.O.B. Enterprises\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CCAA5",
+    "ref_edid": null,
+    "where": "Vault87b \"Living Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C11BE",
+    "ref_edid": null,
+    "where": "DukovsPlace01 \"Dukov's Place\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:020E55",
+    "ref_edid": null,
+    "where": "zLuckyGrocery \"Lucky's\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB190",
+    "ref_edid": null,
+    "where": "SatComArray03Interior03 \"SatCom Array NN-03d-C\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B79D",
+    "ref_edid": null,
+    "where": "RooseveltHS02 \"Maintenence and Evacuation Tunnel\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0460BA",
+    "ref_edid": null,
+    "where": "MinefieldInterior04 \"Zane House\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F15",
+    "ref_edid": null,
+    "where": "FFRaiderCamp03Silo \"Grain Silo\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F5C",
+    "ref_edid": null,
+    "where": "MetroCenter01 \"Metro Central\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B8F7",
+    "ref_edid": null,
+    "where": "RooseveltHS01 \"Roosevelt Academy\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F29",
+    "ref_edid": null,
+    "where": "zDCint08b \"Utility\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C97DF",
+    "ref_edid": null,
+    "where": "MetroCenter08 \"Anacostia Crossing Station\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C2648",
+    "ref_edid": null,
+    "where": "ShackTownInterior01 \"Abandoned Shack\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FB1C",
+    "ref_edid": null,
+    "where": "FFRaiderCamp20 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F08",
+    "ref_edid": null,
+    "where": "FFSuperMutantCamp03 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045FFE",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C6C58",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C10B8",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B843",
+    "ref_edid": null,
+    "where": "FFRaiderCamp13 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:009413",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:070BA6",
+    "edid": "MailboxDestroyedUnarmed",
+    "name": "Mailbox",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD7",
+    "edid": "NVDLC03RecipeSkillBookUnarmedWeap",
+    "name": "Skill Book: Unarmed",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookUnarmedITEM \"Recipes - Unarmed Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillUnarmed \"Pugilism Illustrated\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:03403E": {
+  "edid": "BookSkillGuns",
+  "name": "Guns and Bullets",
+  "skill": 9,
+  "skill_name": "Intelligence",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:13A730",
+    "ref_edid": null,
+    "where": "Vault34c \"Vault 34 - Armory\"",
+    "in_file": "yupttw.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600F4",
+    "ref_edid": null,
+    "where": "SLRaulsHomeINT \"Raul's Home\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FB",
+    "ref_edid": null,
+    "where": "SLNHPStationINT \"Nevada Highway Patrol Station\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160101",
+    "ref_edid": null,
+    "where": "Gomorrah01 \"Gomorrah Main Level\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B53",
+    "ref_edid": null,
+    "where": "NVDLC01Casino \"Sierra Madre Casino\"",
+    "in_file": "yupttw.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD3C",
+    "ref_edid": null,
+    "where": "NVDLC04SLArmory01 \"Hopeville Armory\"",
+    "in_file": "yupttw.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B890",
+    "ref_edid": null,
+    "where": "MamaDolces01 \"Mama Dolce's Processed Foods\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0AF44B",
+    "ref_edid": null,
+    "where": "FortC02 \"CO Quarters\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F00",
+    "ref_edid": null,
+    "where": "HamiltonsHideaway01 \"Hamilton's Hideaway\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9633",
+    "ref_edid": null,
+    "where": "AlexandriaArms01 \"Alexandria Arms\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:06B6CA",
+    "ref_edid": null,
+    "where": "ChryslusBuilding01 \"Chryslus Building Reception Area\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C54ED",
+    "ref_edid": null,
+    "where": "zRegulatorHQInterior \"Regulator Headquarters\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C932D",
+    "ref_edid": null,
+    "where": "FloodedSewer01 \"Flooded Metro\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BCC0E",
+    "ref_edid": null,
+    "where": "CitadelARing \"Citadel - A Ring\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBDF9",
+    "ref_edid": null,
+    "where": "FranklinMetro01 \"Franklin Metro Utility\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB5C8",
+    "ref_edid": null,
+    "where": "FortBannister02 \"Fort Bannister Bunker\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01BEC9",
+    "ref_edid": null,
+    "where": "ArlingtonLibrary02 \"Arlington Library Children's Wing\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B79",
+    "ref_edid": null,
+    "where": "GrayditchAbandoned02 \"Abandoned Home\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01D506",
+    "ref_edid": null,
+    "where": "ShacktownInterior08 \"Abandoned Shack\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F05",
+    "ref_edid": null,
+    "where": "MuseumTech02NEW \"Museum of Technology West Wing\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C33E1",
+    "ref_edid": null,
+    "where": "zPS08Interior \"Power Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C96EA",
+    "ref_edid": null,
+    "where": "FortC04 \"Bomb Storage\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045F2B",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B8AC",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C5E6B",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04FBD1",
+    "ref_edid": null,
+    "where": "FFRaiderCamp22 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:038414",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B84E",
+    "ref_edid": null,
+    "where": "FFRaiderCamp17 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070F0B",
+    "ref_edid": null,
+    "where": "Church01 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940A",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:060C4C",
+    "edid": "FFEU16TreasureBox",
+    "name": "John's Treasure Box",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:070BA7",
+    "edid": "MailboxDestroyedGuns",
+    "name": "Mailbox",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FCE",
+    "edid": "NVDLC03RecipeSkillBookGuns",
+    "name": "Skill Book: Guns",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookGunsITEM \"Recipes - Guns Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillGuns \"Guns and Bullets\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "CONT",
+    "rec": "pointlookout.esm:010829",
+    "edid": "DLC04MailboxDestroyedSmallGuns",
+    "name": "Mailbox",
+    "in_file": "pointlookout.esm",
+    "origin": "pointlookout.esm",
+    "count": 1,
+    "respawns": false
+   }
+  ]
+ },
+ "falloutnv.esm:03403D": {
+  "edid": "BookSkillRepair",
+  "name": "Dean's Electronics",
+  "skill": 7,
+  "skill_name": "Endurance",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0EBBD4",
+    "ref_edid": null,
+    "where": "QJBarracks \"Worker Barracks\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1600FF",
+    "ref_edid": null,
+    "where": "SLWindfarmShackINT \"Wind Farm Maintenance Shack\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:1084C7",
+    "ref_edid": null,
+    "where": "NellisLoyalHut \"Loyal's House\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160117",
+    "ref_edid": null,
+    "where": "SLBoSBunkerINT \"Brotherhood of Steel Bunker\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:011B5A",
+    "ref_edid": null,
+    "where": "NVDLC01Gala02 \"Puesta del Sol Switching Station\"",
+    "in_file": "yupttw.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD38",
+    "ref_edid": null,
+    "where": "NVDLC04Silo01 \"Hopeville Missile Silo\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7A1",
+    "ref_edid": null,
+    "where": "MamaDolces01 \"Mama Dolce's Processed Foods\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9692",
+    "ref_edid": null,
+    "where": "CorvegaFactory02 \"Corvega Factory\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:044027",
+    "ref_edid": null,
+    "where": "WarringtonStation02 \"Warrington Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C4649",
+    "ref_edid": null,
+    "where": "zDCint12RangerCompound \"Reilly's Rangers Compound\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:05ADF0",
+    "ref_edid": null,
+    "where": "RedRacer01 \"Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB191",
+    "ref_edid": null,
+    "where": "zDCWorld06Sewer \"Sewer Entrance\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBD60",
+    "ref_edid": null,
+    "where": "zBethOffice01 \"Bethesda Offices West\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B86",
+    "ref_edid": null,
+    "where": "HubrisComics03 \"Hubris Comics Utility Tunnels\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070B78",
+    "ref_edid": null,
+    "where": "CanterburyGarage \"Dominic and Machete's House\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C970B",
+    "ref_edid": null,
+    "where": "JuryStStation01 \"Jury St. Station\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF6",
+    "ref_edid": null,
+    "where": "NukaColaPlant01 \"Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0B53A1",
+    "ref_edid": null,
+    "where": "TepidSewer01 \"Tepid Sewer\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C9732",
+    "ref_edid": null,
+    "where": "MetroCenter01 \"Metro Central\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:045EB6",
+    "ref_edid": null,
+    "where": "RCLowerDeckFore \"Broken Bow\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01D514",
+    "ref_edid": null,
+    "where": "ShacktownInterior08 \"Abandoned Shack\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CE9",
+    "ref_edid": null,
+    "where": "FFRaiderCamp05Int \"Power Substation\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070BA8",
+    "ref_edid": null,
+    "where": "DunwichBuilding02 \"Forsaken Dunwich Ruins\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF7",
+    "ref_edid": null,
+    "where": "OurLadyHope04 \"Dry Sewer\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:025D9A",
+    "ref_edid": null,
+    "where": "zPS04Interior \"Power Substation\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0642CF",
+    "ref_edid": null,
+    "where": "HubrisComicsHQ \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7D0C",
+    "ref_edid": null,
+    "where": "FFRaiderCamp12 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C3D",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:018684",
+    "ref_edid": null,
+    "where": "PS05 \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BA015",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940E",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:0A8744",
+    "edid": "AWMSafeFloor",
+    "name": "Floor Safe",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AC",
+    "edid": "SublistSkillBooksCombat100",
+    "name": null,
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD2",
+    "edid": "NVDLC03RecipeSkillBookRepair",
+    "name": "Skill Book: Repair",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookRepairITEM \"Recipes - Repair Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillRepair \"Dean's Electronics\"",
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "falloutnv.esm:03403C": {
+  "edid": "BookSkillScience",
+  "name": "Big Book of Science",
+  "skill": 8,
+  "skill_name": "Charisma",
+  "flags": 0,
+  "value": 50,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160102",
+    "ref_edid": null,
+    "where": "CampForlornHopeCommandCenter \"Camp Forlorn Hope Command Center\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:160105",
+    "ref_edid": null,
+    "where": "SLBeerBootleggerINT \"Brewer's Beer Bootlegging\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:13A19A",
+    "ref_edid": null,
+    "where": "NiptonTownHallInteriorFloor3 \"Town Hall Steyn's Office\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "falloutnv.esm:0EB69F",
+    "ref_edid": null,
+    "where": "RepconHQ01 \"REPCONN Office Main Floor\"",
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "deadmoney.esm:00D580",
+    "ref_edid": null,
+    "where": "NVDLC01Suites \"Executive Suites\"",
+    "in_file": "deadmoney.esm",
+    "origin": "deadmoney.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "oldworldblues.esm:0112C6",
+    "ref_edid": null,
+    "where": "NVDLC03SLRuins \"\"",
+    "in_file": "oldworldblues.esm",
+    "origin": "oldworldblues.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "lonesomeroad.esm:00CD37",
+    "ref_edid": null,
+    "where": "NVDLC04Silo02 \"Ashton Missile Silo\"",
+    "in_file": "lonesomeroad.esm",
+    "origin": "lonesomeroad.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:04402B",
+    "ref_edid": null,
+    "where": "WarringtonStation02 \"Warrington Station\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:06B6CC",
+    "ref_edid": null,
+    "where": "ChryslusBuilding03 \"Chryslus Building Basement\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:046023",
+    "ref_edid": null,
+    "where": "CorvegaFactory01 \"Corvega Factory - Entrance\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB5AF",
+    "ref_edid": null,
+    "where": "MarigoldStation02 \"Queen Ant's Hatchery\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C930E",
+    "ref_edid": null,
+    "where": "FortBannister03 \"Fort Bannister Main\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:01B7A4",
+    "ref_edid": null,
+    "where": "FFRadioCache05 \"Drainage Chamber\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBF1E",
+    "ref_edid": null,
+    "where": "FriendshipMetro01 \"County Sewer Mainline\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CBD3B",
+    "ref_edid": null,
+    "where": "zBethOffice01 \"Bethesda Offices West\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070EF4",
+    "ref_edid": null,
+    "where": "NukaColaPlant03 \"Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0BE244",
+    "ref_edid": null,
+    "where": "VaultTecHQ02 \"Vault-Tec Corporate Offices\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CC06B",
+    "ref_edid": null,
+    "where": "zArlingtonHouse \"Arlington House\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0239A8",
+    "ref_edid": null,
+    "where": "FFRadioCache04 \"Sealed Cistern\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0CB45B",
+    "ref_edid": null,
+    "where": "RobcoFactory01 \"RobCo Factory Floor\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C96E0",
+    "ref_edid": null,
+    "where": "FortC03 \"Launch Control Bunker\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:035167",
+    "ref_edid": null,
+    "where": "RCLowerDeckFore \"Broken Bow\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:07C610",
+    "ref_edid": null,
+    "where": "GNR02 \"GNR Studios\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:094570",
+    "ref_edid": "ScienceBookSkill01",
+    "where": "Tenpenny03Player \"Tenpenny Tower - Empty Suite\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": "REFR HD02ScienceTheme \"\"",
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0C7CEC",
+    "ref_edid": null,
+    "where": "ArlingtonLibrary01 \"Arlington Public Library Lobby\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:064207",
+    "ref_edid": null,
+    "where": "LenfantWestS \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C42",
+    "ref_edid": null,
+    "where": " \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:070C36",
+    "ref_edid": null,
+    "where": "CorvegaFactoryExterior \"\"",
+    "in_file": "fallout3.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "fallout3.esm:0947D0",
+    "ref_edid": null,
+    "where": "Church02 \"\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "placed",
+    "ref": "taleoftwowastelands.esm:00940F",
+    "ref_edid": null,
+    "where": "TTWTestRoy \"Roy Test Cell\"",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "taleoftwowastelands.esm",
+    "count": 1,
+    "starts_disabled": false,
+    "enable_parent": null,
+    "persistent": false
+   },
+   {
+    "how": "CONT",
+    "rec": "falloutnv.esm:069EE8",
+    "edid": "TestQABooks",
+    "name": "All Books and Notes",
+    "in_file": "fallout3.esm",
+    "origin": "falloutnv.esm",
+    "count": 1,
+    "respawns": false
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AB",
+    "edid": "SublistSkillBooksAll100",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0389AE",
+    "edid": "SublistSkillBooksNoncombatl100",
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "LVLI",
+    "rec": "falloutnv.esm:0AB458",
+    "edid": "LootSkillBooks05",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 95
+   },
+   {
+    "how": "INFO",
+    "rec": "falloutnv.esm:0E42C4",
+    "edid": null,
+    "name": null,
+    "in_file": "falloutnv.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   },
+   {
+    "how": "LVLI",
+    "rec": "honesthearts.esm:00E921",
+    "edid": "NVDLC02WorkbenchStorageCRAFTING",
+    "name": null,
+    "in_file": "honesthearts.esm",
+    "origin": "honesthearts.esm",
+    "entries": [
+     [
+      1,
+      1
+     ]
+    ],
+    "chance_none": 0
+   },
+   {
+    "how": "RCPE",
+    "rec": "oldworldblues.esm:011FD3",
+    "edid": "NVDLC03RecipeSkillBookScience",
+    "name": "Skill Book: Science",
+    "in_file": "yupttw.esm",
+    "origin": "oldworldblues.esm",
+    "makes": true,
+    "needs": [
+     [
+      "RCIL",
+      "MISC NVDLC03BlankBookMISC \"Blank Book\"",
+      25
+     ],
+     [
+      "RCIL",
+      "MISC WonderGlue \"Wonderglue\"",
+      2
+     ],
+     [
+      "RCIL",
+      "MISC NVDLC03RecipeSkillBookScienceITEM \"Recipes - Science Skill Book\"",
+      1
+     ],
+     [
+      "RCOD",
+      "BOOK BookSkillScience \"Big Book of Science\"",
+      1
+     ]
+    ]
+   },
+   {
+    "how": "NPC_",
+    "rec": "fallout3.esm:03E644",
+    "edid": "ShalebridgeFFNoteGuy",
+    "name": "Ant Researcher",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1
+   },
+   {
+    "how": "NPC_",
+    "rec": "fallout3.esm:0CC26C",
+    "edid": "DEADScientistLD01",
+    "name": "Dead Scientist",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm",
+    "count": 1
+   },
+   {
+    "how": "QUST",
+    "rec": "fallout3.esm:014E96",
+    "edid": "MS03",
+    "name": "Wasteland Survival Guide",
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "fallout3.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:02D3A4": {
+  "edid": "MS03ScienceBook",
+  "name": "Big Book of Science",
+  "skill": 8,
+  "skill_name": "Charisma",
+  "flags": 0,
+  "value": 25,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   }
+  ]
+ },
+ "falloutnv.esm:02D3A3": {
+  "edid": "MS03MotivationalBook",
+  "name": "Motivational Secrets of the Stars",
+  "skill": 11,
+  "skill_name": "Luck",
+  "flags": 0,
+  "value": 25,
+  "winner": "falloutnv.esm",
+  "script": null,
+  "uses": [
+   {
+    "how": "FLST",
+    "rec": "falloutnv.esm:157EAD",
+    "edid": "Everything",
+    "name": null,
+    "in_file": "taleoftwowastelands.esm",
+    "origin": "falloutnv.esm"
+   }
+  ]
+ }
+}

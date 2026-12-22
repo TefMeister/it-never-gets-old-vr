@@ -1,8 +1,12 @@
 {
- "checked": "2026-12-08",
- "fingerprint": "93187393c42f0780",
+ "checked": "2026-12-22",
+ "fingerprint": "cd52cccedd6c39ec",
  "mods": {
   "ActorCause Save Bloat Fix": {
+   "files": 1,
+   "version": ""
+  },
+  "Bridge - NV Destruction settings": {
    "files": 1,
    "version": ""
   },
@@ -13,6 +17,10 @@
   "Bridge - TTWVR settings": {
    "files": 2,
    "version": "2026-12-08"
+  },
+  "Bridge - Titans settings for VR": {
+   "files": 1,
+   "version": ""
   },
   "Bridge - smooth sky": {
    "files": 4,
@@ -130,6 +138,10 @@
    "files": 9,
    "version": "1.0"
   },
+  "NV Destruction": {
+   "files": 7,
+   "version": ""
+  },
   "NVTF": {
    "files": 2,
    "version": ""
@@ -206,12 +218,20 @@
    "files": 2,
    "version": "2026-12-07"
   },
-  "TTWVR": {
+  "TTWVR 2026-12-21": {
    "files": 802,
-   "version": "1.2"
+   "version": "1.3h4"
   },
   "Tale of Two Wastelands": {
    "files": 288,
+   "version": ""
+  },
+  "Titans of The New West": {
+   "files": 2484,
+   "version": ""
+  },
+  "Titans of The New West INI": {
+   "files": 1,
    "version": ""
   },
   "UIO - User Interface Organizer": {
@@ -267,8 +287,8 @@
   "fallout.ini": "3872508c76dad745",
   "falloutcustom.ini": "08ced2333941b74f",
   "falloutprefs.ini": "88539859b76a2814",
-  "loadorder.txt": "7d6ee192186a924a",
-  "modlist.txt": "93e34e5f54e4541b",
-  "plugins.txt": "006d486acf603ae3"
+  "loadorder.txt": "a453c53ec5399eb1",
+  "modlist.txt": "a0539bad7b3b7617",
+  "plugins.txt": "f13b7cf55a784e61"
  }
 }
