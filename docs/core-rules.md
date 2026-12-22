@@ -511,8 +511,10 @@ played); the Pip-Boy's own pages at 0; Intense Training's screen (it is off the 
 3. **A SPECIAL screen closed without Done loses its points** (only a forced close does that today). Make rule 5 count
    points as given when the stats have risen, not when the screen opens.
 
-**FO-036, the reading:** with Nerd Rage on, Strength reads current 10, permanent 0. A timed boost is not "permanent",
-so the overflow is a plain check on the permanent value passing 10. No list of sources needed.
+**FO-036, the reading:** with Nerd Rage on, Strength reads current 10, permanent 0. ~~A timed boost is not
+"permanent", so the overflow is a plain check on the permanent value passing 10. No list of sources needed.~~
+`[disproved 2026-12-22 evening]`: the bobbleheads, implants, spines and ant perks are lasting abilities exactly like
+Nerd Rage, so the game counts none of them as permanent either. Section 14 has what was built instead.
 
 **From the reader (static, `engine-research/2026-12-22-reader/`):** FO-037's cause is most likely kNVSE (it writes a
 jump at the walk code's start; Titans needs kNVSE); the armor pool's hook is the health call inside `Actor::HitMe`
@@ -525,3 +527,30 @@ sections 10 and 12 work with them as they are; nothing about them is rebuilt, In
 meant something else, the row comes back.
 
 Confirmed by Tefa the same afternoon ("14 yes"): the bobbleheads keep their points, all 20.
+
+## 14. Built 2026-12-22 evening, no game started (`[compile-verified]`, `[inferred-static]`): what changed after the desk start
+
+The full account, with every address: `modding-notes/2026-12-22d-player-only-skills-world-points-by-name-built.md`.
+
+| What | Before | Now |
+| --- | --- | --- |
+| The player's skills start at 0 (F-513) | the plugin set the skill formula's settings to 0; every non-player character without numbers of its own is MADE from the same settings, so a Raider read Guns 0 | the settings are OUT of the plugin (7 records left). The add-on's rule 8 stands at the one function that works the formula out and answers 0 for the player alone. The player's sum is worked out on every read, so a later stat point cannot bring skill points back |
+| The SPECIAL screen shows 0 as 1 (F-512) | the screen keeps the number it shows in 1..10 | one byte: 0..10 |
+| A SPECIAL screen closed without "Done" | its points were gone | points count as given only by what the stats rose; the rest comes again |
+| A world point for a full stat (FO-036) | not built; planned as "permanent value passes 10" | **rule 9: the world's 18 sources are counted by name** from the player's ability list. Own points + world points over 10: the surplus comes off the own points and waits as free SPECIAL points |
+| The skill ceiling (rule 6) and "room for a point" | read the permanent value only: a bobblehead would not have raised a ceiling | read own + world |
+
+**Why "by name":** the game keeps a bobblehead's +1 in the same place as Nerd Rage's +10; only points written into
+the base value are "permanent" to it. `tools/core_rules/check_world_sources.py` checks the add-on's list of 18 against
+the records and prints every other lasting ability that adds to a stat, so a source nobody listed is seen.
+
+**Still rough:** the SPECIAL screen shows the player's own points only and lets a point go into a stat the world has
+already filled; rule 9 hands it straight back with a message and the screen comes again.
+
+**Not built yet:** the implant clinic's "already at 10" line (to read first: it may need nothing now), the level-up
+screen refusing skill points above the ceiling (banked today), the traits, the starter kit, the books evened out, the
+armor pool.
+
+**The next desk start has to show** the six log lines of the note's section 5: the Raider's Guns 34 again, a new
+character's skills all 0, the screen's 0, a bobblehead counted, the overflow freeing a point, a forced-closed screen
+coming again.

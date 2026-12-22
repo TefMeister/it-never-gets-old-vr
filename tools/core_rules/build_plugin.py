@@ -2,10 +2,12 @@
 #
 # What it carries (docs/core-rules.md section 10; everything else is the add-on's job, core-rules/):
 #   - level cap 50;
-#   - skills start at 0 and SPECIAL hands out no skill points (the 14 skill bases and the two multipliers to 0);
-#   - no tag bonus; a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
+#   - a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
 #   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
 #   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it).
+# NOT here any more (2026-12-22, F-513): "skills start at 0, SPECIAL hands out no skill points, no tag bonus". The 14
+# skill bases, the two multipliers and the tag bonus are the sum EVERY non-player character is made from: with them at
+# 0 a Raider read Guns 0 instead of 34. The add-on does it for the player alone now (its lever 8). Never put them back.
 # How: settings are written as overrides where a master already has the record, as new records where only the engine
 # knows the name (the game matches settings by name). The three perks are TTW's own records copied whole with one
 # byte changed, so the master list is TTW's own list + TTW itself and every id inside the copies stays valid.
@@ -17,18 +19,17 @@ import esm
 
 NAME = 'It Never Gets Old - Core Rules.esp'
 AUTHOR = b'It Never Gets Old\0'
-DESC = (b'Core rules: level cap 50, skills from 0 to 100, no tag bonus, SPECIAL gives no skill points, '
-        b'Intense Training 1 rank. Needs the add-on ngo_core_rules.dll.\0')
+DESC = (b'Core rules: level cap 50, a skill book teaches 1, three perks off the list. '
+        b'Everything else is the add-on ngo_core_rules.dll, which this needs.\0')
 HEDR_VERSION = 1.34
 FIRST_NEW_ID = 0x800
 
 LEVEL_CAP = 50
 SKILL_POINTS_PER_LEVEL = 6
-SKILLS = ['Barter', 'BigGuns', 'EnergyWeapons', 'Explosives', 'Lockpick', 'Medicine', 'MeleeWeapons', 'Repair',
-          'Science', 'SmallGuns', 'Sneak', 'Speech', 'Survival', 'Unarmed']
-SETTINGS = [('iMaxCharacterLevel', LEVEL_CAP), ('iLevelUpSkillPointsBase', SKILL_POINTS_PER_LEVEL),
-            ('fAVDTagSkillBonus', 0.0), ('fBookPerkBonus', 1.0), ('fAVDSkillPrimaryBonusMult', 0.0), ('fAVDSkillLuckBonusMult', 0.0)] + \
-           [('fAVDSkill%sBase' % s, 0.0) for s in SKILLS]
+SETTINGS = [('iMaxCharacterLevel', LEVEL_CAP), ('iLevelUpSkillPointsBase', SKILL_POINTS_PER_LEVEL), ('fBookPerkBonus', 1.0)]
+NEVER = ('fAVD',)       # settings whose names begin like this make every non-player character: never ours to change
+if any(name.startswith(NEVER) for name, value in SETTINGS):
+    sys.exit('a setting of the skill sum is in the list again: it would zero every non-player character (F-513)')
 PERK_NOT_TAKEABLE = ['DLC03AlmostPerfect', 'DLC03NoWeakness', 'IntenseTraining']   # Intense Training: Tefa 2026-12-22 "if intense training not needed drop it"        # DATA byte 3 = playable
 PERK_RANKS = {}                                                     # DATA byte 2 = ranks
 BASE = 'taleoftwowastelands.esm'                                     # whose master list ours copies

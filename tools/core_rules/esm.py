@@ -6,6 +6,7 @@ DB = os.path.join(os.path.expanduser('~'), 'github-backups', '_outside', 'fnv-mc
                   'records.sqlite')
 con = sqlite3.connect('file:' + DB + '?mode=ro', uri=True)
 files = {i: (p, n.lower()) for i, p, n in con.execute('select id,path,name from files')}
+OURS = {'it never gets old - core rules.esp'}   # our own plugins: in the index once they were ticked for a start
 order = sorted(files)                      # load order = ascending file id
 
 _blobs = {}
@@ -74,9 +75,12 @@ def raw_data(fid, off):
 def winners(types):
     """winning (last loaded) version of every record of these types: {(owner, local): (fid, type, edid, full, off)}"""
     w = {}
+    ours = {fid for fid, (p, n) in files.items() if n in OURS}      # "what the game says" is always read without our own plugins
     q = 'select file,owner,local,type,edid,full,offset from records where type in (%s)' % ','.join('?' * len(types))
     for fid, owner, local, typ, edid, full, off in con.execute(q, list(types)):
         k = (owner.lower(), local)
+        if fid in ours:
+            continue
         if k not in w or fid > w[k][0]:
             w[k] = (fid, typ, edid, full, off)
     return w
