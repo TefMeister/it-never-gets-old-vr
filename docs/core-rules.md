@@ -266,3 +266,20 @@ which of the six resources.
     the world gives about 1,031 minus the tag bonus (already not counted); about 269 for level-ups = 5 per level + 24
     from a small fix.
   - The sums if the floor is 1 (section 1 and 2 above): 46 level points for 49 level-ups, no Intense Training.
+
+## 7. A world point for a stat that is already full is never wasted (FO-036, Tefa 2026-12-22)
+
+> if any of the Special points are full - lets say a character builds up strength first, then gets a permanent point
+> the game, then instead of it going to waste it must be usable somewhere else.
+
+**DECIDED.** When a bobblehead, an implant, the spine or the ant perk would give +1 to a stat that already stands at
+10, the player gets one free SPECIAL point to place instead (the same "add a point" screen as on a level-up).
+What it changes:
+- The worry in section 1 ("level points put into Strength first are wasted", a level-up screen that refuses points) is
+  gone: the order in which a character is built no longer matters, the total is what counts.
+- The sums stay as they are: every world point is worth exactly one point, wherever it lands.
+- To build: our add-on watches the moment each of those 17 sources is given and checks the stat first. The implant
+  clinic refuses a stat at 10 today (its dialogue checks it): that line gets our own version so the implant can still
+  be bought. ❓ to read in the clinic's dialogue before building.
+- ❓ The same for skills (a bobblehead's +10 at a full skill, a book at 100)? Asked on the board together with the
+  "at its ceiling" question.
