@@ -326,3 +326,37 @@ the points marked ❓ there need one look each. What it changes:
   looked at in the game and the crates are fixed.
 - To settle exactness, the simplest lever is ours: our plugin can place or remove a handful of books so every skill
   has the same number (for example 32 each = 416), which also makes "find everything" fair across skills.
+
+## 10. Tefa's second answers, 2026-12-22 (word for word): THE RULES AS DECIDED
+
+> 10 start at 0 and make the game work with it. 11 we change them 12 one fixed kit for everyone, GOAT exam and Doc
+> Mitchells TAG skills give 3 points to spend on SPECIAL instead, so intense training becomes just one perk 13 waits
+> unused so the book can be sold 14 gan do that tomorrow, today we focus on only building because otherwise i let the
+> whole usage for Fable go to waste. also EVP needs to be ported over to Fallout. please start all this in a new window
+
+**This section wins over anything above it that says otherwise.**
+
+1. **SPECIAL starts at 0, and 0 has to really count** (FO-029). The game alone treats 0 as 1 (section 8), so our add-on
+   makes 0 mean 0: carry weight, health, action points, melee damage and everything else the game works out from a
+   stat must be worked out from the real number. All seven from 0 to 10 = **70 points**.
+2. **Skills start at 0** (the game does that by itself) and end at exactly 100: 13 x 100 = **1,300 points**.
+3. **The traits that touch SPECIAL or skills are changed, not removed** (the point part goes, the rest of the trait
+   stays or gets a new effect; each one to be proposed to Tefa).
+4. **No tag skills. The G.O.A.T. exam and Doc Mitchell's tag screen give 3 points to spend on SPECIAL instead**
+   (FO-038). **One fixed starter kit for everyone** (FO-035); what is in it: to propose.
+5. **A book or bobblehead used while the skill is at its ceiling or at 100 waits unused** (it stays in the bag, so the
+   book can be sold) (FO-034). A world SPECIAL point for a full stat becomes a free point (FO-036, section 7).
+6. Skill ceiling 10 x the governing stat, books 1 point / 2 with Comprehension readable any time, armor rule for
+   everyone, SPECIAL hands out no skill points: as in section 6.
+
+### The sums as decided
+
+- **SPECIAL, 70 points:** 49 level-ups (one point each, levels 2 to 50) + 3 from the start (in place of tags) + 18
+  from the world (7 bobbleheads, 7 implants, spine 2, ant perk 1, Lonesome Road 1) = **70 exactly**.
+  ⚠️ Tefa's "Intense Training becomes just one perk" was said from my earlier count (17 from the world). With Lonesome
+  Road's point (found the same day, `[inferred-static]`) the sum is already 70 with NO Intense Training rank. One
+  rank would be a spare point: harmless (a point with nowhere to go is never offered), and it makes up for one missed
+  world source. Built as: Intense Training with 1 rank, as Tefa said; to confirm with him once.
+- **Skills, 1,300 points:** books 418 x 2 = 836, bobbleheads 120, Covert Ops 9, Survival Guru 12, the Speech talk 10
+  = 987; left 313 for 49 level-ups = **6 per level-up (294) + 19** from evening the books out (still open: the same
+  number of books for every skill, placed by our plugin; asked, not answered yet).
