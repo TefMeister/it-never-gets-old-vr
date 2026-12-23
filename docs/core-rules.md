@@ -944,3 +944,20 @@ all three files); the plugin's own planted mistakes 16 of 16; `check_addon_sites
 
 **In the game:** `lever 20: on (...)`; a hit with nothing taken has no `lever 20` in its line; after a Med-X the same enemy's hits read `lever 20: 25 % and 0
 point(s) of protection: A -> 0.75 A`, and the armor goes down by the smaller number; with Battle Brew on top 60 % is named and half is taken.
+
+## 25. Armor protects limbs too: DECIDED 2026-12-23, nothing built (FO-053, deep check DC-003)
+
+Asked: "should armor also protect arms, legs and head from being crippled? My advice is yes, by the same share of the hit that the armor stops." Tefa: *"yes"*.
+
+- The armor stops the whole hit: the limb takes nothing. It stops half: the limb takes half. Broken or no armor: the limb takes all of it.
+- Whichever piece took the hit counts: the helmet for the head, the body armor for everything else.
+- Robots and creatures wear nothing, so nothing changes for them (`toughness-proposal.md`: a robot's legs can still be shot out).
+- Not asked, so not decided: whether a chem's protection (rule 20) should also spare the limb. Left out of the build unless Tefa says so.
+
+**Where, for the build** `[measured 2026-12-23, the program file]`: the limb number sits in the hit record at +0x20 (stored at 0x009B6F4D) and `HitMe` reads it at
+0x0089BD34, after the health call our step stands in, so our step can still make it smaller. Order: hit maths -> limb number -> OURS -> health -> limb. Two traps:
+1. A shot at the weapon in somebody's hand (body part 14) reads the same number (0x0089BBED): leave it alone there.
+2. An explosion does not use it: it spreads the whole hit over the limbs from `HitMe`'s own copy (0x0089BB06, `[ebp-0x68]`), and that copy is read again further down
+   (0x0089C455 and later). What those later reads are for has to be read before anything is changed there.
+
+This replaces "damage to a limb does not go through here" in sections 19 and 24 as soon as it is built. `[inferred-static]`, no game started.

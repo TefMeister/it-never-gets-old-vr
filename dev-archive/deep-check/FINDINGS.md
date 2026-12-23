@@ -53,7 +53,8 @@ Nothing found in the files read.
   In the notes so far: "limbs do not go through here" is named as a limit (`docs/core-rules.md` sections 19 and 24), "what limb
   damage does" was left "to decide later" (section 3), and that they got WEAKER was not seen. Robots' limbs are on purpose
   (`docs/toughness-proposal.md`: "only its health is protected").
-  Fix idea: cut the limb share by the same part of the hit that the armor stopped. Tefa's word first.
+  Fix: cut the limb share by the same part of the hit that the armor stopped. Decided (Tefa 2026-12-23: *"yes"*); the spot and two traps are in
+  `docs/core-rules.md` section 25. Not written yet: waits for the first game start, then goes in one build with DC-001 and DC-006.
 
 - **DC-004 · CERTAIN · on the board as FO-054 (F-550) · one Luck point too many in the count** `[measured 2026-12-23, the script]`
   What the player would see: every stat full one point early; or, with Luck already full, a point that does nothing.
