@@ -671,9 +671,9 @@ out on 2026-12-23, section 18); 6 strip the armor: hits go straight to health.
 | Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | built with it, section 19 | FO-046 |
 | Enemies have body and head armor tracked apart | already so as built: the two worn pieces are the game's own two items, each with its own condition, so a headshot leaves the body armor's condition alone and it is looted as it was | built, to see in the game | FO-031 |
 | No armor unequips when broken; it just protects nothing | already so as built (the game takes only a broken WEAPON out of the hands) | built, to see in the game | FO-031 |
-| Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. DECIDED 2026-12-23: the kit is used up each time, and merchants still repair armor for caps | to design, then build | FO-047 |
+| Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor (⚠️ later the same day: a share of it, section 22) | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. DECIDED 2026-12-23: the kit is used up each time, and merchants still repair armor for caps | to design, then build | FO-047 |
 | Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT and SWITCHED ON 2026-12-23, never started (sections 19, 20) | FO-048 |
-| Power armor is treated like other armor, but can only be fixed with power armor | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
+| Power armor is treated like other armor, but can only be fixed with power armor (⚠️ replaced later the same day: only near a workbench, with parts or another suit, section 22) | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
 
 ## 19. Armor conditions, creatures and robots: BUILT 2026-12-23, SWITCHED ON the same day (section 20), no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048)
 
@@ -809,8 +809,37 @@ From /gr's reading of the public rebuilt source, `external-research/topics/2026-
 
 So merchants do not use this formula: changing it leaves them alone `[inferred-static]`. Weapons do use this screen: the rule has to ask for the
 item's type first. A road with less code: one shared repair list for every armor, power armor with its own `[hypothesis]`: the list's size limit is not checked.
-**DECIDED 2026-12-23: what is left of the donor is added in POINTS** (asked: points or per cent). Points fit rule 14 (condition = extra health): a worn
-heavy armor then gives more than a worn jacket.
+**DECIDED 2026-12-23, the later and closer word (it replaces the same day's "all of what is left, in points"):**
+
+> fallout, add in %, so light armor adds 25% of the points that the armor being used to repair player armor  has remaining. medium adds 50 and
+> heavy armor adds 75% to the player armor
+
+New condition = the player's armor + share x the points the donor has left, never above its own full condition. The share goes by the DONOR's class:
+
+| Donor (used up) | Share | 200 points left in it give |
+| --- | --- | --- |
+| light | 25 % | 50 |
+| medium | 50 % | 100 |
+| heavy | 75 % | 150 |
+
+Any armor repairs any armor, the kit is used up too, merchants still repair for caps. For the design: which share helmets and clothing without a class get, and
+where the class sits in the armor record (neither looked up yet).
+
+**POWER ARMOR (FO-049) is never repaired in the field, only near a workbench** (Tefa, the same day):
+
+> actually power armor cannot be repaired on the field, only in designated places
+
+> near a workbench, requires scrap metal, scrap electronics, fission battery OR other power armor - but enclave power armor and brotherhood power
+> armor cannot be combined
+
+> 1 no 2 agreed, but one set of parts is 3 of each scrap and 1 battery 3 agreed 4 no
+
+- The field repair kit refuses it. At the workbench it takes EITHER parts OR another power armor, which is used up.
+- One set of parts = 3 scrap metal + 3 scrap electronics + 1 fission battery = 25 % of the suit's FULL condition. Another suit = 75 % of the points it has left.
+- An Enclave and a Brotherhood suit never repair each other; a suit that is neither takes parts or its own kind.
+- Merchants do not repair power armor (their repair does not use the formula above: a piece of work of its own). Worn-out power armor is not used up to
+  repair ordinary armor.
+- Still to do for the design: a list of every power armor in the load order, sorted by side, for Tefa to look over.
 
 ## 23. Tefa's answers, 2026-12-23 early afternoon (word for word), and what they decide
 
@@ -827,12 +856,12 @@ Asked were eleven numbered questions (10 to 20), with "'Yes to all' means my adv
 | 14 the starter kit | 5 stimpaks, 30 rounds 10mm, 5 lockpicks, 3 purified water, 50 caps; 1 field repair kit once it exists | FO-035 |
 | 15 the four bonus packs | gone | FO-035 |
 | 16 a perk pick with nothing to take | waits for the next level-up | FO-050 |
-| 17 the repair kit | adds what is left of the donor in points | FO-047 |
+| 17 the repair kit | adds a share of the points the donor has left, by its class: 25 / 50 / 75 % (the later word of the same day, section 22) | FO-047 |
 | 18 chems, drinks, perks and rewards that protected | one rule: each hit smaller, before the armor | FO-031 |
 | 19 their numbers | as in the first table of `chems-proposal.md`, the two brakes included | FO-031 |
 
 **The skill sum is closed with this:** 983 from the world + 294 from 49 level-ups + 23 from Educated = **1,300 exactly**. It moves again only
-if bobbleheads become perks (FO-039). Nothing of this section is built.
+if bobbleheads become perks (FO-039). Built the same afternoon, all but the repair kit: section 24.
 
 ## 24. The four batches of 2026-12-23 afternoon: traits, Educated and waiting picks, the starter kit, the chems (no game started)
 
