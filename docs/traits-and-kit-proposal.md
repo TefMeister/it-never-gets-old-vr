@@ -1,6 +1,7 @@
 # The traits, Educated, Tag! and the starter kit: the proposal (FO-029, FO-035, FO-038, FO-040)
 
-**PROPOSAL, 2026-12-23. Nothing on this page is built or switched on; Tefa decides.** Already decided on 2026-12-22: the eight
+**DECIDED 2026-12-23 (Tefa: *"yes to all"*): on every question below, the way marked "my advice" (questions 1 and 5: as listed). NOT BUILT
+YET.** The other ways stay on the page only as the record of what was weighed. Already decided on 2026-12-22: the eight
 traits that move points are changed, not removed; no tag skills; one fixed kit for everyone; Educated gets a new effect.
 This page only says *what*. Every effect below uses a step that perks in this list already use, so each one can be built
 `[inferred-static 2026-12-23]` (`python tools/core_rules/perk_reach.py effects`). The numbers are starting points.

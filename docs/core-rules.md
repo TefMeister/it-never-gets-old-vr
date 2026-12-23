@@ -460,16 +460,16 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 
 | # | What | State | ID |
 | --- | --- | --- | --- |
-| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 2 (it hands out the 23 missing skill points); Tefa decides | FO-040 |
+| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | DECIDED 2026-12-23: 1 extra skill point per level-up until 23 are given (`traits-and-kit-proposal.md` part 2); to build | FO-040 |
 | 2 | Bobbleheads: a perk that cannot be got any other way, instead of points; 20 perks to think up | needs thinking with Tefa; which bobbleheads: to confirm | FO-039 |
 | 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
-| 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20) | FO-030 |
-| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 1; Tefa decides | FO-029 |
-| 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 4; Tefa decides | FO-035 |
+| 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20): Educated gives them (line 1) | FO-030 |
+| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | DECIDED 2026-12-23: the table in `traits-and-kit-proposal.md` part 1, Logan's Loophole off the list; to build | FO-029 |
+| 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | DECIDED 2026-12-23: the kit as listed in `traits-and-kit-proposal.md` part 4, the four packs gone; to build | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
 | 8 | The implant clinic refuses a stat at 10: our own version of that line | BUILT 2026-12-22 evening (rule 12, section 15), never started | FO-036 |
 | 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
-| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | ASKED 2026-12-23: `traits-and-kit-proposal.md` part 3 (advice: off the list) | FO-038 |
+| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | DECIDED 2026-12-23: off the list; to build | FO-038 |
 | 11 | Comprehension stays as it is (2 instead of 1); Retention, Swift Learner untouched | nothing to do, listed so it is not asked again | - |
 | 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | BUILT 2026-12-22 evening (rule 10, section 15), never started | FO-034 |
 | 13 | Quest skill rewards above the ceiling (Covert Ops, Survival Guru, the Speech talk): banked today | fine unless Tefa says otherwise | FO-034 |
@@ -477,10 +477,10 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
-| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | PROPOSAL WRITTEN 2026-12-23: `chems-proposal.md`; Tefa decides | FO-031 |
+| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | DECIDED 2026-12-23: the one rule, before the armor, the numbers as listed (`chems-proposal.md`); to build | FO-031 |
 | 21 | The armor numbers, creatures and robots | BUILT, numbers agreed (`toughness-proposal.md`) and SWITCHED ON 2026-12-23, installed in the test profile, never started | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
-| 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | ASKED 2026-12-23: `traits-and-kit-proposal.md`, question 7 | FO-029 |
+| 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | DECIDED 2026-12-23: it waits for the next level-up; to build | FO-029 |
 | 23 | Impartial Mediation (+30 Speech at neutral karma) and Broad Daylight (+15 Sneak with the light on) at the skill's ceiling: rule 6 may bank their points and give them back each time they switch, with a message each time | to see in the game (section 21) | FO-034 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -809,5 +809,27 @@ From /gr's reading of the public rebuilt source, `external-research/topics/2026-
 
 So merchants do not use this formula: changing it leaves them alone `[inferred-static]`. Weapons do use this screen: the rule has to ask for the
 item's type first. A road with less code: one shared repair list for every armor, power armor with its own `[hypothesis]`: the list's size limit is not checked.
-❓ **For Tefa, before the design: is what is left of the donor added in points or in per cent?** Points fit rule 14 (condition = extra health): a worn
-heavy armor then gives more than a worn jacket. My advice: points.
+**DECIDED 2026-12-23: what is left of the donor is added in POINTS** (asked: points or per cent). Points fit rule 14 (condition = extra health): a worn
+heavy armor then gives more than a worn jacket.
+
+## 23. Tefa's answers, 2026-12-23 early afternoon (word for word), and what they decide
+
+> yes to all
+
+Asked were eleven numbered questions (10 to 20), with "'Yes to all' means my advice on 10 to 19" above them. So:
+
+| Asked | Decided | ID |
+| --- | --- | --- |
+| 10 the eight traits | as in the table, `traits-and-kit-proposal.md` part 1 | FO-029 |
+| 11 Logan's Loophole | off the list | FO-029 |
+| 12 Educated | 1 extra skill point at every level-up until 23 are given; level-ups stay at 6 for everybody | FO-040, FO-030 |
+| 13 Tag! | off the list | FO-038 |
+| 14 the starter kit | 5 stimpaks, 30 rounds 10mm, 5 lockpicks, 3 purified water, 50 caps; 1 field repair kit once it exists | FO-035 |
+| 15 the four bonus packs | gone | FO-035 |
+| 16 a perk pick with nothing to take | waits for the next level-up | FO-050 |
+| 17 the repair kit | adds what is left of the donor in points | FO-047 |
+| 18 chems, drinks, perks and rewards that protected | one rule: each hit smaller, before the armor | FO-031 |
+| 19 their numbers | as in the first table of `chems-proposal.md`, the two brakes included | FO-031 |
+
+**The skill sum is closed with this:** 983 from the world + 294 from 49 level-ups + 23 from Educated = **1,300 exactly**. It moves again only
+if bobbleheads become perks (FO-039). Nothing of this section is built.

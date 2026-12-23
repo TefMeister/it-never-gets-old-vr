@@ -16,7 +16,7 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 | rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | installed in the test profile, never started |
 | rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | switched on 2026-12-23 with the agreed numbers (`toughness-proposal.md`), installed in the test profile, never started |
 | rule 16 | a level-up with no perk in reach can be left | `core-rules/ngo_perk_page.cpp` | built 2026-12-23, installed in the test profile, never started |
-| to come | field repair kit (FO-047, FO-049), starter kit (FO-035), traits, Educated (FO-040), Tag! (FO-038) (proposal for these four: `traits-and-kit-proposal.md`), chems that gave protection (FO-031, proposal: `chems-proposal.md`), simple crafting (FO-032) | | |
+| to come | field repair kit (FO-047, FO-049), starter kit (FO-035), traits, Educated (FO-040), Tag! (FO-038) (these four decided 2026-12-23: `traits-and-kit-proposal.md`), chems that gave protection (FO-031, decided 2026-12-23: `chems-proposal.md`), simple crafting (FO-032) | | |
 
 Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.
 
