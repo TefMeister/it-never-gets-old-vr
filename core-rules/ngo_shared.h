@@ -11,4 +11,12 @@ void* Player();
 
 // ngo_armor_pool.cpp (LEVER 13, FO-031: armor is extra health)
 void ArmorPoolInstall();     // once, when the add-on loads
+float TrueValue(void* actor, int av);     // an actor value as the game itself would say it, past our "DR and DT read 0"
+bool  IsCreature(void* actor);            // creatures and robots; false for the player and every person
+
+// ngo_toughness.cpp (LEVER 14, FO-046: every armor its own max condition; LEVER 15, FO-048: creatures and robots)
+void  ArmorConditions();     // once, after the data is loaded
+float DamageShare(void* actor, void* hit, const char** why);
+
+// ngo_armor_pool.cpp again
 void ArmorPoolReset();       // a save was loaded or a new game started: what is remembered about actors is dropped

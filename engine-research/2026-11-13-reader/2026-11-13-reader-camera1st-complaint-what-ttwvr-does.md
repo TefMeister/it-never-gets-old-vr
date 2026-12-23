@@ -14,7 +14,7 @@ the two skeletons). For: the modding lane, board row "THE CAMERA COMPLAINT ON RU
 - If any one differs, the complaint is logged **once per session** and the frame goes the short way.
 - The rest pose it holds `Camera1st` at is local (0, -3.741, 0) (a constant in the code).
 
-## What changes when the chain is missing `[measured]` paths; meaning `[inferred]`
+## What changes when the chain is missing `[measured]` paths; meaning `[inferred-static 2026-11-13]`
 
 - **Chain present:**
   - TTWVR also reads `Bip01 NonAccum`'s animated position, with its downward part clamped to 0..-40 units (a
@@ -52,9 +52,9 @@ Points to watch when Tefa wears 08a:
   EMLeanCameraPOffset1P <- Bip01 Looking <- Bip01 NonAccumFix <- Bip01 NonAccumFix2 <- NAccController <- Bip01`.
   There are three lean nodes above the camera, and `NonAccum` is renamed `...Fix`, so the first test already fails.
 - The check runs on the **live** scene graph. Enhanced Movement swaps its skeleton in during play, so what counts is
-  what is loaded at the moment `[inferred]`.
+  what is loaded at the moment `[inferred-static 2026-11-13]`.
 
-## What a bridge fix would look like `[inferred]`
+## What a bridge fix would look like `[hypothesis]`
 
 - **A bridge skeleton** has to give, by exact name: `Bip01` → `Bip01 NonAccum` → `Bip01 Looking` → `Camera1st`
   (each the direct child of the one before).
@@ -73,6 +73,6 @@ Points to watch when Tefa wears 08a:
 - When non-empty, **once per session and at least 15 s after start-up**, TTWVR runs the console line
   **`load "<value>"`** through xNVSE's console interface. The value is a save file name, as typed after `load`.
 - So `sDebugLoadSave=<save name>` under `[Debug]` would load a named save by itself. That it is read from
-  `TTWVR.ini` is `[inferred]` (see the command-file note).
+  `TTWVR.ini` is `[inferred-static 2026-11-13]` (see the command-file note).
 - The desk runs already have our own MO2 auto-load mod; this would be an alternative that needs no extra plugin.
   It must stay out of the played profiles' INI.

@@ -56,4 +56,28 @@ say(num['CHARGEN_EXTRA_TRAIT'] in [struct.unpack_from('<I', exe.b, exe.off(r))[0
     'lever 11: the function that draws the number reads the "extra value" field')
 say(num['LEVELUP_MENU_PTR'] in [struct.unpack_from('<I', exe.b, exe.off(r))[0] for r in exe.refs(num['LEVELUP_MENU_PTR'])] and
     any(0x00784C80 <= r < 0x00784C80 + 1217 for r in exe.refs(num['LEVELUP_MENU_PTR'])), 'lever 10: the level-up screen keeps itself at that global')
+# lever 13 (ngo_armor_pool.cpp) and levers 14 and 15 (ngo_toughness.cpp): the same questions for their own tables
+folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'core-rules')
+src = open(os.path.join(folder, 'ngo_armor_pool.cpp'), encoding='utf-8').read()
+num = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'\b([A-Z_0-9]+)\s*=\s*(0x[0-9A-Fa-f]+)', src)}
+for site, name in (('HEALTH_CALL', 'HEALTH_CALL_BYTES'), ('FN_WORN_ARMOR', 'WORN_ARMOR_BYTES'), ('FN_ITEM_HEALTH', 'ITEM_HEALTH_BYTES'),
+                   ('FN_DIFFICULTY', 'DIFFICULTY_BYTES')):
+    has(num[site], bytes(arr(name)), 'lever 13: %s: the bytes are the game\'s own' % site)
+owners = re.findall(r'\{ (0x[0-9A-F]+), (0x[0-9A-F]+), (0x[0-9A-F]+), "(\w+)" \}', src)
+say(len(owners) == 4, 'lever 13: four kinds of actor in the table')
+for table, whole, exact, who in owners:
+    has(int(table, 16) + 8, struct.pack('<II', int(whole, 16), int(exact, 16)), 'lever 13: the %s\'s two value functions are in their slots' % who)
+say(num['CREATURE_TABLE'] == int([o for o in owners if o[3] == 'creature'][0][0], 16), 'lever 15: "is it a creature" asks for the creature\'s table')
+src = open(os.path.join(folder, 'ngo_toughness.cpp'), encoding='utf-8').read()
+num = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'\b([A-Z_0-9]+)\s*=\s*(0x[0-9A-Fa-f]+)', src)}
+has(0x004839CB, b'\x83\x3d' + struct.pack('<I', num['FORM_MAP']), 'lever 14: the record lookup reads the list at that global')
+has(0x00853150, b'\x8b\x51' + bytes([num['MAP_TABLE']]), 'lever 14: ... its chains are where the add-on reads them')
+has(0x004B9BC1, b'\x3b\x51' + bytes([num['MAP_CHAINS']]), 'lever 14: ... and so is their number')
+has(0x00853187, b'\x8b\x42\x08', 'lever 14: a link\'s record is its third field')
+has(0x00512B1A, b'\xc7\x40' + bytes([num['ARMOR_HEALTH_PART']]) + struct.pack('<I', num['ARMOR_HEALTH_VTABLE']), 'lever 14: an armor\'s condition part is there, with that function table')
+has(0x004BE18A, b'\xd9\x80' + struct.pack('<I', num['ARMOR_DT']), 'lever 14: an armor\'s DT is where the add-on reads it')
+has(0x00480D1A, b'\x0f\xb6\x48' + bytes([num['ARMOR_KIND'] - 0x70]) + b'\x83\xe1' + bytes([num['KIND_POWER']]), 'lever 14: "is it power armor" is that bit')
+has(0x0059F3AA, b'\x8a\x80' + struct.pack('<I', num['CREATURE_KIND']), 'lever 15: a creature\'s kind is there')
+has(0x008D85EA, b'\x8b\x80' + struct.pack('<I', num['WEAPON_SKILL']), 'lever 15: a weapon\'s skill is there')
+has(0x009B5292, b'\x8b\x49' + bytes([num['HIT_WEAPON']]), 'lever 15: a hit\'s weapon is there')
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)

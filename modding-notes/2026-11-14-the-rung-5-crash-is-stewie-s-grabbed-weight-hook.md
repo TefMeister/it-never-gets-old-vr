@@ -28,7 +28,7 @@ loaded, world drawn, following the head, pause panel shown. The checker said "ne
 `CrashLogger.log`: main thread, top frame `nvse_stewie_tweaks (0x1007361E) IsOverencumberedAddGrabbedWeightHook+0xE`
 (`main.h:4356`), `eax = ecx = 0`, `ebx` = the player; called from the game's encumbrance code, called from TTWVR's frame
 code (`TTWVR NVSEPlugin_Load+0x108A19`), during the save load. The SAME address as the rung-5 crash of 2026-11-12 09:19
-(one start in seventeen then). `[inferred]`: TTWVR asks "is the player over-encumbered?" while the save is still loading;
+(one start in seventeen then). `[inferred-static 2026-11-14]`: TTWVR asks "is the player over-encumbered?" while the save is still loading;
 Stewie's hook then adds the weight of the world object held with the grab key, but the grabbed-item data is not there yet and the hook does
 not check. A race: rung 6 and 7 (which also hold Stewie's Tweaks) came up fine the same minute.
 

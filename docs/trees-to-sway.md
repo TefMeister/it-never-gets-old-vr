@@ -6,7 +6,7 @@ How each is done (route 3, chosen 2026-12-08): in Blender, together, the branch 
 
 **217 models, 61676 placed copies** (FO3 side 49229, NV side 10108, added by flora mods 2339). FO3 = placed by Fallout3.esm and its DLC, NV = by FalloutNV.esm and its DLC, mods = placed by a mod's own plugin (Vurt's WFO, the Forested Edition, TTW).
 
-Left out: the engine's own SpeedTree plants (WastelandShrub01.spt, WastelandUndergrowth01.spt, EuonymusBush01.spt, Pine01.spt, OasisElm01.spt, WhiteOak01.spt, OasisElm02.spt, Sycamore01.spt, SugarMaple01.spt: 62638 placed copies), which should already move in the wind (the engine's own SpeedTree wind; NOT checked in this game yet: look at one before counting them done); cacti, agave, stumps, logs, planters, poles and far-view (LOD) models.
+Left out: the engine's own SpeedTree plants (WastelandShrub01.spt, WastelandUndergrowth01.spt, EuonymusBush01.spt, Pine01.spt, OasisElm01.spt, WhiteOak01.spt, OasisElm02.spt, Sycamore01.spt, SugarMaple01.spt: 62638 placed copies), which most likely flutter their leaves but do not sway their branches `[hypothesis]` (/gr 2026-12-12, `external-research/topics/2026-12-12-how-others-made-fnv-trees-sway.md`; look at one in the game once). Strength and direction for our own sway can be read from the game's `Sky` (wind speed and angle); cacti, agave, stumps, logs, planters, poles and far-view (LOD) models.
 
 | # | model | FO3 | NV | mods | running share | record(s) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |

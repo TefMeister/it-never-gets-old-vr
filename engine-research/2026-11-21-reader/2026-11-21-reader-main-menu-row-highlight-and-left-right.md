@@ -19,7 +19,7 @@ Paths below are relative to the Mod Organizer `mods\` folder unless said otherwi
 - `_highlight_y` is "Y-value of highlight box ... Automatically set in code", default `-1`
   (`...\Prefabs\list_box.xml:56-58`); the highlight box itself copies it (`list_box.xml:103`). [measured]
   The game exe carries `_highlight_y`, `_selected_height`, `lb_highlight_box`, `_scroll_delta` as code-set
-  trait names (FalloutNV.exe strings). [measured] So the engine writes the selected item's y into it. [inferred]
+  trait names (FalloutNV.exe strings). [measured] So the engine writes the selected item's y into it. [inferred-static 2026-11-21]
 - It does not read `mouseover` at all: it follows whatever item the list itself has selected, whether
   chosen by mouse, keyboard or pad. [inferred: the engine's list code chooses which item is selected]
 - `_VUI+Focus` on our list = "Back button not visible" (our `start_menu.xml:251`), so it is 1 on the top level. [measured]
@@ -39,7 +39,7 @@ Our script puts **every row item at y = 0** on the top level (`tools/menu_row/Me
 - When nothing is selected (window not in front, cursor elsewhere), `_highlight_y` stays at -1 (or another non-0 value),
   no item matches, and all six are dimmed. [inferred, fits the observation exactly]
 - Down, Left/Right or the mouse then change which item is selected, but every item still sits at y 0, so the
-  brightness cannot show it. **The capture was not stale: the test itself cannot show the selection.** [inferred]
+  brightness cannot show it. **The capture was not stale: the test itself cannot show the selection.** [inferred-static 2026-11-21]
   It also means we have NOT yet seen whether Down or our Left/Right actually moved the selection.
 
 ## 3. How the menu moves its selection
@@ -55,7 +55,7 @@ Real uses in this list's mods:
 - `xup` → `MCM_Trigger` mouseover on our `main_container` (our `start_menu.xml:250`; VUI+ original `:204`). VUI+ moved it
   there from every list item; MCM's own copy still has it on each item (`MCM\menus\prefabs\list_box_template.xml:46`). [measured]
   Since Up still moves inside lists with that on every item, the list's own Up/Down must win and `xup` only fires when
-  the list cannot move (top edge). [inferred] So list Up/Down is the list's own code, by list order, not by screen position. [inferred]
+  the list cannot move (top edge). [inferred-static 2026-11-21] So list Up/Down is the list's own code, by list order, not by screen position. [inferred-static 2026-11-21]
 - Left/Right turned into clicks, on the menu root: `quantity_menu.xml:18-19` (`xleft`/`xright` → decrease/increase arrow
   `clicked`), `sleep_wait_menu.xml:13-14` (→ horizontal scrollbar arrows). [measured]
 - All four directions turned into clicks on hidden hotrects that a script reads: `Prefabs\MCM\MCM.xml:994-997`
@@ -73,10 +73,10 @@ Real uses in this list's mods:
 
 - A (keeps VUI+'s logic): in MenuRow.gek give each item a different, invisible y, e.g. `y = index * 0.01` instead of 0, so only
   the selected one equals `_highlight_y`. Risk: if the engine fills `_highlight_y` from something other than the item's
-  y trait, it will not match. [inferred]
+  y trait, it will not match. [inferred-static 2026-11-21]
 - B (vanilla pattern): base the dimming on the item's `mouseover` instead of `_VUI+Highlighted` (vanilla race/sex items
   light up on `mouseover`, `race_sex_menu.xml:176-182`; VUI+ meters treat `mouseover` as the pad's selection,
-  our `start_menu.xml:1153-1154`). Risk: the mouse cursor may override a key choice. [inferred]
+  our `start_menu.xml:1153-1154`). Risk: the mouse cursor may override a key choice. [inferred-static 2026-11-21]
 
 Before choosing, one cheap logging run: each frame write `main_container\_highlight_y` and, per item, `y`, `mouseover`
 and `_VUI+Highlighted` (GetUIFloatAlt) to the log while pressing Down, Left, Right and moving the mouse. That replaces
@@ -86,12 +86,12 @@ the screenshot and shows which of A or B the engine supports.
 
 1. Keep the TapKey 200/208 bridge (keyboard). Check in the log that one Left/Right press moves exactly one step
    (if the game also moves on native Left/Right, ours doubles it). `IsKeyPressed 203/205` does not see the pad's
-   D-pad. [inferred]
+   D-pad. [inferred-static 2026-11-21]
 2. Better, one route for keyboard AND pad: copy MCM's pattern. Put `<xleft> <ref src="child(NGOLeft)" trait="clicked"/> </xleft>`
    and the same `xright` on `main_container` (where `xup` already sits), add two hidden hotrects `NGOLeft`/`NGORight`,
    and have MenuRow.gek read their `clicked` and answer with TapKey 200/208. This uses the game's own direction handling,
    so the D-pad comes for free. Unproven here: whether `xleft`/`xright` on the list fire while a list item is selected
-   (`xup` on the same tile does, at the top edge). [inferred] Test it with the same logging run.
+   (`xup` on the same tile does, at the top edge). [inferred-static 2026-11-21] Test it with the same logging run.
 
 Fallback for the pad only: `Controller Support NVSE` can map `DPAD_LEFT`/`DPAD_RIGHT` to keys, but it is set
 `GameModeOnly = 1` (menus ignored) and would affect every menu if opened up (`Controller Support.ini`). [measured]

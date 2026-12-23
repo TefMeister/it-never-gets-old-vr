@@ -122,7 +122,7 @@ aim toward targets. With aiming from the controller, watch for the shot or the v
 - Its messages say the log is **`FalloutNV_d3d9.log` beside `TTWVR.log`**, i.e. `~/Documents/My Games/FalloutNV/`
   `[inferred-static]`.
 - No `FalloutNV_d3d9.log` (or any `*d3d9*.log`) exists today in that folder, the game folder or MO2's overwrite
-  `[measured 2026-11-13]`: with the level at `error`, DXVK writes the file only when something goes wrong `[inferred]`.
+  `[measured 2026-11-13]`: with the level at `error`, DXVK writes the file only when something goes wrong `[inferred-static 2026-11-13]`.
   `collect_run.py` already walks that folder (its `mygames` root) and keeps every new `.log` there, so it will keep
   `mygames__FalloutNV_d3d9.log` by itself the first time one is written: the board row may need no code, only a
   note `[inferred-static]`.

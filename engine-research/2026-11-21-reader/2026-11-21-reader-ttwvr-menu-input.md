@@ -24,7 +24,7 @@ Supersedes nothing.
   - **No D-pad bits for menus.** The only D-pad writes come from an 8-direction table (0x10923724: 5,1,9,4,8,6,2,A =
     the 8 diagonals and sides) used with RB (0x200) for the hotkey wheel (0x10560f8d, 0x10562384). [measured / wheel use inferred]
 - **The menus' own up/down/left/right therefore come from the engine reading that left stick** (thumbstick → menu
-  direction is the game's own pad navigation). [inferred]
+  direction is the game's own pad navigation). [inferred-static 2026-11-21]
 - The menu-input dispatcher hook (game 0x0070F6E0 → 0x10212430, string "pad buttons in menus are left to the engine"):
   for button presses (A/B/X/Y/LB/RB/Start/Back, not the D-pad: mask 0xF3F0 over the game's pad words 0x011D8A58 /
   0x011D8A70) and some special key codes, it briefly swaps the interface's active tile (InterfaceManager+0xBC) with a tile
@@ -50,11 +50,11 @@ The stick reaches the menu only as the pad's left stick, and the engine handles 
    the way VUI+ points `xup` at `MCM_Trigger`'s `mouseover` (our start_menu.xml:250). The items come from one template,
    so the neighbour has to be named by position (`src="sibling"` = the previous one), and the other direction needs a
    different route. Unproven: whether the engine takes xleft/xright on a list item, and whether setting mouseover moves
-   the list's own selection. [inferred] One run with the `_highlight_y` log answers it.
+   the list's own selection. [inferred-static 2026-11-21] One run with the `_highlight_y` log answers it.
 2. **Our own small hook (reliable, no TTWVR change):** patch FalloutNV.exe's import of `XInputGetState` (the import
    table entry, so load order with TTWVR does not matter). Call through (which reaches TTWVR's fake pad), then, only while
    the StartMenu is on its top level, turn the left stick a quarter turn: new Y = minus old X. Stick right = Down = next
    word, stick left = Up = previous word, the same mapping MenuRow.gek uses. The engine moves the selection itself,
-   and the edges and key repeat stay the game's. [inferred]
+   and the edges and key repeat stay the game's. [inferred-static 2026-11-21]
 3. **A TTWVR change** (the same axis swap in its pad builder, 0x105623f5) would also do it, but it is KUPOkinz's binary:
    a request, not something we patch.

@@ -14,7 +14,7 @@ Root Builder puts in place, which loads xNVSE).
    present and in order".
 3. Note the time to the minute (the log collector keeps everything written after it).
 
-## What we expect `[inferred]`
+## What we expect `[hypothesis]`
 
 | Step | Expected | If not |
 | --- | --- | --- |

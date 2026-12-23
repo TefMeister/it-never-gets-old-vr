@@ -32,7 +32,7 @@ says, before the game has to: an xNVSE add-on that is on while its settings file
 three add-ons TTW 3.4 itself asks for (`ttw_nvse.dll`, ShowOff, JohnnyGuitar). It would have caught all four of the
 first evening's failed starts.
 
-## What we expect in the headset `[inferred]`
+## What we expect in the headset `[hypothesis]`
 
 Rungs 2 to 4 play as rung 1 did. Rung 5 may change the Pip-Boy or the menus TTWVR draws in VR. Rungs 6 and 7 should
 look like rung 1 where TTWVR's own meshes win, with Begin Again's looks elsewhere. Rung 8 is the one expected to break

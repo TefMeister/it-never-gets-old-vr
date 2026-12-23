@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-22",
- "fingerprint": "cd52cccedd6c39ec",
+ "checked": "2026-12-23",
+ "fingerprint": "8119f825a2f8d7e2",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
    "version": ""
   },
   "Bridge - NV Destruction settings": {
-   "files": 1,
-   "version": ""
+   "files": 2,
+   "version": "2026-12-22"
   },
   "Bridge - Stewie grabbed weight off": {
    "files": 2,
@@ -19,8 +19,8 @@
    "version": "2026-12-08"
   },
   "Bridge - Titans settings for VR": {
-   "files": 1,
-   "version": ""
+   "files": 2,
+   "version": "2026-12-22"
   },
   "Bridge - smooth sky": {
    "files": 4,

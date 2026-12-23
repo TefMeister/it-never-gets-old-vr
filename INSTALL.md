@@ -10,7 +10,7 @@ anything about computers or mods. Do the steps in order. Do not skip one.
 > Lines marked **⏳ NOT READY YET** are parts that do not exist yet (the list is still being built). Lines marked
 > **❓ NOT TRIED YET** were written from what we know but have not been done by someone following this page.
 
-**Guide checked against the list:** 2026-12-22.
+**Guide checked against the list:** 2026-12-23.
 
 ---
 
@@ -139,7 +139,8 @@ How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project
 **Two mods of ours you leave switched off for now.** In Mod Organizer's left list you may see **It Never Gets Old -
 Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: do not tick them.
 - *Core Rules* is our own change to how a character grows (every stat and skill starts at 0, one stat point per
-  level, no tag skills, a skill can only go as high as ten times its stat). It is still being built and tested; it is
+  level, no tag skills, a skill can only go as high as ten times its stat) and to how armor works (it takes the
+  damage before your health does). It is still being built and tested; it is
   not ready to play with. When it is, its plugin `It Never Gets Old - Core Rules.esp` must be the LAST one in the
   right-hand list.
 - *EVP link* only matters to people who use our separate helper program, Enhanced VR Presence. The game plays the
@@ -161,4 +162,4 @@ have to build anything yourself.
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `cd52cccedd6c39ec`
+*List fingerprint (for us, to know when this page must be checked again):* `8119f825a2f8d7e2`

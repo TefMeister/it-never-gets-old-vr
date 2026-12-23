@@ -36,22 +36,22 @@ modding lane. Follows `2026-11-13-reader-what-rungs-4-to-8-add.md`, rung-7 point
 
 Node names: from a byte search of each replacer `.nif` `[measured]`. Who wins: from the scripts and Begin Again's
 `GunAndFriends.ini` (in `Begin Again Weapon Configs`, which sits above Gun and Friends) `[measured]`. Which script runs
-last when two touch the same gun: `[inferred]`.
+last when two touch the same gun: `[inferred-static 2026-11-13]`.
 
 | gun (editor ID) | rung-7 mesh | TTWVR's nodes in it | verdict |
 | --- | --- | --- | --- |
 | 10mm pistol `weap10mmpistol` | Classic 10mm Pistols `P610mmPistols\10mmP.nif` (Gun and Friends' 10mm is off: `b10mmPistol = 0`) | `##Clip`, `##Slide`, `ProjectileNode` present | parts found; boxes, grab surface and magazine path are the vanilla 10mm's → **partial** |
 | 10mm SMG `weap10mmsubmachinegun` | Gun and Friends `10mmSMGre\10mmSMGRE.nif` (`b10mmSMG = 1`); TTWVR's own reshaped `10mmsubmachinegun.nif` is no longer used at all | `##SMGClip` yes, **`##SMGBoltL` missing** (no bolt or handle node of any name) | **miss** on cocking; rest stale numbers |
-| hunting rifle `weaphuntingrifle` | Gun and Friends `HRRedux\HR308.nif` (`bhuntingrifle = 1`; `zzz` script likely runs after WAP's `tigerx87` swap) | `##HRClip`, `##HRBolt` in both candidates | parts found, numbers stale; **scope** (`@2/3/6/7`, `HR308Scope.nif`) has no lens node, so the lens is pinned at the vanilla scope's centre → likely off `[inferred]` |
-| varmint rifle `weapnvvarmintrifle` | AWO `weapons\awo\...\Varmint\Varmint.nif` | `##VRClip`, `##VRBolt` | partial; scope variant `Varmint+scope.nif` has nodes `Scope` / `Lenses`, not TTWVR's, so the lens is again at vanilla numbers `[inferred]` |
+| hunting rifle `weaphuntingrifle` | Gun and Friends `HRRedux\HR308.nif` (`bhuntingrifle = 1`; `zzz` script likely runs after WAP's `tigerx87` swap) | `##HRClip`, `##HRBolt` in both candidates | parts found, numbers stale; **scope** (`@2/3/6/7`, `HR308Scope.nif`) has no lens node, so the lens is pinned at the vanilla scope's centre → likely off `[inferred-static 2026-11-13]` |
+| varmint rifle `weapnvvarmintrifle` | AWO `weapons\awo\...\Varmint\Varmint.nif` | `##VRClip`, `##VRBolt` | partial; scope variant `Varmint+scope.nif` has nodes `Scope` / `Lenses`, not TTWVR's, so the lens is again at vanilla numbers `[inferred-static 2026-11-13]` |
 | combat shotgun `weapshotguncombat` | Another Millenia `AnotherMilR\CShotgun\Combat.nif` (Gun and Friends' is off) | `##CSDrum`, `##CSLever` | partial |
-| service rifle `weapnvservicerifle` / marksman `weapnvmarksmancarbine` | AR Series `conzo\AR15\ServiceRifle.nif` / `MarksmanCarbine.nif` | `##Clip`, `##ChargingHandle` | partial; the marksman has a `ScopeLens:0` node, but TTWVR's `@0/@1` table row (root-space numbers) probably wins over it `[inferred]` |
+| service rifle `weapnvservicerifle` / marksman `weapnvmarksmancarbine` | AR Series `conzo\AR15\ServiceRifle.nif` / `MarksmanCarbine.nif` | `##Clip`, `##ChargingHandle` | partial; the marksman has a `ScopeLens:0` node, but TTWVR's `@0/@1` table row (root-space numbers) probably wins over it `[inferred-static 2026-11-13]` |
 | assault rifle (R91) `weapassaultrifle` | Gun and Friends `g3re\g3assaultrifle.nif` (`bAssaultRifle = 1`) | `##G3Clip`, `##G3Lever` | partial |
 | laser pistol `weaplaserpistol` | EVE Lite overwrites the vanilla path `Weapons\1HandPistol\LaserPistol.nif` (TTWVR ships none) | `##LPSmallEnergyCell` | partial (same key, new shape) |
 
 "Partial" means:
 - the magazine and handle are found by name `[measured]`;
-- the boxes, the grab surface, the magazine exit and seating, and the scope lens are the vanilla gun's `[inferred]`.
+- the boxes, the grab surface, the magazine exit and seating, and the scope lens are the vanilla gun's `[inferred-static 2026-11-13]`.
 
 How wrong depends on how far the new shape is from vanilla. In the headset that would show as:
 - a hand that closes on air or inside the gun;
@@ -60,7 +60,7 @@ How wrong depends on how far the new shape is from vanilla. In the headset that 
 - a scope picture offset from the tube.
 
 The vanilla hand pose (`grips-pose.txt` is read from vanilla `.kf`) can also disagree with rung 7's new animations
-(Dri 10mm anim set via AnimGroupOverride, more at 8a with NVAO) `[inferred]`.
+(Dri 10mm anim set via AnimGroupOverride, more at 8a with NVAO) `[inferred-static 2026-11-13]`.
 
 The 10mm (the gun Tefa has been describing for TTWVR's reload) is a "partial", not a "miss".
 

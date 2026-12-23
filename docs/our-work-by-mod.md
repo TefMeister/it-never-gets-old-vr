@@ -1,0 +1,64 @@
+# Everything we make, sorted by the mod it belongs to (FO-044)
+
+Tefa, 2026-12-22: everything we do is sorted into categories that can each become a working mod of its own, and *"this
+way of running the game, with 0 starter points and everything that changes surrounding it must be one solid mod"*.
+**The rule for new work:** a new file, rule or setting gets its line here the same session. Nothing downloaded is ever
+edited; everything below is ours and sits on top. Mod names are the folder names in Mod Organizer.
+
+## 1. It Never Gets Old - Core Rules (one big mod)
+
+The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how tough things are. Rules: `core-rules.md`.
+
+| Piece | What it does | Source here | State |
+| --- | --- | --- | --- |
+| `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, three perks off the list | `tools/core_rules/build_plugin.py` | seen working on the desk |
+| `ngo_core_rules.dll`, rules 1 to 12 | start at 0, points per level-up, no tags, ceilings, world points, the two screens, the clinic | `core-rules/ngo_core_rules.cpp` | seen working on the desk; a new character still to be played through |
+| rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | installed in the test profile, never started |
+| rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | built, switched off, waits for Tefa's numbers (`toughness-proposal.md`) |
+| to come | field repair kit (FO-047, FO-049), same number of books per skill (FO-030), starter kit (FO-035), traits, Educated (FO-040), Tag! (FO-038), chems that gave protection (FO-031), simple crafting (FO-032) | | |
+
+Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.
+
+## 2. It Never Gets Old - EVP link
+
+`ngo_evp.dll` (`evp/`): lets our Enhanced VR Presence app see the game and hold the player still while its camera flies
+(FO-022). Needs xNVSE, KUPOkinz's TTWVR and the app. Step 1 seen working on the desk.
+
+## 3. VR fit: settings that make other mods right in the headset
+
+Small mods, each a changed copy of one settings file or a few small files, placed above the mod it belongs to.
+
+| Mod | What it does | Needs |
+| --- | --- | --- |
+| Bridge - TTWVR settings | our VR settings, kept out of his folder | TTWVR |
+| Bridge - Titans settings for VR | no screen blood, no camera shake | Titans of The New West |
+| Bridge - NV Destruction settings | no view shake | NV Destruction |
+| Bridge - Stewie grabbed weight off | removes a crash while loading (FO-003) | Stewie Tweaks |
+
+## 4. The look of the world
+
+| Mod | What it does | Needs |
+| --- | --- | --- |
+| Bridge - smooth sky | no rings in the sky at dawn and dusk (FO-012) | Vanilla Plus Tonemapper |
+| Bridge - water fades into the far look | no hard line on far water (FO-002) | Nut Water Overhaul |
+| TTW VR LOD - Terrain, TTW VR LOD - Objects | the far view, generated for exactly this list; made again when the world mods change | xLODGen and the list as it stands |
+| to come | swaying branches (FO-024), papers lying on the ground (FO-023) | |
+
+## 5. The list's own face
+
+`TTW VR main menu picture`: Tefa's poster. The menu words in one row and `ngo_menu_right.dll` (`menu-right/`,
+`bridge-mods/`, FO-016) are from the first list and are not in this one; kept.
+
+## 6. Ours, never part of the list
+
+| Piece | What it is for |
+| --- | --- |
+| Bridge desk test - continue on start (`desk-shim/`, `desk-flat-mod/`) | testing at the desk without a headset |
+| fnvmcp engine companion (HUNK2's, not ours) | the live connector |
+| profile `TTW VR - MCP` | the test profile with both of these in |
+| `tools/` | the readers, builders and checks |
+
+## Packing
+
+Every mod in sections 1 to 5 is marked so that Wabbajack carries it inside the list (`tools/wabbajack_mark_ours.py`). A new mod of
+ours needs a line there too.

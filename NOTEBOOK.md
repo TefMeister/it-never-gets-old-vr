@@ -3,7 +3,7 @@
 A tight, dated log of everything we do and what came of it. Newest at the bottom of each day. Faults go to
 [FAULTS.md](FAULTS.md), in the order they must be sorted; questions only a mod's author can answer are marked there.
 
-Claim tags: `[verified-live]` seen in the running game, `[measured]` read from files or logs, `[inferred]` reasoned,
+Claim tags: `[verified-live]` seen in the running game, `[measured]` read from files or logs, `[inferred-static]` reasoned from the files,
 `[reported]` someone said so.
 
 ## 2026-11-09
@@ -258,7 +258,7 @@ Claim tags: `[verified-live]` seen in the running game, `[measured]` read from f
   hooked XInputGetState; in menus whichever VR stick is pushed further becomes the pad's LEFT stick, A/B/Start come
   from buttons, no D-pad; no keys, no mouse, no pointer or laser on any menu; the main menu is a flat panel
   (`sFlatMenus` = Start,Loading,Credits) driven by the pad alone `[measured, static]`. So in the headset the stick's
-  down/up walk the row, stick-left should now work through xleft `[inferred]`, and stick-right needs our own small
+  down/up walk the row, stick-left should now work through xleft `[inferred-static]`, and stick-right needs our own small
   hook: FalloutNV.exe's XInputGetState import, on the main menu's top level only, Y := -X (stick right = Down)
   `[inferred, not built]`. A pointer would be all-new work.
 
@@ -294,3 +294,11 @@ Claim tags: `[verified-live]` seen in the running game, `[measured]` read from f
 - Settings sub-pages (Controls): Esc and Tab do not go back and the keys only walk the page's own list. Out by the
   mouse: new `tools/menu_mouse_go.py` (park the game's arrow in the corner, move, look, `--click`). Written into the
   game's KNOWN.md. Closed by the menu's QUIT, nothing left running.
+
+## 2026-12-23
+
+- From the inbox, kept for the record: four crashes in a row on 2026-11-20 between 12:21 and 12:25 (flat sky checks with
+  test S and test V, `FalloutNV.exe+0x477C6D`, `[measured]` from the crash shelf). They belong to the first list, which was
+  deleted on 2026-12-06; `[hypothesis]` the `set timescale to 1` crash of the same day. Nothing to do.
+- Armor conditions, creatures and robots built and switched off (`docs/core-rules.md` section 19); everything we make sorted by
+  mod (`docs/our-work-by-mod.md`).

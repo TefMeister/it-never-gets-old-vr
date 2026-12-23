@@ -1,0 +1,11 @@
+@echo off
+rem Builds and leaves out\toughness_test.exe: the shipped ngo_toughness.cpp with its switches on, in a small program.
+setlocal
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -property installationPath`) do set "VS=%%i"
+call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul || exit /b 1
+cd /d "%~dp0"
+if not exist ..\out\test mkdir ..\out\test
+powershell -NoProfile -Command "(Get-Content -Raw ..\ngo_toughness.cpp) -replace '(ARMOR_CONDITION_ON|CREATURES_ON)(\s*)= false','$1$2= true' | Set-Content -Encoding ascii ..\out\test\ngo_toughness_on.cpp" || exit /b 1
+cl /nologo /O2 /MT /W3 /wd4996 /EHsc /I.. /I..\out\test toughness_test.cpp /Fo:..\out\test\ /Fe:..\out\test\toughness_test.exe /link /NOLOGO /BASE:0x10000000 /FIXED /MACHINE:X86 || exit /b 1
+echo built toughness_test.exe

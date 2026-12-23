@@ -17,6 +17,10 @@ OURS = {  # mod folder: version, what it is
     'Bridge - water fades into the far look': ('2026-12-07', None),
     'Bridge - Stewie grabbed weight off': ('2026-11-14', 'OURS: one Stewie Tweaks option off (FO-003)'),
     'Bridge - TTWVR settings': ('2026-12-08', None),
+    'Bridge - Titans settings for VR': ('2026-12-22', "OURS: Titans' settings without screen blood and camera shake"),
+    'Bridge - NV Destruction settings': ('2026-12-22', "OURS: NV Destruction's settings without its view shake"),
+    'It Never Gets Old - Core Rules': ('2026-12-23', 'OURS: the core rules, plugin and add-on (docs/our-work-by-mod.md)'),
+    'It Never Gets Old - EVP link': ('2026-12-22', 'OURS: the link to Enhanced VR Presence (FO-022)'),
 }
 
 

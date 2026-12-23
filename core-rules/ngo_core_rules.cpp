@@ -65,6 +65,7 @@
 // NOT here yet (docs/core-rules.md section 15): the changed traits, the starter kit.
 // Log: Documents\My Games\FalloutNV\ngo_core_rules.log
 // LEVER 13 Armor is extra health (FO-031): its own file, ngo_armor_pool.cpp.
+// LEVERS 14 and 15 Armor conditions, creatures and robots (FO-046, FO-048): ngo_toughness.cpp, switched off.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -654,7 +655,7 @@ static void OnLoad(void*)
 static void OnMessage(Message* m)
 {
     switch (m->type) {
-    case MSG_DEFERRED: SpecialFloorZero(); ScreenFloorZero(); ClinicSellsAtTen(); break;
+    case MSG_DEFERRED: SpecialFloorZero(); ScreenFloorZero(); ClinicSellsAtTen(); ArmorConditions(); break;
     case MSG_PRELOAD: case MSG_EXIT_TO_MENU: g_inGame = 0; break;
     case MSG_POSTLOAD: g_inGame = m->data != nullptr; break;
     case MSG_NEWGAME: g_inGame = 1; break;

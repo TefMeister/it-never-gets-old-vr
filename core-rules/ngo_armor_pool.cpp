@@ -20,6 +20,9 @@
 //      by zeroing the hit record's wear field, so the piece is not worn twice). Ours is step 4, the value is used
 //      at step 5. It measures the piece before, acts, measures again, and logs all of it.
 //
+// An actor that wears nothing has no pool: creatures and robots get their toughness from their own stats (FO-048,
+// Tefa 2026-12-23: "we beef creature stats up, robots even more").
+//
 // Not through here, so they still take health directly: falls, poison, radiation, chems, scripts.
 // engine-research/2026-12-22-reader/ has the two notes with every address; docs/core-rules.md section 17 the rule.
 #include "ngo_shared.h"
@@ -27,10 +30,7 @@
 // ---- settings table: the rule (the numbers are PROPOSALS until Tefa sets them; "specifics later") ----
 static const float POOL_PER_CONDITION    = 1.0f;   // health damage one point of a worn piece's condition stops
 static const bool  HEAD_HITS_USE_HELMET  = true;   // the game's own pick: a head hit wears the helmet, any other the body armor
-static const float NATURAL_POOL_PER_DT   = 10.0f;  // an actor that wears nothing (creatures, robots): pool per point of its own DT
-static const float NATURAL_POOL_PER_DR   = 2.0f;   //   and per point of its own DR
 static const bool  POOL_SCALED_BY_DIFFICULTY = true;   // the pool takes the damage as the difficulty setting scales it, like health does
-static const int   NATURAL_SLOTS         = 1024;   // actors with a natural pool remembered at once (not saved: a load refills them)
 static const int   LOG_HITS              = 300;    // hits written to the log in full after each load
 
 // ---- settings table: the game (FalloutNV.exe 1.4.0.525) ----
@@ -62,7 +62,7 @@ static const OwnerTable OWNER_TABLES[] = {
     { 0x01086FE4, 0x008D4840, 0x008D4870, "creature" },
     { 0x0108A974, 0x0093AC20, 0x0093ACB0, "player" },
 };
-static const int   OWNER_TABLE_COUNT = sizeof(OWNER_TABLES) / sizeof(OWNER_TABLES[0]);
+static const DWORD CREATURE_TABLE = 0x01086FE4;
 // which hit maths is at work (only looked at, never changed): the game's own bytes at these two spots
 static const DWORD FN_REDUCE_DAMAGE = 0x009B5A30, WEAR_CALL = 0x0089D2FF;
 static const BYTE  REDUCE_DAMAGE_BYTES[] = { 0x55, 0x8B, 0xEC, 0x81, 0xEC, 0xA8, 0x00, 0x00, 0x00 };
@@ -78,8 +78,6 @@ typedef unsigned char (__fastcall* DamageHealth_t)(void* actor, void*, float hea
 
 static bool g_valuesOff, g_poolOn, g_mathsLogged;
 static int  g_hitsLogged;
-struct Natural { DWORD id; float left; };
-static Natural g_natural[NATURAL_SLOTS];
 
 // ---- (a) armor values reduce nothing ----
 static const OwnerTable* TableOf(void* owner)
@@ -88,11 +86,12 @@ static const OwnerTable* TableOf(void* owner)
     for (const OwnerTable& t : OWNER_TABLES) if (t.table == table) return &t;
     return &OWNER_TABLES[1];     // a class of its own we did not patch cannot reach us; a character's functions are the base ones
 }
-static float TrueValue(void* actor, int av)      // what the game itself would say, past our gate
+float TrueValue(void* actor, int av)
 {
     void* owner = (char*)actor + ACTOR_AV_OWNER;
     return ((OwnerFloat_t)TableOf(owner)->floatFn)(owner, nullptr, av);
 }
+bool IsCreature(void* actor) { return *(DWORD*)((char*)actor + ACTOR_AV_OWNER) == CREATURE_TABLE; }
 static int __fastcall OwnerIntGate(void* owner, void*, int av)
 {
     if (av == AV_DAMAGE_RESIST || av == AV_DAMAGE_THRESHOLD) return 0;
@@ -124,23 +123,6 @@ static bool ValuesOff()
 }
 
 // ---- (b) the pool ----
-static Natural* NaturalOf(void* actor)          // an actor that wears nothing: its own DT and DR become a pool, once
-{
-    DWORD id = *(DWORD*)((char*)actor + ACTOR_FORM_ID);
-    int at = (int)(id % NATURAL_SLOTS);
-    for (int i = 0; i < NATURAL_SLOTS; i++) {
-        Natural* n = &g_natural[(at + i) % NATURAL_SLOTS];
-        if (n->id == id) return n;
-        if (!n->id) {
-            n->id = id;
-            n->left = TrueValue(actor, AV_DAMAGE_THRESHOLD) * NATURAL_POOL_PER_DT + TrueValue(actor, AV_DAMAGE_RESIST) * NATURAL_POOL_PER_DR;
-            if (n->left < 0) n->left = 0;
-            return n;
-        }
-    }
-    return nullptr;                              // the table is full: this actor has no pool until the next load
-}
-
 static void LogMathsOnce()      // looked at on the first hit, not at start-up: another add-on may patch after we load
 {
     if (g_mathsLogged) return;
@@ -184,22 +166,18 @@ static unsigned char __fastcall ArmorStep(void* actor, void* hit, float health, 
                 // It did not go down (god mode, or a hit under one point): nothing is stopped.
                 if (after < before) taken = ask;
             } else from = head ? "helmet, broken" : "body armor, broken";
-        } else if (!player && !worn(actor, nullptr, 0) && !worn(actor, nullptr, 1)) {
-            if (Natural* n = NaturalOf(actor)) {
-                from = "its own hide";
-                before = n->left;
-                taken = want < before ? want : before;
-                n->left = after = before - taken;
-            }
         }
         float stopped = taken * POOL_PER_CONDITION / scale;        // back in the units of `health`
         if (stopped > health) stopped = health;
-        out = health - stopped;
+        const char* why = "";
+        float share = DamageShare(actor, hit, &why);               // lever 15: what is left is made smaller for a creature
+        out = (health - stopped) * share;
         *(float*)((char*)hit + HIT_ARMOR_WEAR) = 0;                // the later wear step of this same hit does nothing
         if (g_hitsLogged < LOG_HITS) {
             g_hitsLogged++;
-            Log("lever 13: hit on %s %08X, body part %d: damage %.2f (x %.2f difficulty) -> %s %.1f -> %.1f, health takes %.2f",
-                player ? "the player" : "actor", *(DWORD*)((char*)actor + ACTOR_FORM_ID), part, health, scale, from, before, after, out);
+            Log("lever 13: hit on %s %08X, body part %d: damage %.2f (x %.2f difficulty) -> %s %.1f -> %.1f, health takes %.2f%s%s",
+                player ? "the player" : "actor", *(DWORD*)((char*)actor + ACTOR_FORM_ID), part, health, scale, from, before, after, out,
+                why[0] ? "; lever 15: " : "", why);
         }
     }
     return ((DamageHealth_t)(*(void***)actor)[VT_DAMAGE_HEALTH])(actor, nullptr, out, fatigue, attacker);
@@ -217,7 +195,6 @@ static __declspec(naked) void ArmorStepThunk()
 
 void ArmorPoolReset()
 {
-    memset(g_natural, 0, sizeof(g_natural));
     g_hitsLogged = 0;
 }
 
@@ -237,6 +214,6 @@ void ArmorPoolInstall()
     if (!g_poolOn) { Log("lever 13: OFF, the health call could not be written"); return; }
     g_valuesOff = ValuesOff();
     Log("lever 13: on (a hit eats the worn piece's condition before health: 1 condition point stops %.2f damage, head hits use the helmet: %s, "
-        "an actor wearing nothing has %.0f per DT + %.0f per DR; DR and DT %s)", POOL_PER_CONDITION, HEAD_HITS_USE_HELMET ? "yes" : "no",
-        NATURAL_POOL_PER_DT, NATURAL_POOL_PER_DR, g_valuesOff ? "read 0 for everyone" : "STILL COUNT: part (a) is off");
+        "an actor wearing nothing has no pool; DR and DT %s)", POOL_PER_CONDITION, HEAD_HITS_USE_HELMET ? "yes" : "no",
+        g_valuesOff ? "read 0 for everyone" : "STILL COUNT: part (a) is off");
 }

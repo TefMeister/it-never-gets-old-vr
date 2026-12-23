@@ -10,7 +10,7 @@ Developer PC, Opus, nobody in the headset; every run in the OpenXR Simulator wit
   object), the player as the actor; called from the game's encumbrance check, which was called from TTWVR's own frame
   code (`NVSEPlugin_Load+0xC8818` ...), during the load.
 - The setting behind that hook: Begin Again's `nvse_stewie_tweaks.ini` has `bEncumbranceIncludesGrabbedItems = 1` (the
-  item you carry by hand counts toward your weight). `[inferred]`: TTWVR asked about encumbrance before the grab data
+  item you carry by hand counts toward your weight). `[inferred-static 2026-11-12]`: TTWVR asked about encumbrance before the grab data
   existed.
 - Ready fix, NOT applied (one crash in seventeen; it changes play a little): a bridge settings file
   `NVSE/Plugins/Tweaks/INIs/zzBridgeFixes.ini` with `bEncumbranceIncludesGrabbedItems = 0`, in a bridge MO2 mod on in

@@ -477,8 +477,8 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
-| 20 | Everything that gave Damage Resistance or Damage Threshold does nothing now and needs a new effect: Med-X, Slasher, Battle Brew and the other DR/DT chems and foods, Toughness, the Sub-Dermal Armor implant, Stonewall-type perks, the DT bonus of reinforced armor variants | list to make from the plugins, then a proposal | FO-031 |
-| 21 | The armor numbers: how much one condition point stops, helmets, power armor, the pool of creatures and robots | ANSWERED 2026-12-23 (section 18): own max condition per armor, tough helmets, creatures and robots by stats | FO-046, FO-048 |
+| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | list made (section 19, `tools/core_rules/armor_value_givers.py`); a proposal for the nine is next | FO-031 |
+| 21 | The armor numbers, creatures and robots | BUILT 2026-12-23, switched off; the numbers wait for Tefa's yes (`toughness-proposal.md`) | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -601,7 +601,7 @@ The full account: `modding-notes/2026-12-22f-third-build-desk-start-own-points-a
 - **Not seen yet:** a new character (skills 0, the screen's 0 for F-512), the birth scene, the clinic's dialogue, a
   point placed on the SPECIAL screen in a stat that holds a world point.
 - **The clinic's number of implants:** no limit by Endurance in this list (YUP TTW's greeting has no script);
-  `inbox/2026-12-22-mod-clinic-implant-count.md`. Whether to add one is Tefa's choice.
+  `engine-research/2026-12-22-reader/2026-12-22-reader-clinic-implant-count.md`. Whether to add one is Tefa's choice.
 
 ## 17. Armor is extra health: BUILT 2026-12-23, no game started (`[compile-verified]`, `[inferred-static]`) (FO-031)
 
@@ -637,7 +637,6 @@ later in the same hit does nothing. Step order: 1 hit maths -> 2 TTWVR's HitMe h
 | --- | --- | --- |
 | `POOL_PER_CONDITION` | 1.0 | health damage one condition point stops |
 | `HEAD_HITS_USE_HELMET` | yes | a head hit eats the helmet; no helmet: straight to health |
-| `NATURAL_POOL_PER_DT` / `_PER_DR` | 10 / 2 | an actor wearing nothing (creatures, robots; never the player): a pool from its own DT and DR, remembered until the next load, not saved |
 | `POOL_SCALED_BY_DIFFICULTY` | yes | the pool takes the damage as the difficulty setting scales it, like health |
 
 **Known limits, to see in the game:** a hit of less than one point may not move the piece and then passes to health;
@@ -652,7 +651,8 @@ first hit which hit maths is at work; then for each of the first 300 hits after 
 **The desk test (one start, the test save):** 1 the load line; 2 `player.getav damagethreshold` reads 0 with armor
 on; 3 god mode OFF, let one weak enemy hit the player: the armor's condition falls by the hit, health does not move;
 4 shoot an armored enemy: its line shows the pool, it dies later than before; 5 shoot a creature with DT (a
-radscorpion): "its own hide" counts down; 6 strip the armor: hits go straight to health.
+radscorpion): its line says "nothing worn there" and the whole hit goes to health (the creatures' own pool was taken
+out on 2026-12-23, section 18); 6 strip the armor: hits go straight to health.
 
 ## 18. Tefa's answers on the armor numbers, 2026-12-23 (word for word), and what they change (FO-031, FO-046 to FO-049)
 
@@ -665,10 +665,53 @@ radscorpion): "its own hide" counts down; 6 strip the armor: hits go straight to
 
 | What Tefa decided | What it means for the build | State | ID |
 | --- | --- | --- | --- |
-| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | to build (the list of armors first, numbers proposed to Tefa) | FO-046 |
-| Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | to build with the table | FO-046 |
+| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | BUILT 2026-12-23, switched off until Tefa's yes to the numbers (section 19) | FO-046 |
+| Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | built with it, section 19 | FO-046 |
 | Enemies have body and head armor tracked apart | already so as built: the two worn pieces are the game's own two items, each with its own condition, so a headshot leaves the body armor's condition alone and it is looted as it was | built, to see in the game | FO-031 |
 | No armor unequips when broken; it just protects nothing | already so as built (the game takes only a broken WEAPON out of the hands) | built, to see in the game | FO-031 |
 | Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. Whether the kit is used up, and what merchants' repair does: to ask | to design, then build | FO-047 |
-| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the built "pool from a creature's own DT and DR" (section 17, `NATURAL_POOL_PER_DT` / `_PER_DR`) is NOT the way: it comes out (both numbers to 0) before the first desk start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | to build | FO-048 |
+| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT 2026-12-23, switched off until Tefa's yes (section 19) | FO-048 |
 | Power armor is treated like other armor, but can only be fixed with power armor | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
+
+## 19. Armor conditions, creatures and robots: BUILT 2026-12-23, SWITCHED OFF, no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048)
+
+The numbers for Tefa, in plain words: `toughness-proposal.md`; every armor and creature: `toughness-proposal-lists.md`.
+Code: `core-rules/ngo_toughness.cpp`. Both rules do nothing until `ARMOR_CONDITION_ON` / `CREATURES_ON` are turned on.
+
+**Changed against section 18's plan:** done in memory by the add-on, not by records in our plugin. Copying about 600
+armors and hundreds of creatures into our plugin would freeze them as they are today and undo every later fix of
+TTW or YUP; worked out in the game, the rule follows any update and any new mod by itself.
+
+**Rule 14, armor conditions.** Once, after the data is loaded: every armor record is walked and its max condition is
+written from its own DT and DR (the sums are in the proposal). Step order: records loaded -> OURS -> items are made ->
+rule 13 takes hits off the condition. Offsets read out of the program `[measured 2026-12-23]`: the list of all records at
+0x011C54C0 (+4 number of chains, +8 the chains; a link is next, id, record: 0x00853130), record type at +4 (armor =
+0x18), condition part +0x68 (its value +0x6C: 0x004872E0), slots +0x74, power armor bit 0x20 at +0x78 (0x00480D10),
+DR x 100 at +0x178, DT at +0x17C (0x004BE180).
+Left alone: Pip-Boys, glasses and the like, and pieces with condition 0 (quest armor that is meant to be broken).
+
+**Rule 15, creatures and robots.** In rule 13's own step, after the armor and before health is taken, what is left of
+a hit on a creature is made smaller. It is not a bigger health number, so health bars, scripts and saves see
+what they always saw. A robot is creature kind 6 (base record +0x12C, 0x0059F3A0); an energy weapon is a weapon whose
+skill (+0x15C, 0x008D85E0) is 34; the weapon is read from the hit record (+0x30), which explosions fill in too
+(0x009B5770). A creature's own DT is read past rule 13's "reads 0" and makes it tougher instead.
+Not covered: damage that comes without a hit (fire that keeps burning, poison, radiation, scripts, falls), and limbs.
+
+**Found on the way** `[measured 2026-12-23]`: eleven armors and helmets have a condition of 99,915 to 100,000,000 (the
+Anchorage simulation's, Raul's jumpsuit). With rule 13 on and rule 14 off, whoever wears one is as good as
+unkillable: the player in the simulation, Raul always, and the player for good with the Winterized Combat Armor.
+**So rule 13 should not go to the play profile without rule 14.**
+
+**Until rule 15 is on, creatures are SOFTER than in the shipped game** (their DT reads 0 and their pool is out): expected
+on the first desk start, not a fault.
+
+**What still gives protection:** 14 perks act on the threshold through a perk step of their own (entry point 0x38) and
+keep working: Toughness, Stonewall, Sub-Dermal Armor, Atomic! (half of it), Big Brained, Brainless, Bonds of Steel,
+Camarader-E, Fight the Power!, Hit the Deck, In Shining Armor, Marked, Reinforced Spine, Spineless; Kamikaze takes some
+away `[inferred-static]`. The full list: `python tools/core_rules/armor_value_givers.py`.
+
+**After Tefa's yes:** put his numbers in the settings table, both switches to `true`, `core-rules/build.bat`,
+`core-rules/test/build_test.bat`, `python tools/core_rules/toughness_table.py test` (must say "different: 0"), then
+`... page`, install. In the game: the load line `lever 14: 664 armors read, 604 got a new max condition, 11 of them were
+unbreakable` (fewer than 500 read = the list of records was not walked right); at a hit on a creature the line ends
+in `lever 15: creature` / `robot, normal weapon` / `robot, energy weapon`.

@@ -17,19 +17,19 @@ addresses in that build. For: the modding lane.
   - The handler is reached only through an incremental-link jump stub (0x10002C8E). No static caller was found, so
     it is called through a pointer set up at run time.
   - That it runs from the per-frame code, i.e. roughly every 15 frames (about 0.2 s at 72-90 Hz), is
-    `[inferred]`.
+    `[inferred-static 2026-11-13]`.
 
 ## 2. After reading: the file is DELETED `[measured]`
 
 The file is opened `"rb"` and up to **2,047 bytes** are read. It is closed, then removed with `DeleteFileA`
 **before** any command runs. Write the whole file in one go (write to a temporary name, then rename it to
-`NVVR-cmd.txt`), or the watcher may catch it half-written `[inferred]`.
+`NVVR-cmd.txt`), or the watcher may catch it half-written `[inferred-static 2026-11-13]`.
 
 ## 3. Syntax `[measured]` (parser in 0x1022DAC0..0x1022EA9C)
 
 - **One command per line.** Lines are split on CR/LF; leading spaces are skipped. Most verbs are matched as a
   **prefix** (`strncmp`), some as **exact** (`strcmp`); both are marked below.
-- What each command does is `[inferred]` from names and log strings unless stated.
+- What each command does is `[inferred-static 2026-11-13]` from names and log strings unless stated.
 
 | line | match | what it does |
 | --- | --- | --- |
@@ -51,11 +51,11 @@ The file is opened `"rb"` and up to **2,047 bytes** are read. It is closed, then
 **Where the BMPs go** `[measured]`: the writer (0x10565980) builds its path from the same log path at 0x10D774A8.
 They land beside `TTWVR.log` in `~/Documents/My Games/FalloutNV/`.
 
-Which picture "front" and "back" are is `[inferred]`. The write happens inside the Direct3D 9 device-call path,
+Which picture "front" and "back" are is `[inferred-static 2026-11-13]`. The write happens inside the Direct3D 9 device-call path,
 around a device call, so it is probably the game's own frame buffer at two points, not a stereo eye. One test run
 answers it.
 
-## 4. Is it gated? `[measured]` / `[inferred]`
+## 4. Is it gated? `[measured]` / `[inferred-static 2026-11-13]`
 
 - **No setting is tested inside the handler.** The only gates are the 1-in-15 counter and the file watcher
   `[measured]`. Whether its caller tests a setting is not known (caller not found statically).
@@ -65,9 +65,9 @@ answers it.
   - **[Debug]** `bProfiler`, `iProfilerWindows`, `fProfilerStartS`, `bHitchProfiler`, `iStereoCheckFrames`,
     `iRenderWidth`, `iLogFirstFrames`, `bLogWeaponTree`, `bLogPerf`, `bLogShots`, `bLogRenderPasses`,
     `bTestHeldPassWithoutVR`, `sDebugLoadSave`.
-- None of them is named like a command-file switch. That they come from `TTWVR.ini` is `[inferred]` (the log says
+- None of them is named like a command-file switch. That they come from `TTWVR.ini` is `[inferred-static 2026-11-13]` (the log says
   "Settings: built in + the VR menu's choices in ...TTWVR.ini").
-- So the command file is most likely **always on** `[inferred]`.
+- So the command file is most likely **always on** `[inferred-static 2026-11-13]`.
 
 **Cheapest proof:** one simulator run with a file containing `console tm` plus `dumpback`. Then check:
 - the file vanishes within about a second;

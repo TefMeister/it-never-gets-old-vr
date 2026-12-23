@@ -50,7 +50,7 @@ While a box is up the eye pictures smear and stay smeared, even with the head st
 box puts the game in menu mode and the picture stops keeping up with the head `[hypothesis]`.
 
 Options for Tefa (not done): (a) 360 Movement off in the VR profiles: it is a third-person movement mod
-`[inferred]`; (b) NVCS's third-person skeleton above TTWVR's: risks whatever TTWVR's body needs `[hypothesis]`;
+`[inferred-static 2026-11-13]`; (b) NVCS's third-person skeleton above TTWVR's: risks whatever TTWVR's body needs `[hypothesis]`;
 (c) a bridge skeleton: TTWVR's plus NVCS's extra nodes, our own MO2 mod. Read first what TTWVR's skeleton adds.
 
 ## 4. The horizon, first try (rung 8c, simulator only)

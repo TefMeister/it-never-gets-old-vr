@@ -58,7 +58,7 @@ like a freeze; without it, it is the crash dump of the earlier runs. Our two add
 `[measured, n=1]`. The game had to be force-closed twice (nothing saved, no save file touched). KUPOkinz's to fix;
 ours to report when Tefa wants.
 
-## 4. The clinic's implant count (the session's reader, `inbox/2026-12-22-mod-clinic-implant-count.md`)
+## 4. The clinic's implant count (the session's reader, `engine-research/2026-12-22-reader/2026-12-22-reader-clinic-implant-count.md`)
 
 In this list the clinic has NO limit by Endurance: the only script that sets `bImplantLimitReached` sits in
 FalloutNV.esm's greeting 0014B057, and YUP TTW's winning version of that line has no script `[measured from the
