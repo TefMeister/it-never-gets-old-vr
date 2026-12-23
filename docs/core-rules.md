@@ -833,3 +833,29 @@ Asked were eleven numbered questions (10 to 20), with "'Yes to all' means my adv
 
 **The skill sum is closed with this:** 983 from the world + 294 from 49 level-ups + 23 from Educated = **1,300 exactly**. It moves again only
 if bobbleheads become perks (FO-039). Nothing of this section is built.
+
+## 24. The four batches of 2026-12-23 afternoon: traits, Educated and waiting picks, the starter kit, the chems (no game started)
+
+What the game does today in each of these places: `modding-notes/2026-12-23e-traits-educated-kit-chems-what-the-game-does.md`. Everything
+here is `[compile-verified]` or `[inferred-static]` until its look in the game.
+
+### Batch 1: the traits, two perks and the packs (plugin only; FO-029, FO-035, FO-038, FO-040)
+
+- **The eight traits** do what the table in `traits-and-kit-proposal.md` part 1 says, with new texts and without anything asked first (Four Eyes
+  wanted Perception 2 or more). Built from steps other perks of this list use (`tools/core_rules/traits.py`); Hoarder's +25 is an ability of our own.
+- **Logan's Loophole and Tag! are off the list**, the trait screen included: it leaves out what cannot be taken, like the perk list.
+- **"Any type of glasses" means 38 things** (our own list `NGOGlassesList`): everything that asked for Four Eyes until now, goggled helmets
+  too (Legion, NCR, raider), and the two night vision goggles.
+- **The glasses gave Perception to whoever has Four Eyes** (+2, Lucky Shades +3). That is gone: nine effects, one number each. The one hat that
+  gave +1 to everybody else now gives it to everybody.
+- **The four bonus packs' menu no longer starts with the game.** A save where it already runs keeps it: seen only from a new game.
+- **Educated** has its new text; what it does is batch 2.
+- One side effect, small: the perk Here and Now ("a level at once") hands out the missing experience, so an Early Bird who takes it at
+  night comes out a tenth short, and one who takes it in the morning a little over.
+
+Checked: `check_plugin.py` reads all 46 records back and `check_traits.py` puts each trait's steps into words and compares them with the decided
+table, written down there a second time. `mutate_plugin.py` plants thirteen mistakes, one byte each: all caught.
+`count_books.py`: still 32 of every book.
+
+**In the game** (new character): the trait screen has 15 traits, no Logan's Loophole; each of the eight shows its new text; `player.hasperk`
+for one of them and the Pip-Boy's effects show no SPECIAL change; after Vault 101 no pack menu comes.

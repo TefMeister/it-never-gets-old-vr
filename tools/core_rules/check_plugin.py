@@ -5,12 +5,14 @@
 #
 #   python check_plugin.py <path to the .esp>          exit 0 = every check passed
 import struct, sys
+import check_traits
 import esm
 
 # record -> what may differ: (kind of field, ids or bytes before, after); '+' = one more field, '-' = one field less. [] = an exact copy
 PERK = [('DATA', None, None)]
 CHANGES = {
-    'IntenseTraining': PERK, 'DLC03NoWeakness': PERK, 'DLC03AlmostPerfect': PERK,
+    'IntenseTraining': PERK, 'DLC03NoWeakness': PERK, 'DLC03AlmostPerfect': PERK, 'Tag': PERK, 'NVDLC03TraitLogansLoophole': PERK,
+    'TTWPreorderMenuQuest': [('DATA', None, None)],
     'ScavengerBarnFootlocker': [('CNTO', 'BookSkillSneak', 'BookSkillSurvival')],
     'NukaColaPlant01FilingCabinet': [('CNTO', 'BookSkillSneak', 'BookSkillSpeech')],
     'MailboxDestroyedGuns': [('CNTO', '+', 'BookSkillBarter')], 'FFWaste04DriversFootlocker': [('CNTO', '+', 'BookSkillBarter')],
@@ -22,7 +24,8 @@ CHANGES = {
     'falloutnv.esm:0E42C4': [('SCTX', None, None), ('SCRO', 'BookSkillScience', 'MagazineNVScience')],
     'Tenpenny03Player': [], 'Tenpenny02Attack': [], 'Tenpenny03Attack': [], 'VMS03IgnacioDivertedPower': [],
 }
-ID_AT = {b'CNTO': 0, b'NAME': 0, b'SCRO': 0, b'LVLO': 4}          # where the item's id sits in a field
+CHANGES.update({name: [('DESC', None, None)] for name in check_traits.TEXT_ONLY})
+ID_AT = {b'EFID': 0, b'SCRI': 0, b'CNTO': 0, b'NAME': 0, b'SCRO': 0, b'LVLO': 4}          # where the item's id sits in a field
 # kind of group -> what its label must name: 6 and 9 the room, 7 the topic, 2 and 3 the last two decimal digits of the room's id
 ok = True
 
@@ -78,6 +81,16 @@ def winner(k):
     return next((r for r in rows if esm.files[r[0]][1] not in esm.OURS), None)
 
 
+def our_own(b, end):
+    """the records that are new with us: raw id -> name"""
+    out = {}
+    for what, i, chain in walk(b, 24 + end, len(b), []):
+        t, size, flags, formid = struct.unpack_from('<4sIII', b, i)
+        if what == 'record' and formid >> 24 >= len(masters):
+            out[formid] = esm.zstr(esm.first(fields(b[i + 24: i + 24 + size]), b'EDID'))
+    return out
+
+
 b = open(sys.argv[1], 'rb').read()
 typ, size, flags, formid = struct.unpack_from('<4sIII', b, 0)
 assert typ == b'TES4', 'no TES4 header'
@@ -88,6 +101,9 @@ print('header: version %.2f, %d records and groups, next new id %X, %d masters' 
 if [m for m in masters if m not in {n for p, n in esm.files.values()}]:
     fail('a master is not in the load order')
 
+mine = our_own(b, size)
+if len(set(mine.values())) != len(mine) or any(not 0x800 <= r & 0xFFFFFF < next_id for r in mine):
+    fail('our own records: a name twice, or an id outside what the header says')
 seen, done, last = 0, set(), None
 settings = {}
 for k, (fid, t, edid, full, off) in esm.winners(('GMST',)).items():
@@ -117,15 +133,27 @@ for what, i, chain in walk(b, 24 + size, len(b), []):
         if not good:
             fail('%s does not match a setting of the masters' % edid)
         continue
+    if k[0] == '(ours)':
+        print('  %s %-32s %s (new)' % (typ.decode(), edid, check_traits.new(typ, edid, fs, masters, fail)))
+        done.add(edid)
+        continue
     row = winner(k)
     if not row or row[1] != typ.decode():
         fail('%s %s:%06X stands in for nothing' % ((typ.decode(),) + k)); continue
     name = edid if edid in CHANGES else '%s:%06X' % k
-    if name not in CHANGES:
+    if name not in CHANGES and edid not in check_traits.TRAITS and edid not in check_traits.GLASSES:
         fail('%s is not a record we meant to change' % (edid or name)); continue
     _, mflags, _, msubs = esm.record(row[0], row[3])
     if (mflags ^ flags) & ~0x40000:
         fail('%s: the record\'s flags changed' % name)
+    if edid in check_traits.TRAITS:
+        print('  PERK %-32s %s' % (edid, check_traits.trait(edid, fs, msubs, masters, mine, fail)))
+        done.add(edid)
+        continue
+    if edid in check_traits.GLASSES:
+        check_traits.glasses(edid, fs, msubs, fail)
+        CHANGES[edid] = [('CTDA', None, None) for (t, d), (t2, d2) in zip(fs, msubs) if t == b'CTDA' and d != d2]
+        name = edid
     theirs, ours = [plain(t, d, esm.masters_of[row[0]]) for t, d in msubs], [plain(t, d, masters) for t, d in fs]
     diffs, x = [], 0
     grow = len(ours) - len(theirs)
@@ -149,12 +177,19 @@ for what, i, chain in walk(b, 24 + size, len(b), []):
         fail('%s names something no file has' % name)
     done.add(name)
     print('  %s %-32s %s' % (typ.decode(), name, '; '.join('%s: %s -> %s' % d if d[1] else d[0] + ' changed' for d in diffs) or 'an exact copy'))
-    if typ == b'PERK':
+    if name in check_traits.TEXT_ONLY:
+        check_traits.text(name, fs, check_traits.TEXT_ONLY[name], fail)
+    elif name == 'TTWPreorderMenuQuest':
+        a, o = esm.first(msubs, b'DATA'), esm.first(fs, b'DATA')
+        if a[0] ^ o[0] != 1 or o[0] & 1 or a[1:] != o[1:]:
+            fail('the bonus packs\' menu still starts with the game')
+    elif typ == b'PERK':
         a, o = esm.first(msubs, b'DATA'), esm.first(fs, b'DATA')
         if bytes(a[:3]) + b'\0' + bytes(a[4:]) != o:
             fail('%s: something other than "can be taken" changed' % name)
-if set(CHANGES) - done:
-    fail('missing: %s' % sorted(set(CHANGES) - done))
+meant = set(CHANGES) | set(check_traits.TRAITS) | check_traits.GLASSES | check_traits.NEW
+if meant - done:
+    fail('missing: %s' % sorted(meant - done))
 if seen != count:
     fail('the header says %d, counted %d' % (count, seen))
 print('RESULT: %s' % ('every check passed' if ok else 'FAILED'))

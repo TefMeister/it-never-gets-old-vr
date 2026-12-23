@@ -11,7 +11,7 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 
 | Piece | What it does | Source here | State |
 | --- | --- | --- | --- |
-| `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, three perks off the list; 32 books for every skill (FO-030) | `tools/core_rules/build_plugin.py`, `books_even.py` | seen working on the desk; the books built 2026-12-23, never started |
+| `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, five perks off the list; 32 books for every skill (FO-030); eight traits changed, the bonus packs' menu gone (FO-029, FO-035) | `tools/core_rules/build_plugin.py`, `books_even.py`, `traits.py` | seen working on the desk; the books and the traits built 2026-12-23, never started |
 | `ngo_core_rules.dll`, rules 1 to 12 | start at 0, points per level-up, no tags, ceilings, world points, the two screens, the clinic | `core-rules/ngo_core_rules.cpp` | seen working on the desk; a new character still to be played through |
 | rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | installed in the test profile, never started |
 | rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | switched on 2026-12-23 with the agreed numbers (`toughness-proposal.md`), installed in the test profile, never started |

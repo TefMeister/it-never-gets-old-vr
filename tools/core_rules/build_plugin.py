@@ -5,7 +5,9 @@
 #   - a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
 #   - the same number of skill books for every skill, 32 (books_even.py; 16 records);
 #   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
-#   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it).
+#   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it);
+#   - eight traits that moved SPECIAL or skill points do something else, Educated's new text, Logan's Loophole and Tag! off the
+#     list, the glasses, the bonus packs' menu off (traits.py; 23 records).
 # NOT here any more (2026-12-22, F-513): "skills start at 0, SPECIAL hands out no skill points, no tag bonus". The 14
 # skill bases, the two multipliers and the tag bonus are the sum EVERY non-player character is made from: with them at
 # 0 a Raider read Guns 0 instead of 34. The add-on does it for the player alone now (its lever 8). Never put them back.
@@ -18,10 +20,11 @@
 import os, struct, sys
 import books_even
 import esm
+import traits
 
 NAME = 'It Never Gets Old - Core Rules.esp'
 AUTHOR = b'It Never Gets Old\0'
-DESC = (b'Core rules: level cap 50, a skill book teaches 1, 32 books for every skill, three perks off the list. '
+DESC = (b'Core rules: level cap 50, a skill book teaches 1, 32 books for every skill, eight traits changed, five perks off the list. '
         b'Everything else is the add-on ngo_core_rules.dll, which this needs.\0')
 HEDR_VERSION = 1.34
 FIRST_NEW_ID = 0x800
@@ -61,6 +64,11 @@ def main():
         return (masters_lower.index(key[0]) << 24) | key[1]
 
     next_id, gmst, report = FIRST_NEW_ID, [], []
+    def new_id():
+        nonlocal next_id
+        next_id += 1
+        return (ours << 24) | (next_id - 1)
+
     known = {}
     for key, (fid, typ, edid, full, off) in esm.winners(('GMST',)).items():
         known.setdefault(edid, []).append(key)
@@ -71,7 +79,7 @@ def main():
             keys = [None]
         for k in keys:
             if k is None:
-                fid_raw = (ours << 24) | next_id; next_id += 1
+                fid_raw = new_id()
                 where = 'new'
             else:
                 fid_raw = raw(k); where = 'override of ' + k[0]
@@ -109,18 +117,25 @@ def main():
         sys.exit('a perk is missing from the masters, nothing written')
 
     books, book_records, book_groups, book_report = books_even.make(masters_lower)
-    count = len(gmst) + len(perks) + 2 + book_records + book_groups      # every record + every group
+    more, more_report = traits.make(masters_lower, new_id)
+    more[b'PERK'] = perks + more[b'PERK']
+    more[b'GMST'] = gmst
+    plain = sum(len(v) for v in more.values())
+    count = plain + len(more) + book_records + book_groups                # every record + every group
     head = sub(b'HEDR', struct.pack('<fiI', HEDR_VERSION, count, next_id)) + sub(b'CNAM', AUTHOR) + sub(b'SNAM', DESC)
     for m in masters_lower:
         head += sub(b'MAST', proper[m].encode() + b'\0') + sub(b'DATA', b'\0' * 8)
-    blob = rec(b'TES4', 0, head) + grup(b'GMST', gmst) + b''.join(books[t] for t in (b'CONT', b'NPC_', b'LVLI', b'CELL', b'DIAL')) + grup(b'PERK', perks)
+    order = (b'GMST', b'ENCH', b'SPEL', b'CONT', b'NPC_', b'LVLI', b'CELL', b'DIAL', b'QUST', b'FLST', b'PERK')        # the order the game's own files use
+    if set(order) != set(books) | set(more):
+        sys.exit('a group of records has no place in the file, nothing written')
+    blob = rec(b'TES4', 0, head) + b''.join(books[t] if t in books else grup(t, more[t]) for t in order)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, NAME)
     with open(path, 'wb') as f:
         f.write(blob)
-    print('\n'.join(report + book_report))
+    print('\n'.join(report + book_report + more_report))
     print('masters: ' + ', '.join(proper[m] for m in masters_lower))
-    print('written: %s (%d bytes, %d records)' % (NAME, len(blob), len(gmst) + len(perks) + book_records))
+    print('written: %s (%d bytes, %d records)' % (NAME, len(blob), plain + book_records))
 
 
 main()

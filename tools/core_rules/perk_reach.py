@@ -37,7 +37,7 @@ SPECIAL = ['Strength', 'Perception', 'Endurance', 'Charisma', 'Intelligence', 'A
 GOVERNS = {'Melee Weapons': 'Strength', 'Energy Weapons': 'Perception', 'Explosives': 'Perception', 'Lockpick': 'Perception',
            'Survival': 'Endurance', 'Unarmed': 'Endurance', 'Barter': 'Charisma', 'Speech': 'Charisma',
            'Medicine': 'Intelligence', 'Repair': 'Intelligence', 'Science': 'Intelligence', 'Guns': 'Agility', 'Sneak': 'Agility'}
-OFF_THE_LIST = {'IntenseTraining', 'DLC03NoWeakness', 'DLC03AlmostPerfect'}      # our plugin makes these not takeable
+OFF_THE_LIST = {'IntenseTraining', 'DLC03NoWeakness', 'DLC03AlmostPerfect', 'Tag', 'NVDLC03TraitLogansLoophole'}      # our plugin makes these not takeable
 START_POINTS, SKILL_POINTS, LEVEL_CAP, STAT_MAX, SKILL_MAX = 3, 6, 50, 10, 100
 
 Perk = collections.namedtuple('Perk', 'key id name trait level ranks playable needs does text plugin')
