@@ -10,14 +10,14 @@ A file whose code has not changed since the commit named here is skipped next ti
 | --- | --- | --- | --- | --- | --- |
 | The core rules (points, levels, armor, chems, traits, kit) | `core-rules/`, `tools/core_rules/` | 1,460 add-on, 360 its tests, 2,950 plugin builder and checkers | **read 2026-12-23**, except some checkers (below) | `f2e6176` | DC-001 to DC-009 |
 | Hands and body link (EVP) | `evp/ngo_evp.cpp` | 200 | not read | | |
-| Slower days, and the small setting mods | `bridge-mods/` | 90 | not read | | |
+| Slower days | `bridge-mods/Bridge - slower days/` | 60 | not read, and not in today's list: only if it ever comes back | | |
 | Menu and words | `menu-right/`, `tools/menu_*`, `tools/game_font.py`, `tools/console_type.py` | 1,300 | not read (the menu mod is not in the list any more: read last) | | |
 | The desk picture (our tool, never part of the list) | `desk-shim/` | 550 | not read | | |
 | Desk starts, saves and installing | `tools/rung_*`, `ladder*`, `save_*`, `ingo_*`, `ttw_vr_*`, `mo2_style*`, `list_rename`, `install_guide_check`, `collect_run` | 2,900 | not read | | |
 | Water, sky and picture tools | `tools/water_*`, `sky_*`, `dither_pso`, `picture_mood`, `clip_flickers` | 1,500 | not read | | |
 
-**Next:** hands and body link together with slower days (about 290 lines, one run); both run while Tefa plays. Then desk starts,
-saves and installing: that area touches saves.
+**Next:** hands and body link (in the test profile only) together with the core rules' checkers named below as not read, one run. Then
+desk starts, saves and installing: that area touches saves.
 
 ## The machine's pass, 2026-12-23 (at `f2e6176`)
 
