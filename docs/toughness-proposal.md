@@ -1,7 +1,8 @@
 # How tough should armor, creatures and robots be? The proposal (FO-046, FO-048)
 
-Written 2026-12-23, no game started. The rules are built into the core-rules add-on and **switched off** until Tefa has
-said yes to the numbers. Every armor and creature by name: `toughness-proposal-lists.md`.
+**AGREED 2026-12-23: Tefa said yes to every number here, to turrets counting as robots, and to plasma grenades counting as
+energy weapons.** Written the same day, no game started. The rules are built into the core-rules add-on and still **switched
+off**: the plasma grenades are built first, then both go on. Every armor and creature by name: `toughness-proposal-lists.md`.
 
 One point of an armor's condition stops one point of damage (rule 13), so the numbers below are simply "how much
 damage it takes before it is gone".
@@ -48,9 +49,10 @@ as shipped, with its Damage Threshold.
 
 - Creatures: 1.5 times as hard to kill, plus a bit more for the ones that had a hide of their own (deathclaw 2.25 times).
 - Robots: ten times as hard again with anything that is not an energy weapon. Turrets are robots in the game's own list,
-  so they follow the same rule unless Tefa wants them apart.
+  so they follow the same rule (agreed).
 - "Energy weapon" = the weapon uses the Energy Weapons skill (204 weapons). Plasma and pulse grenades use the
-  Explosives skill, so they count as normal weapons in this first version. The pulse grenade's special harm to robots is an effect of its
+  Explosives skill, so this first version takes them for normal weapons; plasma grenades are to count as energy (agreed, to
+  build). The pulse grenade's special harm to robots is an effect of its
   own and should keep working `[inferred-static]`.
 - Shooting a robot's legs or antenna still cripples it as before: only its health is protected.
 - Robot companions such as ED-E get the same protection. Rex counts as an animal in the game's own list.

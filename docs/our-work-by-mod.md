@@ -14,7 +14,7 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 | `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, three perks off the list | `tools/core_rules/build_plugin.py` | seen working on the desk |
 | `ngo_core_rules.dll`, rules 1 to 12 | start at 0, points per level-up, no tags, ceilings, world points, the two screens, the clinic | `core-rules/ngo_core_rules.cpp` | seen working on the desk; a new character still to be played through |
 | rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | installed in the test profile, never started |
-| rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | built, switched off, waits for Tefa's numbers (`toughness-proposal.md`) |
+| rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | built, numbers agreed 2026-12-23 (`toughness-proposal.md`), still switched off |
 | to come | field repair kit (FO-047, FO-049), same number of books per skill (FO-030), starter kit (FO-035), traits, Educated (FO-040), Tag! (FO-038), chems that gave protection (FO-031), simple crafting (FO-032) | | |
 
 Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.

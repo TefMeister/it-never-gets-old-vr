@@ -478,7 +478,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
 | 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | list made (section 19, `tools/core_rules/armor_value_givers.py`); a proposal for the nine is next | FO-031 |
-| 21 | The armor numbers, creatures and robots | BUILT 2026-12-23, switched off; the numbers wait for Tefa's yes (`toughness-proposal.md`) | FO-046, FO-048 |
+| 21 | The armor numbers, creatures and robots | BUILT 2026-12-23, numbers AGREED the same day (`toughness-proposal.md`), still switched off | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -665,12 +665,12 @@ out on 2026-12-23, section 18); 6 strip the armor: hits go straight to health.
 
 | What Tefa decided | What it means for the build | State | ID |
 | --- | --- | --- | --- |
-| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | BUILT 2026-12-23, switched off until Tefa's yes to the numbers (section 19) | FO-046 |
+| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | BUILT 2026-12-23, numbers agreed, still switched off (section 19) | FO-046 |
 | Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | built with it, section 19 | FO-046 |
 | Enemies have body and head armor tracked apart | already so as built: the two worn pieces are the game's own two items, each with its own condition, so a headshot leaves the body armor's condition alone and it is looted as it was | built, to see in the game | FO-031 |
 | No armor unequips when broken; it just protects nothing | already so as built (the game takes only a broken WEAPON out of the hands) | built, to see in the game | FO-031 |
-| Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. Whether the kit is used up, and what merchants' repair does: to ask | to design, then build | FO-047 |
-| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT 2026-12-23, switched off until Tefa's yes (section 19) | FO-048 |
+| Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. DECIDED 2026-12-23: the kit is used up each time, and merchants still repair armor for caps | to design, then build | FO-047 |
+| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT 2026-12-23, numbers agreed, still switched off (section 19) | FO-048 |
 | Power armor is treated like other armor, but can only be fixed with power armor | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
 
 ## 19. Armor conditions, creatures and robots: BUILT 2026-12-23, SWITCHED OFF, no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048)
@@ -710,7 +710,8 @@ keep working: Toughness, Stonewall, Sub-Dermal Armor, Atomic! (half of it), Big 
 Camarader-E, Fight the Power!, Hit the Deck, In Shining Armor, Marked, Reinforced Spine, Spineless; Kamikaze takes some
 away `[inferred-static]`. The full list: `python tools/core_rules/armor_value_givers.py`.
 
-**After Tefa's yes:** put his numbers in the settings table, both switches to `true`, `core-rules/build.bat`,
+**Switching on** (Tefa said yes to all the numbers on 2026-12-23, so the settings table stays as it is): first make plasma grenades
+count as energy weapons against robots (agreed the same day; they use the Explosives skill, 35), with their cases in the test; then both switches to `true`, `core-rules/build.bat`,
 `core-rules/test/build_test.bat`, `python tools/core_rules/toughness_table.py test` (must say "different: 0"), then
 `... page`, install. In the game: the load line `lever 14: 664 armors read, 604 got a new max condition, 11 of them were
 unbreakable` (fewer than 500 read = the list of records was not walked right); at a hit on a creature the line ends
