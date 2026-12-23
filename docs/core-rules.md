@@ -463,7 +463,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | Tefa: "we'll change it"; what: open | FO-040 |
 | 2 | Bobbleheads: a perk that cannot be got any other way, instead of points; 20 perks to think up | needs thinking with Tefa; which bobbleheads: to confirm | FO-039 |
 | 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
-| 4 | The same number of books for every skill: pick the number, place or remove copies with our plugin, fix the four Honest Hearts crates | decided, not built | FO-030 |
+| 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20) | FO-030 |
 | 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect | proposal to Tefa first | FO-029 |
 | 6 | The starter kit, one for everyone: its contents | proposal to Tefa first | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
@@ -477,8 +477,8 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
-| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | list made (section 19, `tools/core_rules/armor_value_givers.py`); a proposal for the nine is next | FO-031 |
-| 21 | The armor numbers, creatures and robots | BUILT 2026-12-23, numbers AGREED the same day (`toughness-proposal.md`), still switched off | FO-046, FO-048 |
+| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | PROPOSAL WRITTEN 2026-12-23: `chems-proposal.md`; Tefa decides | FO-031 |
+| 21 | The armor numbers, creatures and robots | BUILT, numbers agreed (`toughness-proposal.md`) and SWITCHED ON 2026-12-23, installed in the test profile, never started | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -665,18 +665,18 @@ out on 2026-12-23, section 18); 6 strip the armor: hits go straight to health.
 
 | What Tefa decided | What it means for the build | State | ID |
 | --- | --- | --- | --- |
-| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | BUILT 2026-12-23, numbers agreed, still switched off (section 19) | FO-046 |
+| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | BUILT and SWITCHED ON 2026-12-23, never started (sections 19, 20) | FO-046 |
 | Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | built with it, section 19 | FO-046 |
 | Enemies have body and head armor tracked apart | already so as built: the two worn pieces are the game's own two items, each with its own condition, so a headshot leaves the body armor's condition alone and it is looted as it was | built, to see in the game | FO-031 |
 | No armor unequips when broken; it just protects nothing | already so as built (the game takes only a broken WEAPON out of the hands) | built, to see in the game | FO-031 |
 | Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. DECIDED 2026-12-23: the kit is used up each time, and merchants still repair armor for caps | to design, then build | FO-047 |
-| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT 2026-12-23, numbers agreed, still switched off (section 19) | FO-048 |
+| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the "pool from a creature's own DT and DR" of the first build is NOT the way: taken out on 2026-12-23, before any start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | BUILT and SWITCHED ON 2026-12-23, never started (sections 19, 20) | FO-048 |
 | Power armor is treated like other armor, but can only be fixed with power armor | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
 
-## 19. Armor conditions, creatures and robots: BUILT 2026-12-23, SWITCHED OFF, no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048)
+## 19. Armor conditions, creatures and robots: BUILT 2026-12-23, SWITCHED ON the same day (section 20), no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048)
 
 The numbers for Tefa, in plain words: `toughness-proposal.md`; every armor and creature: `toughness-proposal-lists.md`.
-Code: `core-rules/ngo_toughness.cpp`. Both rules do nothing until `ARMOR_CONDITION_ON` / `CREATURES_ON` are turned on.
+Code: `core-rules/ngo_toughness.cpp`. Both rules hang on `ARMOR_CONDITION_ON` / `CREATURES_ON`, on since section 20.
 
 **Changed against section 18's plan:** done in memory by the add-on, not by records in our plugin. Copying about 600
 armors and hundreds of creatures into our plugin would freeze them as they are today and undo every later fix of
@@ -693,7 +693,7 @@ Left alone: Pip-Boys, glasses and the like, and pieces with condition 0 (quest a
 **Rule 15, creatures and robots.** In rule 13's own step, after the armor and before health is taken, what is left of
 a hit on a creature is made smaller. It is not a bigger health number, so health bars, scripts and saves see
 what they always saw. A robot is creature kind 6 (base record +0x12C, 0x0059F3A0); an energy weapon is a weapon whose
-skill (+0x15C, 0x008D85E0) is 34; the weapon is read from the hit record (+0x30), which explosions fill in too
+skill (+0x15C, 0x008D85E0) is 34, or an explosive whose damage is energy (section 20); the weapon is read from the hit record (+0x30), which explosions fill in too
 (0x009B5770). A creature's own DT is read past rule 13's "reads 0" and makes it tougher instead.
 Not covered: damage that comes without a hit (fire that keeps burning, poison, radiation, scripts, falls), and limbs.
 
@@ -702,17 +702,55 @@ Anchorage simulation's, Raul's jumpsuit). With rule 13 on and rule 14 off, whoev
 unkillable: the player in the simulation, Raul always, and the player for good with the Winterized Combat Armor.
 **So rule 13 should not go to the play profile without rule 14.**
 
-**Until rule 15 is on, creatures are SOFTER than in the shipped game** (their DT reads 0 and their pool is out): expected
-on the first desk start, not a fault.
+**With rule 15 off, creatures are SOFTER than in the shipped game** (their DT reads 0 and their pool is out). It is on now.
 
 **What still gives protection:** 14 perks act on the threshold through a perk step of their own (entry point 0x38) and
 keep working: Toughness, Stonewall, Sub-Dermal Armor, Atomic! (half of it), Big Brained, Brainless, Bonds of Steel,
 Camarader-E, Fight the Power!, Hit the Deck, In Shining Armor, Marked, Reinforced Spine, Spineless; Kamikaze takes some
 away `[inferred-static]`. The full list: `python tools/core_rules/armor_value_givers.py`.
 
-**Switching on** (Tefa said yes to all the numbers on 2026-12-23, so the settings table stays as it is): first make plasma grenades
-count as energy weapons against robots (agreed the same day; they use the Explosives skill, 35), with their cases in the test; then both switches to `true`, `core-rules/build.bat`,
+**Switching on** (DONE 2026-12-23, section 20; the same steps after any change of a number): `core-rules/build.bat`,
 `core-rules/test/build_test.bat`, `python tools/core_rules/toughness_table.py test` (must say "different: 0"), then
 `... page`, install. In the game: the load line `lever 14: 664 armors read, 604 got a new max condition, 11 of them were
 unbreakable` (fewer than 500 read = the list of records was not walked right); at a hit on a creature the line ends
 in `lever 15: creature` / `robot, normal weapon` / `robot, energy weapon`.
+
+## 20. Rules 14 and 15 switched on, plasma grenades, 32 books for every skill: 2026-12-23, no game started (`[compile-verified]`, `[verified-numerically 2026-12-23]`) (FO-046, FO-048, FO-030)
+
+Installed in the test profile only: add-on 7e9118ac1d82, plugin 7adb816bf1f1. What they replaced is in `core-rules/out/`.
+
+**Plasma grenades count as energy weapons against robots.** Every weapon names the value that resists its damage (+0x16C in
+memory, byte 120 of its data in the plugin files); the game's own hit maths asks the hit's weapon for it (0x009B6443 calls
+0x009B6600) `[measured 2026-12-23]`. 60 there is energy resistance, 61 EMP. So the rule is: the Energy Weapons skill, or the
+Explosives skill with 60. Of the 77 explosives in the list that is the plasma grenade, the plasma mine, the stun grenade (15
+damage) and a leftover test item. Pulse grenades and mines say 61 and stay normal; frag, cryo, fire and nukes say something else or
+nothing. The test runs seven kinds of hit now (84 shares), and was seen to fail with the plasma case taken out.
+
+**32 books for every skill, on every route.** 16 records in our plugin (`tools/core_rules/books_even.py`), every one the last version
+copied whole with only the item changed; no new object lies in the world. Tables: `engine-research/2026-12-22-reader/
+2026-12-22-reader-skill-books-same-number-per-skill.md` has the why.
+
+| Where | Was | Is |
+| --- | --- | --- |
+| Scavenger's footlocker in the barn | Sneak | Survival |
+| Filing cabinet, Nuka-Cola plant | Sneak | Speech |
+| Mailbox at the gas station; the driver's footlocker (wasteland camp 4) | as it was | + one Barter each |
+| Springvale's mailbox; the footlocker in the Deathclaw Sanctuary | as it was | + one Melee Weapons each |
+| Tenpenny suite, science theme | Science | Energy Weapons, as in the Megaton house |
+| Tenpenny Tower during the ghouls' attack, two copies | Barter, Speech | a plain old book |
+| Derek Pacion's pocket (a child who cannot be killed) | Melee Weapons | Taeles of Chivalrie (a magazine) |
+| Ignacio Rivas, one HELIOS One ending | Science | Programmer's Digest (a magazine) |
+| Honest Hearts workbench crates | sometimes books, by luck | never books |
+
+Checked: `check_plugin.py` (each record against the last version, field by field, only the listed changes) and `count_books.py`
+(reads our plugin back and counts all eight routes: either home, ghouls let in or not, HELIOS One either way): 32 everywhere. With the
+plugin before this one the same counter gives the hand count of 2026-12-22 exactly (30 to 34).
+**Not touched:** the overpass camp's two copies (Barter, Melee Weapons). They most likely never appear in TTW `[inferred-static]`; if they
+do, those two skills stand at 33. One look in the game: is reference 0464B6 of Fallout3.esm (the trigger) switched off.
+
+**The sum now:** 416 books x 2 = 832, bobbleheads 120, Covert Ops 9, Survival Guru 12, the Speech talk 10 = 983 of 1,300. Left 317
+for 49 level-ups: 6 each is 294, **23 short**. Proposal: 6 and 7 points in turn (318, one to spare). Tefa decides; it moves again
+if bobbleheads become perks (FO-039).
+
+**In the game** (the one desk start): the load line of rule 14 (section 19); a plasma grenade on a robot: the hit's line ends in
+`robot, energy weapon`, a frag grenade's in `robot, normal weapon`; the gas station's mailbox holds two skill books.

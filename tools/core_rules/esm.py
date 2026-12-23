@@ -1,6 +1,6 @@
 # Shared reader for the core-rules scans: the fnv-mcp record index (records.sqlite) + the plugin files themselves.
 # Read-only. Needs no running game. Form ids are handled as (owner plugin name in lower case, local id).
-import os, sqlite3, struct, zlib
+import mmap, os, sqlite3, struct, zlib
 
 DB = os.path.join(os.path.expanduser('~'), 'github-backups', '_outside', 'fnv-mcp', 'bridge', 'state', 'fnv',
                   'records.sqlite')
@@ -13,7 +13,7 @@ _blobs = {}
 def blob(fid):
     if fid not in _blobs:
         with open(files[fid][0], 'rb') as f:
-            _blobs[fid] = f.read()
+            _blobs[fid] = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)     # read as needed: the files are gigabytes together
     return _blobs[fid]
 
 def _masters(fid):
@@ -98,7 +98,7 @@ _names = {}
 def name_of(key):
     """EditorID + name of any record, for printing"""
     if key not in _names:
-        r = con.execute('select type,edid,full,file from records where owner=? collate nocase and local=? '
+        r = con.execute('select type,edid,full,file from records where owner=? and local=? '
                         'order by file desc limit 1', key).fetchone()
         _names[key] = r
     r = _names[key]

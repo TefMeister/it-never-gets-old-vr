@@ -5,9 +5,9 @@
 // headshots won't come easy", "we beef creature stats up, robots even more - being nearly indestructable to normal
 // weapons and need to be shot with energy weapons".
 //
-// BOTH ARE SWITCHED OFF until Tefa has said yes to the numbers (the two *_ON lines below). The proposal with every
-// armor and creature worked out: docs/toughness-proposal.md, made by tools/core_rules/toughness_table.py, which reads
-// the numbers out of THIS file, so the page and the game cannot drift apart.
+// BOTH ARE ON since Tefa said yes to all the numbers (2026-12-23); the two *_ON lines below switch them off again. Every
+// armor and creature worked out: docs/toughness-proposal-lists.md, made by tools/core_rules/toughness_table.py, which
+// reads the numbers out of THIS file, so the page and the game cannot drift apart.
 //
 // Done in memory, not in our plugin: nothing is copied out of anybody's records, so an update of TTW or a new mod's
 // armor and creatures get the same rule by themselves.
@@ -20,9 +20,9 @@
 #include "ngo_shared.h"
 #pragma warning(disable : 4127)     // the two switches are constants on purpose
 
-// ---- settings table: the rule (PROPOSALS until Tefa sets them) ----
-static const bool  ARMOR_CONDITION_ON = false;
-static const bool  CREATURES_ON       = false;
+// ---- settings table: the rule (agreed by Tefa 2026-12-23) ----
+static const bool  ARMOR_CONDITION_ON = true;
+static const bool  CREATURES_ON       = true;
 static const float BODY_PER_DT = 15.0f, BODY_PER_DR = 4.0f;     // body armor: points of condition per point of the armor's own DT and DR
 static const float HEAD_PER_DT = 40.0f, HEAD_PER_DR = 25.0f;    // helmets and hats: many more, so a headshot does not come easy
 static const float POWER_ARMOR_TIMES = 2.0f;
@@ -46,8 +46,8 @@ static const DWORD SLOT_BODY = 0x4, SLOT_HEAD = 0x1 | 0x2 | 0x200 | 0x400 | 0x40
 static const BYTE  KIND_POWER = 0x20;
 static const DWORD ACTOR_BASE_FORM = 0x20, CREATURE_KIND = 0x12C;
 static const signed char KIND_ROBOT = 6;
-static const DWORD HIT_WEAPON = 0x30, WEAPON_SKILL = 0x15C;
-static const int   SKILL_ENERGY = 34, AV_DAMAGE_THRESHOLD = 76;
+static const DWORD HIT_WEAPON = 0x30, WEAPON_SKILL = 0x15C, WEAPON_RESIST = 0x16C;     // RESIST: which actor value resists this weapon's damage
+static const int   SKILL_ENERGY = 34, SKILL_EXPLOSIVES = 35, RESIST_ENERGY = 60, AV_DAMAGE_THRESHOLD = 76;
 static const DWORD CHAINS_SANE = 0x100000, ARMOR_EXPECTED = 500;
 
 int ConditionFor(float dt, float dr, bool head, bool power, int now)
@@ -88,6 +88,16 @@ void ArmorConditions()      // once, after the data is loaded and before any sav
         seen < (int)ARMOR_EXPECTED ? "  !! far fewer than the list holds: something is wrong" : "");
 }
 
+// Energy weapons by skill, and the explosives whose own damage is energy: plasma grenades and mines (Tefa 2026-12-23).
+// Asked of the weapon itself, not of a list of names, so a new mod's plasma grenade follows by itself. Pulse grenades and
+// mines say "EMP" there and stay normal: their harm to robots is an effect of its own, which does not pass through here [inferred-static].
+static bool IsEnergyWeapon(const char* weapon)
+{
+    if (!weapon) return false;
+    int skill = *(const int*)(weapon + WEAPON_SKILL);
+    return skill == SKILL_ENERGY || (skill == SKILL_EXPLOSIVES && *(const int*)(weapon + WEAPON_RESIST) == RESIST_ENERGY);
+}
+
 float DamageShare(void* actor, void* hit, const char** why)     // what part of a hit's damage a creature really takes
 {
     *why = "";
@@ -97,8 +107,7 @@ float DamageShare(void* actor, void* hit, const char** why)     // what part of 
     float dt = TrueValue(actor, AV_DAMAGE_THRESHOLD);
     if (!(dt > 0)) dt = 0;
     if (*(signed char*)(base + CREATURE_KIND) != KIND_ROBOT) { *why = "creature"; return 1.0f / (CREATURE_TIMES + dt * TIMES_PER_DT); }
-    char* weapon = *(char**)((char*)hit + HIT_WEAPON);
-    bool energy = weapon && *(int*)(weapon + WEAPON_SKILL) == SKILL_ENERGY;
+    bool energy = IsEnergyWeapon(*(char**)((char*)hit + HIT_WEAPON));
     *why = energy ? "robot, energy weapon" : "robot, normal weapon";
     return 1.0f / ((ROBOT_TIMES + dt * TIMES_PER_DT) * (energy ? 1.0f : ROBOT_NORMAL_TIMES));
 }

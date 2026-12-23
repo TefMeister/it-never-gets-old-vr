@@ -139,9 +139,9 @@ How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project
 **Two mods of ours you leave switched off for now.** In Mod Organizer's left list you may see **It Never Gets Old -
 Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: do not tick them.
 - *Core Rules* is our own change to how a character grows (every stat and skill starts at 0, one stat point per
-  level, no tag skills, a skill can only go as high as ten times its stat) and to how armor works (it takes the
-  damage before your health does). It is still being built and tested; it is
-  not ready to play with. When it is, its plugin `It Never Gets Old - Core Rules.esp` must be the LAST one in the
+  level, no tag skills, a skill can only go as high as ten times its stat, the same number of skill books for
+  every skill), to how armor works (it takes the damage before your health does) and to how tough creatures and robots
+  are (robots need energy weapons). It is still being built and tested; it is not ready to play with. When it is, its plugin `It Never Gets Old - Core Rules.esp` must be the LAST one in the
   right-hand list.
 - *EVP link* only matters to people who use our separate helper program, Enhanced VR Presence. The game plays the
   same without it.

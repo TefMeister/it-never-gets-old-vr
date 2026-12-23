@@ -3,6 +3,7 @@
 # What it carries (docs/core-rules.md section 10; everything else is the add-on's job, core-rules/):
 #   - level cap 50;
 #   - a skill book's own value 1 (Comprehension's perk adds 1: read 2026-12-22, entry point 11 "add 1");
+#   - the same number of skill books for every skill, 32 (books_even.py; 16 records);
 #   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
 #   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it).
 # NOT here any more (2026-12-22, F-513): "skills start at 0, SPECIAL hands out no skill points, no tag bonus". The 14
@@ -15,11 +16,12 @@
 #
 #   python build_plugin.py [out folder]     default: build/ beside the repo's tools (not committed: the .esp is built)
 import os, struct, sys
+import books_even
 import esm
 
 NAME = 'It Never Gets Old - Core Rules.esp'
 AUTHOR = b'It Never Gets Old\0'
-DESC = (b'Core rules: level cap 50, a skill book teaches 1, three perks off the list. '
+DESC = (b'Core rules: level cap 50, a skill book teaches 1, 32 books for every skill, three perks off the list. '
         b'Everything else is the add-on ngo_core_rules.dll, which this needs.\0')
 HEDR_VERSION = 1.34
 FIRST_NEW_ID = 0x800
@@ -106,18 +108,19 @@ def main():
     if len(perks) != len(PERK_NOT_TAKEABLE) + len(PERK_RANKS):
         sys.exit('a perk is missing from the masters, nothing written')
 
-    count = len(gmst) + len(perks) + 2                       # records + the two groups
+    books, book_records, book_groups, book_report = books_even.make(masters_lower)
+    count = len(gmst) + len(perks) + 2 + book_records + book_groups      # every record + every group
     head = sub(b'HEDR', struct.pack('<fiI', HEDR_VERSION, count, next_id)) + sub(b'CNAM', AUTHOR) + sub(b'SNAM', DESC)
     for m in masters_lower:
         head += sub(b'MAST', proper[m].encode() + b'\0') + sub(b'DATA', b'\0' * 8)
-    blob = rec(b'TES4', 0, head) + grup(b'GMST', gmst) + grup(b'PERK', perks)
+    blob = rec(b'TES4', 0, head) + grup(b'GMST', gmst) + b''.join(books[t] for t in (b'CONT', b'NPC_', b'LVLI', b'CELL', b'DIAL')) + grup(b'PERK', perks)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, NAME)
     with open(path, 'wb') as f:
         f.write(blob)
-    print('\n'.join(report))
+    print('\n'.join(report + book_report))
     print('masters: ' + ', '.join(proper[m] for m in masters_lower))
-    print('written: %s (%d bytes, %d records)' % (NAME, len(blob), len(gmst) + len(perks)))
+    print('written: %s (%d bytes, %d records)' % (NAME, len(blob), len(gmst) + len(perks) + book_records))
 
 
 main()

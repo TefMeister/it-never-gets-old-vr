@@ -33,9 +33,11 @@ int main(int argc, char** argv)
     printf("W %d\n", *(int*)(other + 0x6C));
     static char actor[0x200], base[0x200], hit[0x80], weapon[0x200]; *(char**)(actor + 0x20) = base;
     const char* why;
-    for (int creature = 0; creature < 2; creature++) for (int robot = 0; robot < 2; robot++) for (int w = 0; w < 3; w++) for (int d = 0; d <= 30; d += 15) {
+    // what the hit came from, {skill, resisted by}: 0 no weapon, 1 gun, 2 energy weapon, 3 frag, 4 plasma, 5 pulse grenade, 6 a gun whose damage is energy
+    static const int KIND[7][2] = { {0, 0}, {41, -1}, {34, -1}, {35, -1}, {35, 60}, {35, 61}, {41, 60} };
+    for (int creature = 0; creature < 2; creature++) for (int robot = 0; robot < 2; robot++) for (int w = 0; w < 7; w++) for (int d = 0; d <= 30; d += 15) {
         g_creature = creature != 0; g_dt = (float)d; base[0x12C] = robot ? 6 : 1;
-        *(char**)(hit + 0x30) = w ? weapon : nullptr; *(int*)(weapon + 0x15C) = w == 2 ? 34 : 41;
+        *(char**)(hit + 0x30) = w ? weapon : nullptr; *(int*)(weapon + 0x15C) = KIND[w][0]; *(int*)(weapon + 0x16C) = KIND[w][1];
         printf("S %d %d %d %d %.6f\n", creature, robot, w, d, DamageShare(actor, hit, &why));
     }
     return 0;

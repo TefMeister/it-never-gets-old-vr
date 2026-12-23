@@ -79,5 +79,7 @@ has(0x004BE18A, b'\xd9\x80' + struct.pack('<I', num['ARMOR_DT']), 'lever 14: an 
 has(0x00480D1A, b'\x0f\xb6\x48' + bytes([num['ARMOR_KIND'] - 0x70]) + b'\x83\xe1' + bytes([num['KIND_POWER']]), 'lever 14: "is it power armor" is that bit')
 has(0x0059F3AA, b'\x8a\x80' + struct.pack('<I', num['CREATURE_KIND']), 'lever 15: a creature\'s kind is there')
 has(0x008D85EA, b'\x8b\x80' + struct.pack('<I', num['WEAPON_SKILL']), 'lever 15: a weapon\'s skill is there')
+has(0x009B660A, b'\x8b\x80' + struct.pack('<I', num['WEAPON_RESIST']), 'lever 15: what resists a weapon\'s damage is there')
+say(call_target(0x009B6443) == 0x009B6600, 'lever 15: ... and the game\'s own hit maths asks the hit\'s weapon for it')
 has(0x009B5292, b'\x8b\x49' + bytes([num['HIT_WEAPON']]), 'lever 15: a hit\'s weapon is there')
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)

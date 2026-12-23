@@ -4,8 +4,9 @@
 #
 #   python toughness_table.py page [out.md]     writes docs/toughness-proposal-lists.md (every armor, every creature)
 #   python toughness_table.py test              runs core-rules/out/test/toughness_test.exe and compares  (exit 0 = equal)
-import collections, os, re, subprocess, sys, tempfile
+import collections, os, re, struct, subprocess, sys, tempfile
 import armor_creature_list as lists
+import esm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
@@ -30,6 +31,14 @@ def times(robot, energy, dt):
     return (N['ROBOT_TIMES'] + dt * N['TIMES_PER_DT']) * (1 if energy else N['ROBOT_NORMAL_TIMES'])
 
 
+def explosives():
+    """every weapon of the installed list on the Explosives skill: (EditorID, does its own damage count as energy)"""
+    for key, (fid, typ, edid, full, off) in esm.winners(('WEAP',)).items():
+        d = esm.first(esm.record(fid, off)[3], b'DNAM')
+        if d and len(d) >= 124 and struct.unpack_from('<i', d, 104)[0] == 35:
+            yield edid, struct.unpack_from('<i', d, 120)[0] == 60
+
+
 def test():
     rows = list(lists.armor_rows())
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
@@ -43,11 +52,16 @@ def test():
     bad = [(r['edid'], r['cond'], condition(r), m) for r, m in zip(rows, made) if condition(r) != m]
     shares = [l for l in got if l[0] == 'S']
     for _, creature, robot, w, dt, share in shares:
-        want = 1.0 if creature == '0' else 1 / times(robot == '1', w == '2', float(dt))
+        want = 1.0 if creature == '0' else 1 / times(robot == '1', w in '24', float(dt))     # 2 energy weapon, 4 plasma grenade
         if abs(want - float(share)) > 1e-5:
             bad.append(('share', creature, robot, w, dt, share, want))
-    if len(made) != len(rows) or len(shares) != 36 or ['W', '777'] not in got or out.returncode:
+    if len(made) != len(rows) or len(shares) != 84 or ['W', '777'] not in got or out.returncode:
         bad.append(('the program did not answer for everything', len(made), len(rows), len(shares), out.returncode))
+    kinds = dict(explosives())
+    energy = sorted(e for e, yes in kinds.items() if yes)
+    if not {'WeapGrenadePlasma', 'WeapMinePlasma'} <= set(energy) or any(kinds.get(e, True) for e in ('WeapGrenadeFrag', 'WeapGrenadePulse', 'WeapMinePulse')):
+        bad.append(('the wrong explosives count as energy weapons', energy))
+    print('%d explosives in the list, energy weapons against robots: %s' % (len(kinds), ', '.join(energy)))
     print('%d armors and %d damage shares compared; different: %d' % (len(made), len(shares), len(bad)))
     for b in bad[:20]:
         print('  ', b)
