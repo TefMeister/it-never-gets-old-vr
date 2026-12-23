@@ -465,7 +465,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
 | 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20): Educated gives them (line 1) | FO-030 |
 | 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | BUILT 2026-12-23 (section 24, the table in `traits-and-kit-proposal.md` part 1; Logan's Loophole off the list), installed in the test profile, never started | FO-029 |
-| 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | DECIDED 2026-12-23: the kit as listed in `traits-and-kit-proposal.md` part 4, the four packs gone; to build | FO-035 |
+| 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | BUILT 2026-12-23 (rule 19 and the packs' menu, section 24), installed in the test profile, never started; the field repair kit joins it once it exists | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
 | 8 | The implant clinic refuses a stat at 10: our own version of that line | BUILT 2026-12-22 evening (rule 12, section 15), never started | FO-036 |
 | 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
@@ -877,3 +877,18 @@ and wants the test to fail: 11 of 11 caught. `check_addon_sites.py`: 84 spots in
 **In the game** (`ngo_core_rules.log`): `lever 17: on (... several can be used in one level-up)`; with the points spread at level 5 `picks: 1 on the page + 0
 waiting -> 0 now, 1 wait`, Done closes the screen and the message comes; at level 6 `1 + 1 -> 2 now`: two perks can be marked, Done, both
 are in the Pip-Boy; with `player.addperk 31DD8` the next level-up shows 7 points and `Educated: +1 skill point (1 of 23 given)`; save, load, the numbers are back.
+
+### Batch 3: the starter kit (add-on only; FO-035)
+
+- **Rule 19:** when the quest "Escape!" (CG04) is completed, about 15 seconds after the vault's exit door, and no menu is open (a level-up screen
+  goes first), the kit goes in: 5 stimpaks, 3 purified water, 30 rounds for the 10mm pistol, 5 bobby pins (the lockpicks), 50 caps. One message
+  for all of it. That it was given is in the save, so it comes once.
+- **Only on leaving Vault 101.** Whoever starts in Goodsprings has Doc Mitchell's bag.
+- **An old save** that had already left the vault gets nothing; one that is still inside gets the kit when it leaves.
+- The field repair kit (FO-047) is one line in the table at the top of `ngo_starter_kit.cpp` once it exists.
+
+Checked: `starter_kit_test.cpp` runs the shipped file through made-up starts; `mutate_addon.py` plants nine mistakes in it, all caught; the five things
+and the quest are compared with the records of the list (`check_world_sources.py`).
+
+**In the game:** `lever 19: on (the kit comes when "Escape!" is completed)`; after the vault door five lines `starter kit: 5 stimpaks: he had A, has A+5`,
+then `5 of 5 things arrived` and the message. Quick way without the birth scenes: a save inside the vault, then `SetStage CG04 200`.

@@ -19,6 +19,17 @@ CASES = {   # test -> (source, [(what goes wrong, the right text, the wrong text
         ('Educated never stops', 'given < EDUCATED_TOTAL ?', 'given < 99 ?'),
         ('Educated without the perk', '|| !((PerkRank_t)(*(void***)player)[VT_PERK_RANK])(player, perk, 0)) return 0;', ') return 0;'),
     ]),
+    'starter_kit_test': ('ngo_starter_kit.cpp', [
+        ('it comes again at every check', 'kit = KIT_GIVEN;', ''),
+        ('it comes while a menu is open', 'if (!left || menuOpen) return;', 'if (!left) return;'),
+        ('it comes inside the vault', 'if (!left || menuOpen) return;', 'if (menuOpen) return;'),
+        ('an old save outside gets it too', 'if (left) { kit = KIT_TOO_LATE;', 'if (false) { kit = KIT_TOO_LATE;'),
+        ('an old save inside never gets it', 'if (left) { kit = KIT_TOO_LATE;', 'if (true) { kit = KIT_TOO_LATE;'),
+        ('any file\'s quest of that number will do', 'if (form && FromFile(form, QUEST_FILE))', 'if (form)'),
+        ('the quest is running, not completed', 'QUEST_COMPLETED = 0x02', 'QUEST_COMPLETED = 0x01'),
+        ('3 stimpaks', '0x015169,  5,', '0x015169,  3,'),
+        ('every thing with its own message', '%08X %d 1', '%08X %d'),
+    ]),
 }
 
 

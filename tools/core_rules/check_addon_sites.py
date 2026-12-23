@@ -106,4 +106,12 @@ has(0x00784F34, b'\xb9' + struct.pack('<I', num['LEVELS_PER_PERK']), 'lever 17: 
 has(0x0043D4E2, b'\x83\xc0' + bytes([num['SETTING_VALUE']]), 'lever 17: ... and a setting\'s value sits there')
 rank = re.search(r'VT_PERK_RANK\s*=\s*(0x[0-9A-Fa-f]+) / 4', src)
 has(0x00784FB7, b'\x8b\x90' + struct.pack('<I', int(rank.group(1), 16)), 'lever 18: the player is asked for a perk\'s rank there')
+src = open(os.path.join(folder, 'ngo_starter_kit.cpp'), encoding='utf-8').read()
+num = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'\b([A-Z_0-9]+)\s*=\s*(0x[0-9A-Fa-f]+)', src)}
+has(num['FN_ITEM_COUNT'], bytes(arr('ITEM_COUNT_BYTES')), 'lever 19: "how many does he carry": the bytes are the game\'s own')
+say(call_target(0x00575624) == call_target(0x0059D967) == 0x004BF220 and call_target(0x0057563C) == call_target(0x0059D998) == 0x004C8F30,
+    'lever 19: ... it counts with the same two steps as the condition "item count"')
+say(call_target(0x0059E3AD) == 0x0059E400 and call_target(0x0059E40A) == 0x005A8080, 'lever 19: "is this quest completed" asks the quest\'s flags there')
+has(0x005A808A, b'\x83\xc0' + bytes([num['QUEST_FLAGS']]), 'lever 19: ... which sit there')
+has(0x0059E412, b'\x83\xe0' + bytes([num['QUEST_COMPLETED']]), 'lever 19: ... and "completed" is that one')
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)

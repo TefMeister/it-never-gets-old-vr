@@ -11,6 +11,7 @@ bool  Write(DWORD at, const void* bytes, int n);
 void* Player();
 int   Level();                                                       // the player's level
 void* FormById(DWORD id);                                            // a loaded record of FalloutNV.esm (its ids are whole), 0 = none
+bool  FromFile(void* form, const char* name);                        // was this record first made by that file
 void  Say(const char* line);                                         // one line of the game's console, silently
 struct MoreState { UINT32 educatedGiven, perkPicksWaiting, kit; };   // per save, from record version 3 on (0 = nothing yet)
 MoreState& More();
@@ -28,6 +29,11 @@ float DamageShare(void* actor, void* hit, const char** why);
 // ngo_perk_page.cpp (LEVERS 16 to 18, FO-029 FO-050 FO-040: the screen can always be left, picks wait, Educated)
 void PerkPageInstall();      // once, when the add-on loads
 int  LevelUpExtraPoints();   // a level-up screen is being made -> skill points on top of the 6
+
+// ngo_starter_kit.cpp (LEVER 19, FO-035: one kit for everyone, once, on leaving Vault 101)
+void StarterKitInstall();    // once, when the add-on loads
+void StarterKitLoaded(bool recordKnowsIt);     // a save was loaded (false: its record is older than the kit) or a new game started (true)
+void StarterKitCheck(bool menuOpen);           // at every rule check
 
 // ngo_armor_pool.cpp again
 void ArmorPoolReset();       // a save was loaded or a new game started: what is remembered about actors is dropped

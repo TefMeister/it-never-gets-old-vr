@@ -69,5 +69,12 @@ for key, (fid, typ, edid, full, off) in sorted(spells.items()):
     kind, effs = special_effects(fid, off)
     if kind == ABILITY and any(p > 0 for a, p, d in effs):
         print('     %-18s %-36s %s' % (key[0], edid, ', '.join('%s %+d' % (esm.AV[a], p) for a, p, d in effs)))
+# lever 19: the starter kit's five things and the quest that ends the vault, against the winning records
+kit = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'core-rules', 'ngo_starter_kit.cpp'), encoding='utf-8').read()
+things = esm.winners(('ALCH', 'MISC', 'AMMO', 'QUST'))
+found = [(things[('falloutnv.esm', int(i, 16))][2], int(n)) for i, n in re.findall(r'\{ (0x[0-9A-F]{6}),\s*(\d+), "', kit)]
+say(found == [('Stimpak', 5), ('WaterPurified', 3), ('Ammo10mm', 30), ('Lockpick', 5), ('Caps001', 50)], 'the starter kit is %s' % found)
+quest = int(re.search(r'QUEST_ESCAPE\s*=\s*(0x[0-9A-F]+)', kit).group(1), 16)
+say(things[('fallout3.esm', quest)][2] == 'CG04', 'the quest that ends the vault, %06X of fallout3.esm, is CG04' % quest)
 print('RESULT:', 'all as the records say' if ok else 'FAILED')
 sys.exit(0 if ok else 1)

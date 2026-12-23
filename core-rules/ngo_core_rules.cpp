@@ -66,6 +66,7 @@
 // LEVER 13 Armor is extra health (FO-031): its own file, ngo_armor_pool.cpp.
 // LEVERS 14 and 15 Armor conditions, creatures and robots (FO-046, FO-048): ngo_toughness.cpp.
 // LEVERS 16 to 18 The level-up screen can always be left, perk picks wait, Educated (FO-029, FO-050, FO-040): ngo_perk_page.cpp.
+// LEVER 19 The starter kit (FO-035): ngo_starter_kit.cpp.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -257,6 +258,11 @@ void* FormById(DWORD id)        // the answer is checked: a form whose own id is
 {
     char* form = (char*)((FormById_t)FN_FORM_BY_ID)(id);
     return form && *(DWORD*)(form + FORM_ID) == id ? form : nullptr;
+}
+bool FromFile(void* form, const char* name)
+{
+    char* file = *(char**)((char*)form + FORM_FILES);
+    return file && !_strnicmp(file + FILE_NAME, name, strlen(name) + 1);
 }
 static bool Few(int& counter) { return counter++ < LOG_REPEATS; }
 
@@ -504,8 +510,7 @@ static void CountWorld()        // which of the world's sources the player has: 
             bool first = !_stricmp(w.file, FIRST_FILE);
             if (first != ((id >> 24) == 0)) continue;
             if (!first) {                                   // any other file: its load index varies, so go by its name
-                char* file = *(char**)(ability + FORM_FILES);
-                if (!file || _strnicmp(file + FILE_NAME, w.file, strlen(w.file) + 1)) continue;
+                if (!FromFile(ability, w.file)) continue;
             }
             now[w.stat - AV_STRENGTH] += w.points;
             if (strlen(has) + strlen(w.name) + 2 < sizeof(has)) { strcat_s(has, w.name); strcat_s(has, " "); }
@@ -600,7 +605,9 @@ static void RuleCheck()
         g_state.levelSeen = level;
     }
     CountWorld();              // lever 9: also with a menu open (a book read from the Pip-Boy asks for its ceiling)
-    if (AnyMenu()) return;     // everything below waits until no menu is open (the level-up screen has closed)
+    bool menu = AnyMenu();
+    StarterKitCheck(menu);     // lever 19
+    if (menu) return;          // everything below waits until no menu is open (the level-up screen has closed)
     if (g_offered) {           // lever 5: the SPECIAL screen has closed: only what the stats rose by counts as given
         int sum = SpecialSum(), rose = Clamp(sum - g_sumAtOffer, 0, (int)min(g_offered, g_state.pendingSpecial));
         g_state.pendingSpecial -= rose;
@@ -645,18 +652,21 @@ static void OnNewGame(void*)
 {
     memset(&g_state, 0, sizeof(g_state)); g_state.known = 1; g_state.levelSeen = 1; g_zeroGuard = 0;
     g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world)); ArmorPoolReset();
+    StarterKitLoaded(true);
     Log("state: new game: level 1, nothing given yet");
 }
 static void OnLoad(void*)
 {
     memset(&g_state, 0, sizeof(g_state)); g_zeroGuard = 0;
     g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world)); ArmorPoolReset();
+    StarterKitLoaded(false);
     UINT32 type, version, length;
     while (g_ser && g_ser->GetNextRecordInfo(&type, &version, &length)) {
         bool whole = (version == 1 && length == STATE_SIZE_V1) || (version == 2 && length == STATE_SIZE_V2)
                   || (version == RECORD_VERSION && length == sizeof(g_state));
         if (type != RECORD_TYPE || !whole) continue;            // what an older record does not have stays 0
         g_ser->ReadRecordData(&g_state, length);
+        StarterKitLoaded(version >= 3);
         Log("state: loaded (record version %u): level seen %u, %u point(s) waiting, start points %u, zeroed %u, %u skill point(s) carried, "
             "Educated gave %u, %u perk pick(s) wait, starter kit %u", version, g_state.levelSeen, g_state.pendingSpecial,
             g_state.startPointsGiven, g_state.specialZeroed, g_state.carrySkill, More().educatedGiven, More().perkPicksWaiting, More().kit);
@@ -746,5 +756,6 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
     }
     ArmorPoolInstall();     // lever 13, in ngo_armor_pool.cpp
     PerkPageInstall();      // levers 16 to 18, in ngo_perk_page.cpp
+    StarterKitInstall();    // lever 19, in ngo_starter_kit.cpp
     return true;
 }
