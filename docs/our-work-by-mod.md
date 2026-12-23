@@ -17,7 +17,8 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 | rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | switched on 2026-12-23 with the agreed numbers (`toughness-proposal.md`), installed in the test profile, never started |
 | rules 16 to 18 | a level-up with no perk in reach can be left, the pick waits for the next one (FO-050), Educated's 23 points (FO-040) | `core-rules/ngo_perk_page.cpp` | built 2026-12-23, installed in the test profile, never started |
 | rule 19 | the starter kit, once, on leaving Vault 101 (FO-035) | `core-rules/ngo_starter_kit.cpp` | built 2026-12-23, installed in the test profile, never started |
-| to come | field repair kit (FO-047, FO-049), chems that gave protection (FO-031, decided 2026-12-23: `chems-proposal.md`), simple crafting (FO-032) | | |
+| rule 20 | chems, drinks, perks and rewards that protect make every hit smaller, before the armor (FO-031); Datura Hide 3 points for 2 minutes | `core-rules/ngo_chems.cpp`, `tools/core_rules/chems.py` | built 2026-12-23, installed in the test profile, never started |
+| to come | field repair kit (FO-047, FO-049), simple crafting (FO-032) | | |
 
 Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.
 

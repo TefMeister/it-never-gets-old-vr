@@ -477,7 +477,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
-| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | DECIDED 2026-12-23: the one rule, before the armor, the numbers as listed (`chems-proposal.md`); to build | FO-031 |
+| 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | BUILT 2026-12-23: the one rule, before the armor, the numbers as listed (rule 20, section 24), installed in the test profile, never started | FO-031 |
 | 21 | The armor numbers, creatures and robots | BUILT, numbers agreed (`toughness-proposal.md`) and SWITCHED ON 2026-12-23, installed in the test profile, never started | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | BUILT 2026-12-23: it waits for the next level-up (rule 17, section 24), never started | FO-029 |
@@ -892,3 +892,21 @@ and the quest are compared with the records of the list (`check_world_sources.py
 
 **In the game:** `lever 19: on (the kit comes when "Escape!" is completed)`; after the vault door five lines `starter kit: 5 stimpaks: he had A, has A+5`,
 then `5 of 5 things arrived` and the message. Quick way without the birth scenes: a save inside the vault, then `SetStage CG04 200`.
+
+### Batch 4: chems, drinks, perks and rewards that protect (add-on + one record; FO-031)
+
+- **Rule 20:** resistance takes that many per cent off every hit, threshold that many points, **before** the armor gets its turn. All per cents
+  together take at most half; at least a fifth of a hit always gets through. The numbers are the table in `chems-proposal.md`.
+- **For people only** (you, companions, enemies). Creatures and robots keep their own rule.
+- **It reads the effects running on the person**, not the game's own total, which holds the worn armor's share too. So the companions' third
+  (Companion Suite), Superior Defender, Survival Guru, Barkskin and the like work again by themselves, and a chem of a new mod will too.
+  What a worn thing's enchantment gives is not counted, and what takes protection away can use up a chem but never makes a hit bigger.
+- **Datura Hide** protects 3 points for 2 minutes instead of 1 point for 1 minute (`chems.py`).
+- It is only on while armor values read 0 for everybody (rule 13); otherwise the game would count a chem a second time.
+- Falls, poison, radiation and damage to a limb do not go through here, as with the armor.
+
+Checked: `chems_test.cpp` runs the shipped file against the decided table and 13 odd cases; `mutate_addon.py` plants twelve mistakes in it, all caught (32 of 32 over
+all three files); the plugin's own planted mistakes 16 of 16; `check_addon_sites.py` now asks about every place the rule reads.
+
+**In the game:** `lever 20: on (...)`; a hit with nothing taken has no `lever 20` in its line; after a Med-X the same enemy's hits read `lever 20: 25 % and 0
+point(s) of protection: A -> 0.75 A`, and the armor goes down by the smaller number; with Battle Brew on top 60 % is named and half is taken.

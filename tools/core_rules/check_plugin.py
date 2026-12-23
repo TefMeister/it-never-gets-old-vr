@@ -12,7 +12,7 @@ import esm
 PERK = [('DATA', None, None)]
 CHANGES = {
     'IntenseTraining': PERK, 'DLC03NoWeakness': PERK, 'DLC03AlmostPerfect': PERK, 'Tag': PERK, 'NVDLC03TraitLogansLoophole': PERK,
-    'TTWPreorderMenuQuest': [('DATA', None, None)],
+    'TTWPreorderMenuQuest': [('DATA', None, None)], 'NVDLC02DaturaHide': [('EFIT', None, None)],
     'ScavengerBarnFootlocker': [('CNTO', 'BookSkillSneak', 'BookSkillSurvival')],
     'NukaColaPlant01FilingCabinet': [('CNTO', 'BookSkillSneak', 'BookSkillSpeech')],
     'MailboxDestroyedGuns': [('CNTO', '+', 'BookSkillBarter')], 'FFWaste04DriversFootlocker': [('CNTO', '+', 'BookSkillBarter')],
@@ -183,6 +183,10 @@ for what, i, chain in walk(b, 24 + size, len(b), []):
         a, o = esm.first(msubs, b'DATA'), esm.first(fs, b'DATA')
         if a[0] ^ o[0] != 1 or o[0] & 1 or a[1:] != o[1:]:
             fail('the bonus packs\' menu still starts with the game')
+    elif name == 'NVDLC02DaturaHide':
+        a, o = esm.first(msubs, b'EFIT'), esm.first(fs, b'EFIT')
+        if struct.unpack_from('<III', a) != (1, 0, 60) or struct.unpack_from('<III', o) != (3, 0, 120) or a[12:] != o[12:]:
+            fail('Datura Hide is not 3 points for 2 minutes in place of 1 for 1')
     elif typ == b'PERK':
         a, o = esm.first(msubs, b'DATA'), esm.first(fs, b'DATA')
         if bytes(a[:3]) + b'\0' + bytes(a[4:]) != o:

@@ -145,7 +145,9 @@ static unsigned char __fastcall ArmorStep(void* actor, void* hit, float health, 
             scale = ((Difficulty_t)FN_DIFFICULTY)(actor, nullptr, 1.0f, attacker);
             if (!(scale > 0.0f)) scale = 1.0f;
         }
-        float want = health * scale / POOL_PER_CONDITION;         // pool points this hit asks for
+        const char* chem = "";
+        float hurts = AfterProtection(actor, health, &chem);       // lever 20: what a chem or a perk leaves of the hit
+        float want = hurts * scale / POOL_PER_CONDITION;          // pool points this hit asks for
         int part = *(int*)((char*)hit + HIT_BODY_PART);
         bool head = HEAD_HITS_USE_HELMET && (part == BODY_PART_HEAD_A || part == BODY_PART_HEAD_B);
         WornArmor_t worn = (WornArmor_t)FN_WORN_ARMOR;
@@ -168,16 +170,16 @@ static unsigned char __fastcall ArmorStep(void* actor, void* hit, float health, 
             } else from = head ? "helmet, broken" : "body armor, broken";
         }
         float stopped = taken * POOL_PER_CONDITION / scale;        // back in the units of `health`
-        if (stopped > health) stopped = health;
+        if (stopped > hurts) stopped = hurts;
         const char* why = "";
         float share = DamageShare(actor, hit, &why);               // lever 15: what is left is made smaller for a creature
-        out = (health - stopped) * share;
+        out = (hurts - stopped) * share;
         *(float*)((char*)hit + HIT_ARMOR_WEAR) = 0;                // the later wear step of this same hit does nothing
         if (g_hitsLogged < LOG_HITS) {
             g_hitsLogged++;
-            Log("lever 13: hit on %s %08X, body part %d: damage %.2f (x %.2f difficulty) -> %s %.1f -> %.1f, health takes %.2f%s%s",
+            Log("lever 13: hit on %s %08X, body part %d: damage %.2f (x %.2f difficulty) -> %s %.1f -> %.1f, health takes %.2f%s%s%s%s",
                 player ? "the player" : "actor", *(DWORD*)((char*)actor + ACTOR_FORM_ID), part, health, scale, from, before, after, out,
-                why[0] ? "; lever 15: " : "", why);
+                chem[0] ? "; lever 20: " : "", chem, why[0] ? "; lever 15: " : "", why);
         }
     }
     return ((DamageHealth_t)(*(void***)actor)[VT_DAMAGE_HEALTH])(actor, nullptr, out, fatigue, attacker);
@@ -213,6 +215,7 @@ void ArmorPoolInstall()
     g_poolOn = Write(HEALTH_CALL_PATCH, patch, HEALTH_CALL_PATCH_SIZE);
     if (!g_poolOn) { Log("lever 13: OFF, the health call could not be written"); return; }
     g_valuesOff = ValuesOff();
+    if (g_valuesOff) ProtectionInstall();      // lever 20; with the two values still counting, a chem would count twice
     Log("lever 13: on (a hit eats the worn piece's condition before health: 1 condition point stops %.2f damage, head hits use the helmet: %s, "
         "an actor wearing nothing has no pool; DR and DT %s)", POOL_PER_CONDITION, HEAD_HITS_USE_HELMET ? "yes" : "no",
         g_valuesOff ? "read 0 for everyone" : "STILL COUNT: part (a) is off");

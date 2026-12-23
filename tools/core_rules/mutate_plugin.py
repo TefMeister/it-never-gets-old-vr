@@ -30,6 +30,9 @@ CASES = {       # what goes wrong: (which byte, which bits of it)
     'Tag! can be taken': (at('Tag', b'DATA', 0, 3), 1),
     'Logan\'s Loophole can be taken': (at('NVDLC03TraitLogansLoophole', b'DATA', 0, 3), 1),
     'Small Frame: the step is told about one thing less': (at('SmallFrame', b'DATA', 1, 2), 1),
+    'Datura Hide: 2 points': (at('NVDLC02DaturaHide', b'EFIT', 0, 0), 1),
+    'Datura Hide: four seconds more': (at('NVDLC02DaturaHide', b'EFIT', 0, 8), 4),
+    'Datura Hide: another effect': (at('NVDLC02DaturaHide', b'EFID', 0, 0), 1),
     'Educated says another number': (at('Educated', b'DESC', 0, 33), 1),
 }
 

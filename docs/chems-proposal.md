@@ -1,7 +1,7 @@
 # What do Med-X, whiskey and Nerd Rage do now? The proposal (FO-031)
 
 **DECIDED 2026-12-23 (Tefa: *"yes to all"*): the one rule, taken off before the armor, with the numbers of the first table and the two
-brakes. NOT BUILT YET.** "The other way" below is only the record of what was weighed. Since armor became extra health, "protection" as a
+brakes. BUILT the same day** (rule 20, `core-rules.md` section 24), never started in the game. "The other way" below is only the record of what was weighed. Since armor became extra health, "protection" as a
 number is gone, and nine things to eat and drink, Nerd Rage and a few rewards lost what they did with it.
 The full list, read out of the installed files: `python tools/core_rules/armor_value_givers.py` `[measured 2026-12-23]`.
 

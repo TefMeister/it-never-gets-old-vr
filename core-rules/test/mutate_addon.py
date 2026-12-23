@@ -30,6 +30,20 @@ CASES = {   # test -> (source, [(what goes wrong, the right text, the wrong text
         ('3 stimpaks', '0x015169,  5,', '0x015169,  3,'),
         ('every thing with its own message', '%08X %d 1', '%08X %d'),
     ]),
+    'chems_test': ('ngo_chems.cpp', [
+        ('no brake on the per cents', 'perCent < MOST_PER_CENT ? perCent : MOST_PER_CENT', 'perCent'),
+        ('no floor', 'if (left < least) left = least;', ''),
+        ('points first, then per cents', 'damage * (1 - off / 100) - points', '(damage - points) * (1 - off / 100)'),
+        ('the time passed is taken for the size', 'EFFECT_SIZE     = 0x1C', 'EFFECT_SIZE     = 0x04'),
+        ('a failed condition counts', '|| !e[EFFECT_IN_FORCE]', ''),
+        ('one not started counts', '!e[EFFECT_APPLIED] ||', ''),
+        ('one that ran out counts (first mark)', '|| e[EFFECT_ENDED_A]', ''),
+        ('one that ran out counts (second mark)', '|| e[EFFECT_ENDED_B]', ''),
+        ('enchantments count', 'if (*(int*)(e + EFFECT_KIND) == KIND_ENCHANTMENT) continue;', ''),
+        ('any class of effect counts', '!e || *(DWORD*)e != VALUE_EFFECT_TABLE', '!e'),
+        ('a hit gets bigger', 'if (!(perCent > 0)) perCent = 0;', ''),
+        ('creatures too', '|| IsCreature(actor)', ''),
+    ]),
 }
 
 

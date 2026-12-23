@@ -6,5 +6,5 @@ for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -property ins
 call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul || exit /b 1
 cd /d "%~dp0"
 if not exist out mkdir out
-cl /nologo /O2 /MT /W4 /LD ngo_core_rules.cpp ngo_armor_pool.cpp ngo_toughness.cpp ngo_perk_page.cpp ngo_starter_kit.cpp /Fo:out\ /Fe:out\ngo_core_rules.dll /link /NOLOGO /NOIMPLIB /NOEXP /MACHINE:X86 user32.lib kernel32.lib || exit /b 1
+cl /nologo /O2 /MT /W4 /LD ngo_core_rules.cpp ngo_armor_pool.cpp ngo_toughness.cpp ngo_perk_page.cpp ngo_starter_kit.cpp ngo_chems.cpp /Fo:out\ /Fe:out\ngo_core_rules.dll /link /NOLOGO /NOIMPLIB /NOEXP /MACHINE:X86 user32.lib kernel32.lib || exit /b 1
 echo built out\ngo_core_rules.dll

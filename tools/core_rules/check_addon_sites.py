@@ -114,4 +114,16 @@ say(call_target(0x00575624) == call_target(0x0059D967) == 0x004BF220 and call_ta
 say(call_target(0x0059E3AD) == 0x0059E400 and call_target(0x0059E40A) == 0x005A8080, 'lever 19: "is this quest completed" asks the quest\'s flags there')
 has(0x005A808A, b'\x83\xc0' + bytes([num['QUEST_FLAGS']]), 'lever 19: ... which sit there')
 has(0x0059E412, b'\x83\xe0' + bytes([num['QUEST_COMPLETED']]), 'lever 19: ... and "completed" is that one')
+src = open(os.path.join(folder, 'ngo_chems.cpp'), encoding='utf-8').read()
+num = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'\b([A-Z_0-9]+)\s*=\s*(0x[0-9A-Fa-f]+)', src)}
+for table, fn, who in re.findall(r'\{ (0x[0-9A-F]{8}), (0x[0-9A-F]{8}), "(\w+)" \}', src):
+    say(struct.unpack_from('<I', exe.b, exe.off(int(table, 16) + 8))[0] == int(fn, 16), 'lever 20: the %s\'s third entry is the list of running effects' % who)
+has(0x008C409C, b'\x81\xe9' + struct.pack('<I', num['ACTOR_EFFECTS']), 'lever 20: that part sits there in the actor')
+has(0x0082BAA6, b'\xc7\x00' + struct.pack('<I', num['VALUE_EFFECT_TABLE']), 'lever 20: an effect that moves a value is made with that table')
+has(0x0082BAE1, b'\x89\x41' + bytes([num['EFFECT_VALUE']]), 'lever 20: ... and keeps which value there')
+has(0x00803D94, b'\x89\x41' + bytes([num['EFFECT_KIND']]), 'lever 20: an effect keeps its spell\'s kind there')
+has(0x00803DD5, b'\xd9\x58' + bytes([num['EFFECT_SIZE']]), 'lever 20: ... its size there')
+has(0x0082BD84, b'\xd9\x40' + bytes([num['EFFECT_SIZE']]) + b'\xd9\xe0', 'lever 20: ... which a harmful one turns round when it starts')
+for at, reg, name in ((0x00804611, b'\x51', 'EFFECT_IN_FORCE'), (0x008045F3, b'\x48', 'EFFECT_APPLIED'), (0x00804602, b'\x42', 'EFFECT_ENDED_A'), (0x008045AC, b'\x51', 'EFFECT_ENDED_B')):
+    has(at, b'\x0f\xb6' + reg + bytes([num[name]]), 'lever 20: the game asks an effect the same: %s' % name)
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)

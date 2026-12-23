@@ -7,7 +7,8 @@
 #   - skill points per level-up 6 (the setting; the engine's own sum is replaced by the add-on);
 #   - Almost Perfect and No Weakness can no longer be taken; Intense Training can no longer be taken (the sum is 70 without it);
 #   - eight traits that moved SPECIAL or skill points do something else, Educated's new text, Logan's Loophole and Tag! off the
-#     list, the glasses, the bonus packs' menu off (traits.py; 23 records).
+#     list, the glasses, the bonus packs' menu off (traits.py; 23 records);
+#   - Datura Hide protects 3 points for 2 minutes (chems.py; 1 record).
 # NOT here any more (2026-12-22, F-513): "skills start at 0, SPECIAL hands out no skill points, no tag bonus". The 14
 # skill bases, the two multipliers and the tag bonus are the sum EVERY non-player character is made from: with them at
 # 0 a Raider read Guns 0 instead of 34. The add-on does it for the player alone now (its lever 8). Never put them back.
@@ -20,6 +21,7 @@
 import os, struct, sys
 import books_even
 import esm
+import chems
 import traits
 
 NAME = 'It Never Gets Old - Core Rules.esp'
@@ -120,12 +122,14 @@ def main():
     more, more_report = traits.make(masters_lower, new_id)
     more[b'PERK'] = perks + more[b'PERK']
     more[b'GMST'] = gmst
+    drinks, chem_report = chems.make(masters_lower)
+    more.update(drinks)
     plain = sum(len(v) for v in more.values())
     count = plain + len(more) + book_records + book_groups                # every record + every group
     head = sub(b'HEDR', struct.pack('<fiI', HEDR_VERSION, count, next_id)) + sub(b'CNAM', AUTHOR) + sub(b'SNAM', DESC)
     for m in masters_lower:
         head += sub(b'MAST', proper[m].encode() + b'\0') + sub(b'DATA', b'\0' * 8)
-    order = (b'GMST', b'ENCH', b'SPEL', b'CONT', b'NPC_', b'LVLI', b'CELL', b'DIAL', b'QUST', b'FLST', b'PERK')        # the order the game's own files use
+    order = (b'GMST', b'ENCH', b'SPEL', b'CONT', b'NPC_', b'ALCH', b'LVLI', b'CELL', b'DIAL', b'QUST', b'FLST', b'PERK')        # the order the game's own files use
     if set(order) != set(books) | set(more):
         sys.exit('a group of records has no place in the file, nothing written')
     blob = rec(b'TES4', 0, head) + b''.join(books[t] if t in books else grup(t, more[t]) for t in order)
@@ -133,7 +137,7 @@ def main():
     path = os.path.join(out_dir, NAME)
     with open(path, 'wb') as f:
         f.write(blob)
-    print('\n'.join(report + book_report + more_report))
+    print('\n'.join(report + book_report + more_report + chem_report))
     print('masters: ' + ', '.join(proper[m] for m in masters_lower))
     print('written: %s (%d bytes, %d records)' % (NAME, len(blob), plain + book_records))
 

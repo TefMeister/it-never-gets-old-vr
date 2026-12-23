@@ -66,7 +66,7 @@
 // LEVER 13 Armor is extra health (FO-031): its own file, ngo_armor_pool.cpp.
 // LEVERS 14 and 15 Armor conditions, creatures and robots (FO-046, FO-048): ngo_toughness.cpp.
 // LEVERS 16 to 18 The level-up screen can always be left, perk picks wait, Educated (FO-029, FO-050, FO-040): ngo_perk_page.cpp.
-// LEVER 19 The starter kit (FO-035): ngo_starter_kit.cpp.
+// LEVER 19 The starter kit (FO-035): ngo_starter_kit.cpp.   LEVER 20 Chems and drinks (FO-031): ngo_chems.cpp.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>

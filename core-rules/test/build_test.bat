@@ -1,5 +1,5 @@
 @echo off
-rem Builds out\test\perk_page_test.exe and starter_kit_test.exe (levers 16 to 19, run them as they are) and out\test\toughness_test.exe: the shipped ngo_toughness.cpp with its switches on, in a small program.
+rem Builds out\test\perk_page_test.exe , starter_kit_test.exe and chems_test.exe (levers 16 to 20, run them as they are) and out\test\toughness_test.exe: the shipped ngo_toughness.cpp with its switches on, in a small program.
 setlocal
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -property installationPath`) do set "VS=%%i"
@@ -13,3 +13,5 @@ cl /nologo /O2 /MT /W4 /wd4100 /wd4505 perk_page_test.cpp /Fo:..\out\test\ /Fe:.
 echo built perk_page_test.exe
 cl /nologo /O2 /MT /W4 /wd4100 /wd4505 starter_kit_test.cpp /Fo:..\out\test\ /Fe:..\out\test\starter_kit_test.exe /link /NOLOGO /MACHINE:X86 || exit /b 1
 echo built starter_kit_test.exe
+cl /nologo /O2 /MT /W4 /wd4100 /wd4505 chems_test.cpp /Fo:..\out\test\ /Fe:..\out\test\chems_test.exe /link /NOLOGO /MACHINE:X86 || exit /b 1
+echo built chems_test.exe

@@ -35,5 +35,9 @@ void StarterKitInstall();    // once, when the add-on loads
 void StarterKitLoaded(bool recordKnowsIt);     // a save was loaded (false: its record is older than the kit) or a new game started (true)
 void StarterKitCheck(bool menuOpen);           // at every rule check
 
+// ngo_chems.cpp (LEVER 20, FO-031: chems, drinks, perks and rewards that protect make every hit smaller)
+bool  ProtectionInstall();   // once, when the add-on loads, and only with lever 13 (a) on
+float AfterProtection(void* actor, float damage, const char** why);
+
 // ngo_armor_pool.cpp again
 void ArmorPoolReset();       // a save was loaded or a new game started: what is remembered about actors is dropped
