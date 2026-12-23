@@ -259,7 +259,7 @@ static int PermInt(int av) { void* o = Owner(); return ((OwnerInt_t)(*(void***)o
 // A SPECIAL stat's OWN points. Seen live 2026-12-22: a bobblehead's +1 is inside the permanent value (base 5 +
 // bobblehead = permanent 6), so the permanent value is own + world; only the base value is the player's own.
 static int OwnInt(int av)  { void* o = Owner(); return ((OwnerInt_t)(*(void***)o)[VT_BASE_INT])(o, av); }
-static int Level()         { void* o = Owner(); return ((OwnerLevel_t)(*(void***)o)[VT_LEVEL])(o); }
+int Level()                { void* o = Owner(); return ((OwnerLevel_t)(*(void***)o)[VT_LEVEL])(o); }
 static void ModSkill(int av, int by) { void* p = Player(); ((ModAV_t)(*(void***)p)[VT_PLAYER_MOD_AV])(p, av, (float)by, nullptr); }
 static bool AnyMenu() { double r = 0; if (!g_menuMode) return true; g_menuMode(nullptr, nullptr, nullptr, &r); return r != 0; }
 static void Say(const char* line) { if (g_console) g_console->RunScriptLine(line, nullptr); }
@@ -302,7 +302,7 @@ bool Write(DWORD at, const void* bytes, int n)
     FlushInstructionCache(GetCurrentProcess(), (void*)at, n);
     return true;
 }
-static DWORD RepointCall(DWORD site, DWORD expect, void* to, const char* what)   // -> the old target, 0 = left alone
+DWORD RepointCall(DWORD site, DWORD expect, void* to, const char* what)   // -> the old target, 0 = left alone
 {
     BYTE* p = (BYTE*)site;
     DWORD target = p[0] == 0xE8 ? site + 5 + *(LONG*)(p + 1) : 0;
@@ -734,5 +734,6 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
         Log("lever 7: %s", Write(BOOK_CHECK, patch, 7) ? "on (a book at a full skill waits unused)" : "could not be written");
     }
     ArmorPoolInstall();     // lever 13, in ngo_armor_pool.cpp
+    PerkPageInstall();      // lever 16, in ngo_perk_page.cpp
     return true;
 }

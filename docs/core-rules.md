@@ -460,26 +460,28 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 
 | # | What | State | ID |
 | --- | --- | --- | --- |
-| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | Tefa: "we'll change it"; what: open | FO-040 |
+| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 2 (it hands out the 23 missing skill points); Tefa decides | FO-040 |
 | 2 | Bobbleheads: a perk that cannot be got any other way, instead of points; 20 perks to think up | needs thinking with Tefa; which bobbleheads: to confirm | FO-039 |
 | 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
 | 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20) | FO-030 |
-| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect | proposal to Tefa first | FO-029 |
-| 6 | The starter kit, one for everyone: its contents | proposal to Tefa first | FO-035 |
+| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 1; Tefa decides | FO-029 |
+| 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | PROPOSAL WRITTEN 2026-12-23: `traits-and-kit-proposal.md` part 4; Tefa decides | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
 | 8 | The implant clinic refuses a stat at 10: our own version of that line | BUILT 2026-12-22 evening (rule 12, section 15), never started | FO-036 |
 | 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
-| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | to ask | FO-038 |
+| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | ASKED 2026-12-23: `traits-and-kit-proposal.md` part 3 (advice: off the list) | FO-038 |
 | 11 | Comprehension stays as it is (2 instead of 1); Retention, Swift Learner untouched | nothing to do, listed so it is not asked again | - |
 | 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | BUILT 2026-12-22 evening (rule 10, section 15), never started | FO-034 |
 | 13 | Quest skill rewards above the ceiling (Covert Ops, Survival Guru, the Speech talk): banked today | fine unless Tefa says otherwise | FO-034 |
-| 14 | Perks that only made sense with the old numbers, to go through one by one: Almost Perfect and No Weakness (off the list, done), Intense Training (off the list, done; see 3), skill-check perks with high SPECIAL needs at low levels | a read-through of all playable perks' requirements against the new start at 0 | FO-029 |
+| 14 | Perks that only made sense with the old numbers, to go through one by one: Almost Perfect and No Weakness (off the list, done), Intense Training (off the list, done; see 3), skill-check perks with high SPECIAL needs at low levels | READ 2026-12-23 (section 21): all 146 can be reached; one fault found, the level-up screen without a way out, fixed by rule 16, never started | FO-029 |
 | 15 | The first hours at SPECIAL 0: health 0 x Endurance + level, carry weight 150, action points 65: whether the health and carry formulas need a cushion | to feel in the game (Tefa) | FO-029 |
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
 | 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | PROPOSAL WRITTEN 2026-12-23: `chems-proposal.md`; Tefa decides | FO-031 |
 | 21 | The armor numbers, creatures and robots | BUILT, numbers agreed (`toughness-proposal.md`) and SWITCHED ON 2026-12-23, installed in the test profile, never started | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
+| 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | ASKED 2026-12-23: `traits-and-kit-proposal.md`, question 7 | FO-029 |
+| 23 | Impartial Mediation (+30 Speech at neutral karma) and Broad Daylight (+15 Sneak with the light on) at the skill's ceiling: rule 6 may bank their points and give them back each time they switch, with a message each time | to see in the game (section 21) | FO-034 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
 ## 13. The first desk start, 2026-12-22 afternoon (three short runs, simulator): what is proven, what is not
@@ -754,3 +756,58 @@ if bobbleheads become perks (FO-039).
 
 **In the game** (the one desk start): the load line of rule 14 (section 19); a plasma grenade on a robot: the hit's line ends in
 `robot, energy weapon`, a frag grenade's in `robot, normal weapon`; the gas station's mailbox holds two skill books.
+
+## 21. Every perk against the start from 0, and rule 16: 2026-12-23, no game started (`[compile-verified]`, `[inferred-static]`) (FO-029, FO-030, FO-035, FO-038, FO-040)
+
+Installed in the test profile only: add-on 5ef1d1969b26 (the plugin is unchanged, 7adb816bf1f1). The add-on it replaced is
+`core-rules/out/ngo_core_rules.installed-2026-12-23-1100-before-rule-16.dll`. The proposal that came out of the same reading:
+`traits-and-kit-proposal.md`.
+
+**The numbers** `[measured 2026-12-23]` from the installed files: 16 traits (two may be taken), 146 perks left on the list, a perk at **every**
+level (`iLevelsPerPerk` 1), so 49 picks. `tools/core_rules/perk_reach.py`: what each needs, what each does, `pick` = the count below.
+
+**All 146 can be reached** by level-up points alone `[verified-numerically 2026-12-23]`; 47 of them later than the level they are listed for, 11 by more than five levels.
+
+**The level-up screen could trap the player** `[inferred-static 2026-12-23]`. Its perk page wants as many picks as there are, "Done" is dead until
+then (`menus/levelup_menu.xml`: picked = wanted), a greyed perk cannot be clicked (0x00785AA0), and the list shows greyed perks
+(`bHideUnavailablePerks=0` in both profiles). Few perks ask for nothing: at level 5 there are three and all are taken by then. So a character
+with no stat at 4 yet, or whose first 4 is in Agility, Perception or Luck, has nothing to take at **level 5** and no way out. Strength or
+Charisma first: never. After level 5: never, in any of the ten ways counted.
+
+**Rule 16** (`core-rules/ngo_perk_page.cpp`): in front of the one call that goes from the skills to the perks (0x00785CF6 -> 0x00785830), it asks the
+game's own question ("requirements met and level high enough", the one the greying uses, 0x00785150) for every perk shown. None: the picks go to 0 and
+Done is alive, the greyed list stays to look at. Asked again at every Continue, because skill points just placed can bring a perk into reach; then the
+pick comes back. Setting the ini switch to 1 would also have done it, but then no perk ahead is ever shown.
+Tested outside the game with the shipped file: 9 of 9 cases (`core-rules/test/perk_page_test.cpp`). **The pick of such a level is lost** (list line 22).
+
+**In the game** (part of the one desk start): the load line `lever 16: on (a level-up with no perk in reach can be left)`. New character, one point
+in each stat, no stat at 4, up to level 5: `lever 16: level 5: none of the N perks shown can be taken: Done is open without a pick`, and Done
+closes the screen. If Done stays dead although the line is there, the screen reads its number somewhere else than 0x60: look at the page switch, not at the count.
+
+**Perks that give skill points for a while** `[hypothesis]`: Impartial Mediation and Broad Daylight are abilities, and lasting abilities sit in the value rule 6
+reads (seen with a bobblehead, section 16). At the ceiling rule 6 would then bank as many of the player's own points and give them back when the ability goes: nothing
+is lost, the perk does nothing there, and a message comes each time. One look: Sneak at its ceiling, light on, crouch, read the log's `lever 6` lines.
+Perks that raise a SPECIAL stat for a while (Night Person, Walker Instinct, Solar Powered) do not move a ceiling: it counts own and named world points only.
+
+**The skill sum of 983 stands** (section 20): none of the perks that sound like it (Gun Nut, Little Leaguer, Thief, Scoundrel, Daddy's Boy and Girl) gives skill
+points in this list. In My Footsteps gives 10 Sneak only while its companion is there.
+
+## 22. The field repair kit: how the game's repair screen works (read 2026-12-23, for FO-047 and FO-049; nothing built)
+
+From /gr's reading of the public rebuilt source, `external-research/topics/2026-12-23-how-the-repair-screen-picks-donors-and-works-out-the-result.md`
+(each step explained there). All seven addresses begin a function in our own program too, and the calls between them are as described `[measured 2026-12-23]`:
+
+| Step | Function | Called from |
+| --- | --- | --- |
+| may it be repaired | 0x00781860 | 0x00781783 |
+| the screen opens | 0x007B7020 | 0x007803AA, 0x007B5D1C |
+| who may be a donor (one "repair item group" call) | 0x007B6AA0 | 0x007B72F0 |
+| a row's preview | 0x007B57F0 | through the list |
+| **the formula** | 0x00648090 | **0x007B5901 (the preview) and 0x007B5DE2 (the repair), nobody else** |
+| the click, the donor goes | 0x007B5B40 | through the menu |
+| the repair | 0x007B5D80 | 0x007B5C45 |
+
+So merchants do not use this formula: changing it leaves them alone `[inferred-static]`. Weapons do use this screen: the rule has to ask for the
+item's type first. A road with less code: one shared repair list for every armor, power armor with its own `[hypothesis]`: the list's size limit is not checked.
+❓ **For Tefa, before the design: is what is left of the donor added in points or in per cent?** Points fit rule 14 (condition = extra health): a worn
+heavy armor then gives more than a worn jacket. My advice: points.

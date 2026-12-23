@@ -8,6 +8,8 @@ void  Log(const char* fmt, ...);
 bool  Same(DWORD at, const BYTE* expect, int n, const char* what);   // "are these still the game's own bytes"
 bool  Write(DWORD at, const void* bytes, int n);
 void* Player();
+int   Level();                                                       // the player's level
+DWORD RepointCall(DWORD site, DWORD expect, void* to, const char* what);   // a CALL goes to us -> its old target, 0 = left alone
 
 // ngo_armor_pool.cpp (LEVER 13, FO-031: armor is extra health)
 void ArmorPoolInstall();     // once, when the add-on loads
@@ -17,6 +19,9 @@ bool  IsCreature(void* actor);            // creatures and robots; false for the
 // ngo_toughness.cpp (LEVER 14, FO-046: every armor its own max condition; LEVER 15, FO-048: creatures and robots)
 void  ArmorConditions();     // once, after the data is loaded
 float DamageShare(void* actor, void* hit, const char** why);
+
+// ngo_perk_page.cpp (LEVER 16, FO-029: the level-up screen can always be left)
+void PerkPageInstall();      // once, when the add-on loads
 
 // ngo_armor_pool.cpp again
 void ArmorPoolReset();       // a save was loaded or a new game started: what is remembered about actors is dropped

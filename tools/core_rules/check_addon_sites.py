@@ -82,4 +82,16 @@ has(0x008D85EA, b'\x8b\x80' + struct.pack('<I', num['WEAPON_SKILL']), 'lever 15:
 has(0x009B660A, b'\x8b\x80' + struct.pack('<I', num['WEAPON_RESIST']), 'lever 15: what resists a weapon\'s damage is there')
 say(call_target(0x009B6443) == 0x009B6600, 'lever 15: ... and the game\'s own hit maths asks the hit\'s weapon for it')
 has(0x009B5292, b'\x8b\x49' + bytes([num['HIT_WEAPON']]), 'lever 15: a hit\'s weapon is there')
+src = open(os.path.join(folder, 'ngo_perk_page.cpp'), encoding='utf-8').read()
+num = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'\b([A-Z_0-9]+)\s*=\s*(0x[0-9A-Fa-f]+)', src)}
+say(call_target(num['CALL_NEXT_PAGE']) == num['FN_SET_PAGE'], 'lever 16: Continue calls the page switch there')
+say(sorted(exe.calls(num['FN_SET_PAGE'])) == [0x007850DD, 0x00785CF6, 0x00785D25] and not exe.refs(num['FN_SET_PAGE']),
+    'lever 16: the page switch has three callers (made, Continue, Back), none hidden')
+has(0x00785CEF, b'\x83\xc1\x01', 'lever 16: ... and that call goes one page FORWARD')
+has(num['FN_PERK_OK'], bytes(arr('PERK_OK_BYTES')), 'lever 16: the perk test\'s bytes are the game\'s own')
+say(call_target(0x007864EE) == num['FN_PERK_OK'], 'lever 16: the game greys its perk list with the same test')
+has(0x0078508C, b'\xc7\x40' + bytes([num['MENU_PERK_PICKS']]) + b'\x01\0\0\0', 'lever 16: the screen starts with one pick, there')
+has(0x007858B9, b'\x8b\x4c\x90' + bytes([num['MENU_PERK_PICKS'] - 4]), 'lever 16: the page switch reads the picks from there (page 1)')
+has(0x00785099, b'\x81\xc1' + struct.pack('<I', num['MENU_PERK_LIST']), 'lever 16: the perks shown are listed there')
+has(0x006AABFA, b'\x8a\x40' + bytes([num['PERK_MIN_LEVEL']]), 'lever 16: a perk\'s lowest level is there')
 print('RESULT:', 'all as expected' if ok else 'FAILED'); sys.exit(0 if ok else 1)

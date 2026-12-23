@@ -27,7 +27,7 @@ most of run 1 (off for the Nerd Rage reading); every stat written from the conso
 
 `ShowSPECIALBookMenu` typed in run 1 OPENED the baby book although the log said "command slot is ours now". Cause:
 xNVSE runs every script command from its own copy of the command table, made before add-ons load, so a slot changed in
-the game's table is dead data `[inferred from the behaviour; verified-live that the slot swap had no effect, n=1]`.
+the game's table is dead data `[hypothesis]`; that the slot swap had no effect is seen `[verified-live 2026-12-22, n=1]`.
 Fix: `EntryJump` in `ngo_core_rules.cpp` writes a jump at the first bytes of the two commands themselves
 (0x005CEFE0, 0x005CF5E0, both begin `55 8B EC 51 83`; the command never has to run again, so nothing is kept).
 `check_addon_sites.py` checks those bytes too (17 checks, all as expected). After the fix, run 2: the screen does not
