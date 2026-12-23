@@ -27,7 +27,8 @@ our own words; nothing copied.
 - **"Its remaining condition is added to the player's armor"** is step 5. The formula is called in two places, step 4 (what
   the player sees) and step 7 (what is written), so changing the one function keeps the two in step. ⚠️ **Percent or
   points?** The game works in percent of each item's own full health; "remaining condition is added" in points would make a
-  worn heavy armor worth more than a worn jacket. That is a design question for Tefa.
+  worn heavy armor worth more than a worn jacket. **Answered by Tefa 2026-12-23:** points, but only a share of what the donor has left,
+  by the donor's class: light 25 %, medium 50 %, heavy 75 %.
 - **"The kit is used up each time"** is step 6, right beside the line that removes the donor: one more removal there.
 - **"Needs a kit"** is step 1: no kit, no Repair button.
 - **Power armor only with power armor (FO-049)** is one more test in step 3.
