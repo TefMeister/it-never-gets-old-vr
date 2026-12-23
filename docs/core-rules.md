@@ -48,7 +48,7 @@ this file: a new or removed skill book or SPECIAL source shows up as a differenc
 | Almost Perfect (level 50 perk, TTW) | sets all seven to 9 | all | `DLC03CreatorQuest`; must go or it breaks the whole idea |
 | No Weakness (level 44 perk, TTW) | lifts every stat under 5 to 5 | all | the same; must go |
 | Lonesome Road ending | not found in the scripts | - | ❓ I remembered a free SPECIAL point there; no script line hands one out. To check in the game before it is counted. |
-| Lucky 8-Ball (quest item) | +1 while carried | Luck | an item, not a permanent point |
+| Lucky 8-Ball (quest item) | +1 FOR GOOD once picked up | Luck | `[measured 2026-12-23]` corrected: the line that takes it away again is switched off in this list, so it is a 71st point nobody counted (deep check DC-004). `[disproved 2026-12-23]` "+1 while carried, not a permanent point" |
 
 Not counted because they come and go: Solar Powered, Atomic!, Night Person, Nerd Rage, Alertness, Walker Instinct,
 companion perks (Clover +1 Luck, Cross +1 Agility), clothing, drugs, food.
@@ -840,6 +840,11 @@ where the class sits in the armor record (neither looked up yet).
 - Merchants do not repair power armor (their repair does not use the formula above: a piece of work of its own). Worn-out power armor is not used up to
   repair ordinary armor.
 - Still to do for the design: a list of every power armor in the load order, sorted by side, for Tefa to look over.
+
+**Two small points left for the design** (from the research hand-off of 2026-12-23, folded in here): a set of parts never lifts a suit above its own
+full condition, and a set used on a suit missing less than 25 % is used up whole `[hypothesis]` (the plain reading, not said by Tefa); whether power
+armor HELMETS follow the same rule is still open. Before the repair kit is built, know that most ordinary helmets are never found by a head hit
+(deep check DC-001).
 
 ## 23. Tefa's answers, 2026-12-23 early afternoon (word for word), and what they decide
 
