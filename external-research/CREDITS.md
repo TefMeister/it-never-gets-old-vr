@@ -38,3 +38,11 @@ promptly.
 - **momusdigital and the fnvdecomp.com contributors**, fnv_decomp (wind fields, SpeedTree wind; clang header work by NoahBPeterson) — https://github.com/momusdigital/fnv_decomp
 - **df4l**, FNVVR Reborn releases v1.1.0 to v1.2.2, with the reporters and suggesters named there (KainClozed, Darth-Postal, joschi127) — https://github.com/df4l/FNVVR/releases
 - **HUNK2**, fnv-mcp (checked, no change since 0.5.2b) — https://github.com/HUNK2/fnv-mcp
+
+## Sources (2026-12-23)
+
+- **momusdigital** and the fnv_decomp contributors (CC0), the repair screen, inventory check and formula sources, read online: https://github.com/momusdigital/fnv_decomp
+- **MCassador**, FalloutNewVegas-VR: https://github.com/MCassador/FalloutNewVegas-VR
+- **joschi127**, FNVVR-Test-Bridge: https://github.com/joschi127/FNVVR-Test-Bridge
+- **df4l**, FNVVR Reborn v1.2.3 release notes: https://github.com/df4l/FNVVR/releases
+- **ethanfel**, TTWVR-Clutter-Distractions and TTWVR-Alcohol
