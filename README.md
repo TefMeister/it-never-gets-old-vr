@@ -2,60 +2,80 @@
 
 An upcoming Wabbajack modlist.
 
-## How we work
+**Our own modlist for playing Fallout 3 and Fallout: New Vegas as one game in virtual reality.** It is built up by
+hand, one mod at a time, with our own rules for how the game plays. It is not a port or a VR version of anybody else's
+modlist.
 
-- **The VR mod and the base list are never edited in place.** Whatever we change lives in our own small mods
-  (`bridge-mods/`, the "Bridge" mods) placed on top, so every change can be seen and taken out again.
-- **Fixed versions:** TTWVR 1.0.0 (the DLL of 2026-11-08) and the base list's V6.1.0. Since 2026-11-12 TTWVR may be
-  changed by us where that is what makes the list work in VR, always as our own mod on top of the untouched original.
-- **Every step is a recipe a script can repeat** (`tools/`), and each launch's logs are kept (`runs/`, scrubbed).
-- **Tested as a ladder:** the list is switched back on group by group, each group as its own Mod Organizer profile,
-  flat and in the headset (`tools/ladder.py`, `tools/ladder_groups.py`).
+> **Not released yet.** VR can cause severe motion sickness and discomfort. Take breaks, and stop at once if you feel
+> unwell.
 
-## Where it stands
+## What it is
 
-- Work in progress: the list is being switched back on group by group on top of the VR mod, with our fixes (water,
-  sky, menus, picture settings), tested on a Quest 3 through Virtual Desktop and on the desk with the OpenXR
-  Simulator. `NOTEBOOK.md` says what has been tested where.
-- **2026-11-20:** the list got its own name and look: a full copy under the new name, Tefa's poster behind Mod
-  Organizer and on the main menu, an American poster font (Racing Sans One) on the manager and the menu.
+- **The game:** Tale of Two Wastelands (Fallout 3 and New Vegas in one), on your own copies of both games.
+- **The VR:** KUPOkinz's Tale of Two Realities (TTWVR), used exactly as he publishes it. Whatever we change sits on
+  top as a small mod of our own, so his part stays his and every change of ours can be taken out again.
+- **The mods:** each one is picked, added on its own, tried and written down before the next. The full list, with
+  versions and links, is in [`docs/ttw-vr-mod-trail.md`](docs/ttw-vr-mod-trail.md).
+- **Our own rules** ([`docs/core-rules.md`](docs/core-rules.md)): a character starts with nothing and can only be
+  maxed out by finding everything there is to find. Every stat and skill starts at 0, a skill can only grow as high as
+  its stat allows, every skill has the same number of books, armor takes the damage before your health does, and robots
+  need energy weapons.
+
+## Where it stands (2026-12-23)
+
+- **The base plays in a real headset** (since 2026-12-08): both wastelands, with our own
+  fixes for the sky and the water.
+- **The rules run in the game** on our test setup: the starting stats, the points per level, the skill ceilings and
+  the bobbleheads work there. They are switched off in the list itself until a new character has been played through.
+- **Built, not started in the game yet:** armor as extra health, tougher creatures and robots, the even skill books,
+  the changed traits and the starter kit.
+- **Still to make:** repairing armor in the field, simple crafting, and the Wabbajack file itself.
+
+[`INSTALL.md`](INSTALL.md) is the step-by-step guide for anyone. It is kept up to date while the list is being made,
+and marks the parts that are not ready.
 
 ## Files
 
-- `NOTEBOOK.md`: the dated log of everything done and what came of it.
-- `FAULTS.md`: the fault ledger, in the order faults must be sorted.
-- `bridge-mods/`: our own MO2 mods and what each one does.
-- `tools/`: the ladder, the run collector, the conflict report, the menu and font builders, the Mod Organizer look
-  (`mo2_style_ingo.py`), the rename (`ingo_rename.py`), the water and sky tools.
-- `modding-notes/`, `docs/`, `engine-research/`, `external-research/`: findings, plans and outside sources.
-- `reports/`: which files the VR mod and the list both supply, and who wins.
+- [`INSTALL.md`](INSTALL.md): how to install it, step by step, for someone who has never modded a game.
+- [`docs/ttw-vr-mod-trail.md`](docs/ttw-vr-mod-trail.md): every mod in the list, its version, where it comes from, and
+  every setting we changed.
+- [`docs/core-rules.md`](docs/core-rules.md) and [`core-rules/`](core-rules/): our rules, and the code that makes them.
+- [`docs/our-work-by-mod.md`](docs/our-work-by-mod.md): everything we made ourselves, sorted by the mod it belongs to.
+- [`docs/ttwvr-controls.md`](docs/ttwvr-controls.md): how to play it, button by button.
+- [`docs/wabbajack-packing.md`](docs/wabbajack-packing.md): how it will be packed.
+- [`evp/`](evp/): the link to our helper app, Enhanced VR Presence. [`tools/`](tools/): the builders and checks.
+- [`modding-notes/`](modding-notes/), [`engine-research/`](engine-research/),
+  [`external-research/`](external-research/), [`NOTEBOOK.md`](NOTEBOOK.md), [`FAULTS.md`](FAULTS.md),
+  [`runs/`](runs/), [`reports/`](reports/), [`bridge-mods/`](bridge-mods/): the working notes. Those from November 2026
+  are about the first try, described below.
+
+## History
+
+The project began on 2026-11-09 as an attempt to make an existing modlist, SpringHeelJon's Begin Again, work with the
+VR mod. That was given up on 2026-12-06. Two days later it started again from a clean Tale of Two Wastelands, as a list
+of our own. No file of Begin Again's is in it; we did read which public mods it uses, for ideas. Notes from before
+2026-12-08 describe the first try, under the names it had then (`ba-ttr-vr-bridge`, Atomic Fork VR).
 
 ## Credits
 
-Tefa's own modlist for playing **Tale of Two Wastelands** (Fallout 3 and New Vegas as one game) in virtual reality,
-with **Tale of Two Realities (TTWVR)** as the VR mod underneath. This is our own work: the list's VR setup, its
-fixes, its look and every tool in this repository were made here.
-
-**Built upon the work of others:** the mod selection and the list's own patches come from
-SpringHeelJon's Begin Again modlist, which this list builds upon with his permission. This list is **not
-affiliated with or endorsed by Begin Again or its author**; please do not take questions or faults about this list
-to him, or to KUPOkinz (TTWVR) or the TTW team. Open an issue here instead.
-
-Earlier names of this project: `ba-ttr-vr-bridge` (2026-11-09), Atomic Fork VR (2026-11-19). Dated notes in this
-repository keep the name that was current when they were written; the raw logs in `runs/` are left as recorded.
-
-- **SpringHeelJon**: the Begin Again modlist, whose mod selection, patches, merges and settings this list builds
-  upon. Thank you for allowing it.
-- **KUPOkinz**: Tale of Two Realities (TTWVR), the VR conversion this whole list runs on.
+- **KUPOkinz**: Tale of Two Realities (TTWVR), the VR this whole list runs on.
 - **The TTW team**: Tale of Two Wastelands.
-- **Every author of every mod in the list**: the list is made of your work; each mod keeps its own page and credit
-  on Nexus Mods.
+- **Every author of every mod in the list**: each mod keeps its own page and credit; they are named and linked in
+  [`docs/ttw-vr-mod-trail.md`](docs/ttw-vr-mod-trail.md).
+- **The Best of Times** (moddinglinked.com): the setup guide our base follows.
+- **SpringHeelJon**: Begin Again, where this project started and which gave us ideas for mods. This list is not
+  affiliated with or endorsed by Begin Again or its author.
 - **Trosski**: the see-through Mod Organizer style our look is built on. **Mod Organizer 2**, **xNVSE**,
   **Wabbajack** and their teams.
 - **momusdigital and the fnvdecomp.com contributors**: [fnv_decomp](https://github.com/momusdigital/fnv_decomp)
   (CC0), the decompiled New Vegas program we read to understand the game, and
   [f3_decomp](https://github.com/momusdigital/f3_decomp) (CC0) for comparing with Fallout 3.
+- **HUNK2**: [fnv-mcp](https://github.com/HUNK2/fnv-mcp) (MIT), the live connector we test with. It is not part of the
+  list.
 - Fonts: Racing Sans One, Alfa Slab One and the other samples in `tools/fonts/` are under the SIL Open Font License
   (licences beside them).
 
-If you should be credited here and are not, please open an issue.
+Please do not take questions or faults about this list to any of them. Open an issue here instead. If you should be
+credited here and are not, please open an issue too.
+
+An unofficial, non-commercial fan project. You need your own copies of both games; no game files are included.

@@ -1,9 +1,11 @@
 # Bridge mods
 
-Our own small MO2 mods for IT NEVER GETS OLD WHEN SOMETHING BLOWS UP IN VR!, kept here as their source. Each
-folder is copied as it is into `<list folder>\mods\` and switched on in the rung profiles (`tools/ladder_groups.py`
-`BRIDGE_MODS` keeps them on in every rung, VR and flat alike). The base list's and TTWVR's own files are never edited.
-Rows written before 2026-11-20 describe the list as it was then (named Atomic Fork VR).
+Our own small Mod Organizer mods, kept here as their source. The table was written for the first try of November 2026
+(see "History" on the [front page](../README.md)), so "rung", "the list" and "the base list" in it mean that setup, and
+the names are the ones it had then.
+
+**In today's list only `Bridge - Stewie grabbed weight off` comes from this folder.** Everything we make now is listed in
+[`docs/our-work-by-mod.md`](../docs/our-work-by-mod.md); the other rows are kept, not used.
 
 | mod | what it does | why |
 | --- | --- | --- |
