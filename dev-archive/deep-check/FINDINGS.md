@@ -17,7 +17,7 @@ Nothing found in the files read.
 
 ### Wrong in play
 
-- **DC-001 · CERTAIN · most helmets protect nothing** `[inferred-static 2026-12-23]`, the count `[measured]`
+- **DC-001 · CERTAIN · on the board as FO-051 (F-547) · most helmets protect nothing** `[inferred-static 2026-12-23]`, the count `[measured]`
   What the player would see: a combat helmet, a metal helmet, a riot helmet or an NCR trooper's helmet does nothing. A shot in
   the head goes straight to health, the helmet never wears, for the player and for every enemy. Only 45 of the 207 playable
   helmets and hats that can wear out work (power armor helmets and other pieces that cover the head or the hair).
@@ -34,7 +34,7 @@ Nothing found in the files read.
   Fix idea: ask "worn in this slot" (0x00891B90) ourselves for 0, 1, 10 (hat), 9 (headband), 14 (mask), and take the piece with
   the most condition left. Do DC-006 in the same step.
 
-- **DC-002 · CERTAIN · a save without its partner file is taken for a new game** `[inferred-static 2026-12-23]`
+- **DC-002 · CERTAIN · on the board as FO-052 (F-548) · a save without its partner file is taken for a new game** `[inferred-static 2026-12-23]`
   What the player would see: a level 30 character loaded from a save that was copied or restored without its `.nvse` file gets
   29 SPECIAL points for nothing, can get the 3 start points a second time, and the starter kit again if the vault was left.
   Where: `ngo_core_rules.cpp` OnNewGame (651). xNVSE calls it for a real new game AND when a save's `.nvse` file is missing or
@@ -44,7 +44,7 @@ Nothing found in the files read.
   Fix idea: at the first rule check after "new game", a level above 1 is treated like a save without our record.
   Our own save tools (`ingo_saves.py`, `save_rename.py`) copy both files, so they do not cause it.
 
-- **DC-003 · CERTAIN · armor no longer protects arms, legs and head from being crippled** `[inferred-static 2026-12-23]`
+- **DC-003 · CERTAIN · on the board as FO-053 (F-549) · armor no longer protects arms, legs and head from being crippled** `[inferred-static 2026-12-23]`
   What the player would see: whole armor on, no health lost, and still a crippled leg after a few hits, sooner than in the
   game as it ships.
   Where: rule 13 makes Damage Resistance and Threshold read 0. The limb share of a hit is worked out from what those two leave
@@ -55,7 +55,7 @@ Nothing found in the files read.
   (`docs/toughness-proposal.md`: "only its health is protected").
   Fix idea: cut the limb share by the same part of the hit that the armor stopped. Tefa's word first.
 
-- **DC-004 · CERTAIN · one Luck point too many in the count** `[measured 2026-12-23, the script]`
+- **DC-004 · CERTAIN · on the board as FO-054 (F-550) · one Luck point too many in the count** `[measured 2026-12-23, the script]`
   What the player would see: every stat full one point early; or, with Luck already full, a point that does nothing.
   Where: the Lucky 8-Ball. `docs/core-rules.md` (the table of section 1) says "+1 while carried, an item, not a permanent
   point". In this list its script gives the ability when the ball is picked up and the line that takes it away is switched
@@ -79,7 +79,7 @@ Nothing found in the files read.
   deletes it after use (0x0089D34B calls 0x004459E0 with 1). We never do.
   Fix idea: the same delete call at the end of our step, for every record asked for. Together with DC-001.
 
-- **DC-007 · CERTAIN · the log silently loses lines while somebody reads it** `[measured 2026-12-23]`
+- **DC-007 · CERTAIN · on the board as FO-055 (F-551) · the log silently loses lines while somebody reads it** `[measured 2026-12-23]`
   What it does: the whole next desk start is judged by `ngo_core_rules.log`. Its writer opens the file for itself alone, so
   while another program has it open the line is lost and nothing says so (a small program with the shipped code: nobody
   reading = written, a reader open = LOST, reader gone = written again).
