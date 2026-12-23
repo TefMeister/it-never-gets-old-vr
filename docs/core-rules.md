@@ -460,16 +460,16 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 
 | # | What | State | ID |
 | --- | --- | --- | --- |
-| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | DECIDED 2026-12-23: 1 extra skill point per level-up until 23 are given (`traits-and-kit-proposal.md` part 2); to build | FO-040 |
+| 1 | Educated: a new effect (today it does nothing: skill points are a fixed 6) | BUILT 2026-12-23 (rule 18, section 24), installed in the test profile, never started: 1 extra skill point per level-up until 23 are given | FO-040 |
 | 2 | Bobbleheads: a perk that cannot be got any other way, instead of points; 20 perks to think up | needs thinking with Tefa; which bobbleheads: to confirm | FO-039 |
 | 3 | The sums, once 2 is settled: SPECIAL (maybe Intense Training back with 7 ranks), skill points per level-up, the books | waits for 2 | FO-029, FO-030 |
 | 4 | The same number of books for every skill: 32 | BUILT 2026-12-23 (section 20), installed in the test profile, never started; 23 skill points are left to hand out (section 20): Educated gives them (line 1) | FO-030 |
-| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | DECIDED 2026-12-23: the table in `traits-and-kit-proposal.md` part 1, Logan's Loophole off the list; to build | FO-029 |
+| 5 | The eight traits that touch SPECIAL or skills (Small Frame, Four Eyes, Good Natured, Skilled, Claustrophobia, Early Bird, Hoarder, Hot Blooded): each gets a changed effect. And Logan's Loophole, which ends all points at level 30 | BUILT 2026-12-23 (section 24, the table in `traits-and-kit-proposal.md` part 1; Logan's Loophole off the list), installed in the test profile, never started | FO-029 |
 | 6 | The starter kit, one for everyone: its contents; and the four free bonus packs offered after the vault | DECIDED 2026-12-23: the kit as listed in `traits-and-kit-proposal.md` part 4, the four packs gone; to build | FO-035 |
 | 7 | A world SPECIAL point for a stat already at 10 becomes a free point | needs one reading in the game, then built | FO-036 |
 | 8 | The implant clinic refuses a stat at 10: our own version of that line | BUILT 2026-12-22 evening (rule 12, section 15), never started | FO-036 |
 | 9 | Lonesome Road's ending: the free point stays, its extra tag skill is already swallowed by rule 3; TTW's "only while a stat is under 10" check to be seen | to see in the game | FO-029 |
-| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | DECIDED 2026-12-23: off the list; to build | FO-038 |
+| 10 | The Tag! perk (level 16) does nothing any more: new effect or off the list | BUILT 2026-12-23: off the list (section 24), never started | FO-038 |
 | 11 | Comprehension stays as it is (2 instead of 1); Retention, Swift Learner untouched | nothing to do, listed so it is not asked again | - |
 | 12 | The level-up screen should refuse skill points above the ceiling (today they are banked) | BUILT 2026-12-22 evening (rule 10, section 15), never started | FO-034 |
 | 13 | Quest skill rewards above the ceiling (Covert Ops, Survival Guru, the Speech talk): banked today | fine unless Tefa says otherwise | FO-034 |
@@ -480,7 +480,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 20 | What gave Damage Resistance or Damage Threshold and does nothing now: nine things to eat and drink (Med-X, Slasher, Battle Brew, whiskey, irradiated whiskey, two tequilas, Datura Hide, Nuka-Cola Quartz), Nerd Rage's +15, half of Atomic!, the small DR rewards (Barkskin, the Survival perks, Pitt Fighter, Superior Defender, two bobblehead extras). ⚠️ Corrected 2026-12-23: Toughness, Stonewall, the Sub-Dermal Armor implant and 11 more perks are NOT dead: they act through a perk step of their own, which rule 13 leaves alone `[inferred-static]` | DECIDED 2026-12-23: the one rule, before the armor, the numbers as listed (`chems-proposal.md`); to build | FO-031 |
 | 21 | The armor numbers, creatures and robots | BUILT, numbers agreed (`toughness-proposal.md`) and SWITCHED ON 2026-12-23, installed in the test profile, never started | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
-| 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | DECIDED 2026-12-23: it waits for the next level-up; to build | FO-029 |
+| 22 | A perk pick that finds nothing to take: it is lost today; should it wait for the next level-up? | BUILT 2026-12-23: it waits for the next level-up (rule 17, section 24), never started | FO-029 |
 | 23 | Impartial Mediation (+30 Speech at neutral karma) and Broad Daylight (+15 Sneak with the light on) at the skill's ceiling: rule 6 may bank their points and give them back each time they switch, with a message each time | to see in the game (section 21) | FO-034 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -859,3 +859,21 @@ table, written down there a second time. `mutate_plugin.py` plants thirteen mist
 
 **In the game** (new character): the trait screen has 15 traits, no Logan's Loophole; each of the eight shows its new text; `player.hasperk`
 for one of them and the Pip-Boy's effects show no SPECIAL change; after Vault 101 no pack menu comes.
+
+### Batch 2: Educated, and a perk pick that waits (add-on only; FO-040, FO-050)
+
+- **Rule 18, Educated:** 1 skill point more at every level-up (7 instead of 6) until 23 are given, counted in the save. Taken at level 4 it is done
+  at level 27. It goes in before the room under the ceilings is looked at, so a point without room is carried like the others.
+- **Rule 17, the waiting pick:** a perk pick that finds nothing in reach is kept in the save and offered at the next level-up, on top of that
+  level's own. The page then says 2 picks (or more), never more than there are perks in reach; what is left waits on. A message says so.
+- **Two picks in one level-up needed one more change:** the game's click takes the mark off every other perk first. Ours leaves the marks while
+  there is room; with all picks used, a new click takes the place of one. With one pick it is the game's own click.
+- At level 50 there is no later screen: a pick left over there is lost, and the message says that.
+- Saves from before today still load: what they do not have yet counts as nothing given, nothing waiting.
+
+Checked: `perk_page_test.cpp` runs the shipped file against made-up screens (34 cases); `mutate_addon.py` (new) builds the add-on's rules with one mistake each
+and wants the test to fail: 11 of 11 caught. `check_addon_sites.py`: 84 spots in the game's program are what the add-on expects.
+
+**In the game** (`ngo_core_rules.log`): `lever 17: on (... several can be used in one level-up)`; with the points spread at level 5 `picks: 1 on the page + 0
+waiting -> 0 now, 1 wait`, Done closes the screen and the message comes; at level 6 `1 + 1 -> 2 now`: two perks can be marked, Done, both
+are in the Pip-Boy; with `player.addperk 31DD8` the next level-up shows 7 points and `Educated: +1 skill point (1 of 23 given)`; save, load, the numbers are back.

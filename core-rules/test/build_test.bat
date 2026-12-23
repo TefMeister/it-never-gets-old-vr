@@ -1,5 +1,5 @@
 @echo off
-rem Builds out\test\perk_page_test.exe (lever 16, run it as it is) and out\test\toughness_test.exe: the shipped ngo_toughness.cpp with its switches on, in a small program.
+rem Builds out\test\perk_page_test.exe (levers 16 to 18, run it as it is) and out\test\toughness_test.exe: the shipped ngo_toughness.cpp with its switches on, in a small program.
 setlocal
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 for /f "usebackq delims=" %%i in (`"%VSWHERE%" -latest -products * -property installationPath`) do set "VS=%%i"

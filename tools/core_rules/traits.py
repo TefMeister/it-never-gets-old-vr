@@ -9,7 +9,7 @@
 # Nine effects of glasses gave Perception to whoever has Four Eyes. Perception is a fixed budget now, so that line asks for a
 # second rank nobody can have: the glasses then do what they do today for a player without the trait. The "headgear" one
 # has a second line, +1 Perception without the trait: that one is now for everybody.
-# The add-on hands out Educated's points (core-rules/ngo_educated.cpp); here it only gets its new text.
+# The add-on hands out Educated's points (core-rules/ngo_perk_page.cpp); here it only gets its new text.
 # NOTE Here and Now ("a level at once") hands out the missing experience; at night an Early Bird gets a tenth less of it.
 import struct
 import esm

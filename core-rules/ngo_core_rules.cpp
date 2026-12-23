@@ -62,10 +62,10 @@
 //          is loaded and before any dialogue runs, the 10 in those conditions becomes 11 in memory (data, no code):
 //          the refusal can never be true, the offer always is. The implant's point then meets lever 9, which frees
 //          one of the player's own points. Whatever plugin wins those lines, the change is made on the loaded line.
-// NOT here yet (docs/core-rules.md section 15): the changed traits, the starter kit.
 // Log: Documents\My Games\FalloutNV\ngo_core_rules.log
 // LEVER 13 Armor is extra health (FO-031): its own file, ngo_armor_pool.cpp.
-// LEVERS 14 and 15 Armor conditions, creatures and robots (FO-046, FO-048): ngo_toughness.cpp, switched off.
+// LEVERS 14 and 15 Armor conditions, creatures and robots (FO-046, FO-048): ngo_toughness.cpp.
+// LEVERS 16 to 18 The level-up screen can always be left, perk picks wait, Educated (FO-029, FO-050, FO-040): ngo_perk_page.cpp.
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -191,7 +191,7 @@ struct Serialization { UINT32 version;
     bool (*GetNextRecordInfo)(UINT32*, UINT32*, UINT32*); UINT32 (*ReadRecordData)(void*, UINT32); };
 enum { IFACE_SERIALIZATION = 0, IFACE_CONSOLE = 1, IFACE_MESSAGING = 2 };
 enum { MSG_EXIT_TO_MENU = 2, MSG_PRELOAD = 6, MSG_POSTLOAD = 8, MSG_NEWGAME = 14, MSG_DEFERRED = 18, MSG_LOOP = 20 };
-static const UINT32 RUNTIME_1_4_0_525 = 0x040020D0, RECORD_TYPE = 'NGOC', RECORD_VERSION = 2;
+static const UINT32 RUNTIME_1_4_0_525 = 0x040020D0, RECORD_TYPE = 'NGOC', RECORD_VERSION = 3;
 
 // ---- state (per save) ----
 struct State {
@@ -202,9 +202,12 @@ struct State {
     UINT32 specialZeroed;      // the start screens were turned into "all seven to 0"
     INT32  bank[AV_SKILLS];    // skill points held above the ceiling
     UINT32 carrySkill;         // level-up skill points that found no room under the ceilings (record version 2)
+    MoreState more;            // Educated's points, waiting perk picks, the starter kit (record version 3)
 };
-static const UINT32 STATE_SIZE_V1 = sizeof(State) - sizeof(UINT32);
+static const UINT32 STATE_SIZE_V1 = offsetof(State, carrySkill), STATE_SIZE_V2 = offsetof(State, more);
+static_assert(STATE_SIZE_V1 == 76 && STATE_SIZE_V2 == 80 && sizeof(State) == 92, "an older save's record would no longer be read");
 static State g_state;
+MoreState& More() { return g_state.more; }
 static int   g_zeroGuard, g_tick, g_inGame;
 static int   g_world[7];                 // the world's points per stat, counted at every rule check (lever 9)
 static UINT32 g_offered;                 // points the open SPECIAL screen was opened with (lever 5)
@@ -250,6 +253,11 @@ void Log(const char* fmt, ...)
     va_list a; va_start(a, fmt); vfprintf(f, fmt, a); va_end(a);
     fputc('\n', f); fclose(f);
 }
+void* FormById(DWORD id)        // the answer is checked: a form whose own id is the id asked for
+{
+    char* form = (char*)((FormById_t)FN_FORM_BY_ID)(id);
+    return form && *(DWORD*)(form + FORM_ID) == id ? form : nullptr;
+}
 static bool Few(int& counter) { return counter++ < LOG_REPEATS; }
 
 // ---- the player ----
@@ -262,7 +270,7 @@ static int OwnInt(int av)  { void* o = Owner(); return ((OwnerInt_t)(*(void***)o
 int Level()                { void* o = Owner(); return ((OwnerLevel_t)(*(void***)o)[VT_LEVEL])(o); }
 static void ModSkill(int av, int by) { void* p = Player(); ((ModAV_t)(*(void***)p)[VT_PLAYER_MOD_AV])(p, av, (float)by, nullptr); }
 static bool AnyMenu() { double r = 0; if (!g_menuMode) return true; g_menuMode(nullptr, nullptr, nullptr, &r); return r != 0; }
-static void Say(const char* line) { if (g_console) g_console->RunScriptLine(line, nullptr); }
+void Say(const char* line) { if (g_console) g_console->RunScriptLine(line, nullptr); }
 static int Clamp(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
 
 static int Ceiling(int skill)   // skill = 0..13
@@ -353,12 +361,13 @@ static void __cdecl SkillPointsStep(int, void*, float* value)
 {
     static int n;
     float before = *value;
-    int want = SKILL_POINTS_PER_LEVEL + (int)g_state.carrySkill, give = want, room = -1, level = Level();
+    int extra = LevelUpExtraPoints();               // lever 18: Educated
+    int want = SKILL_POINTS_PER_LEVEL + extra + (int)g_state.carrySkill, give = want, room = -1, level = Level();
     if (g_tileSetFloat && level < LEVEL_CAP) { room = SkillRoom(); if (give > room) give = room; }   // lever 10 (a)
     g_state.carrySkill = (UINT32)(want - give);
     *value = (float)give;
-    if (Few(n)) Log("lever 2: skill points this level-up: the game's sum %.0f -> %d (%d + %d carried)", before, give,
-                    SKILL_POINTS_PER_LEVEL, want - SKILL_POINTS_PER_LEVEL);
+    if (Few(n)) Log("lever 2: skill points this level-up: the game's sum %.0f -> %d (%d + %d from Educated + %d carried)", before, give,
+                    SKILL_POINTS_PER_LEVEL, extra, want - SKILL_POINTS_PER_LEVEL - extra);
     if (room >= 0 && Few(n)) Log("lever 10: level %d, room under the ceilings %d: %d handed out, %u carried to the next level-up",
                                  level, room, give, g_state.carrySkill);
     if (room < 0 && Few(n)) Log("lever 10: off for this screen (%s): points may go above a ceiling, lever 6 banks them",
@@ -536,8 +545,8 @@ static void ClinicSellsAtTen()  // once, after the data is loaded: "own points =
         Log("lever 12: the form lookup at 0x%08X was rewritten by another add-on: used as it is, its answers are checked", FN_FORM_BY_ID);
     int lines = 0, changed = 0;
     for (DWORD id : CLINIC_LINES) {
-        char* info = (char*)((FormById_t)FN_FORM_BY_ID)(id);
-        if (!info || *(DWORD*)(info + FORM_ID) != id) { Log("lever 12: dialogue line %06X is not loaded: left alone", id); continue; }
+        char* info = (char*)FormById(id);
+        if (!info) { Log("lever 12: dialogue line %06X is not loaded: left alone", id); continue; }
         lines++;
         int here = 0, items = 0;
         for (void** node = (void**)(info + INFO_CONDITION_NODE); node && items < CONDITION_LIST_MAX; node = (void**)node[1], items++) {
@@ -644,11 +653,13 @@ static void OnLoad(void*)
     g_offered = 0; g_retryWait = 0; memset(g_world, 0, sizeof(g_world)); ArmorPoolReset();
     UINT32 type, version, length;
     while (g_ser && g_ser->GetNextRecordInfo(&type, &version, &length)) {
-        bool v1 = version == 1 && length == STATE_SIZE_V1, v2 = version == RECORD_VERSION && length == sizeof(g_state);
-        if (type != RECORD_TYPE || (!v1 && !v2)) continue;      // a version 1 record has no carried skill points: 0
+        bool whole = (version == 1 && length == STATE_SIZE_V1) || (version == 2 && length == STATE_SIZE_V2)
+                  || (version == RECORD_VERSION && length == sizeof(g_state));
+        if (type != RECORD_TYPE || !whole) continue;            // what an older record does not have stays 0
         g_ser->ReadRecordData(&g_state, length);
-        Log("state: loaded (record version %u): level seen %u, %u point(s) waiting, start points %u, zeroed %u, %u skill point(s) carried",
-            version, g_state.levelSeen, g_state.pendingSpecial, g_state.startPointsGiven, g_state.specialZeroed, g_state.carrySkill);
+        Log("state: loaded (record version %u): level seen %u, %u point(s) waiting, start points %u, zeroed %u, %u skill point(s) carried, "
+            "Educated gave %u, %u perk pick(s) wait, starter kit %u", version, g_state.levelSeen, g_state.pendingSpecial,
+            g_state.startPointsGiven, g_state.specialZeroed, g_state.carrySkill, More().educatedGiven, More().perkPicksWaiting, More().kit);
     }
 }
 
@@ -734,6 +745,6 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
         Log("lever 7: %s", Write(BOOK_CHECK, patch, 7) ? "on (a book at a full skill waits unused)" : "could not be written");
     }
     ArmorPoolInstall();     // lever 13, in ngo_armor_pool.cpp
-    PerkPageInstall();      // lever 16, in ngo_perk_page.cpp
+    PerkPageInstall();      // levers 16 to 18, in ngo_perk_page.cpp
     return true;
 }
