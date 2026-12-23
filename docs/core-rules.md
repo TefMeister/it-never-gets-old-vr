@@ -478,7 +478,7 @@ Nothing is rebuilt for this until Tefa has said which bobbleheads change.
 | 16 | NPCs: the two skill multipliers at 0 and the floor of 0 apply to everyone; to see that enemies do not get weaker | desk check 8 | FO-030 |
 | 17 | Armor as a pool for everyone | BUILT 2026-12-23 (rule 13, section 17), installed in the test profile, never started | FO-031 |
 | 20 | Everything that gave Damage Resistance or Damage Threshold does nothing now and needs a new effect: Med-X, Slasher, Battle Brew and the other DR/DT chems and foods, Toughness, the Sub-Dermal Armor implant, Stonewall-type perks, the DT bonus of reinforced armor variants | list to make from the plugins, then a proposal | FO-031 |
-| 21 | The armor numbers: how much one condition point stops, helmets, power armor, the pool of creatures and robots | first numbers built as proposals (section 17); Tefa sets them | FO-031 |
+| 21 | The armor numbers: how much one condition point stops, helmets, power armor, the pool of creatures and robots | ANSWERED 2026-12-23 (section 18): own max condition per armor, tough helmets, creatures and robots by stats | FO-046, FO-048 |
 | 18 | Simple resources and crafting | frame only | FO-032 |
 | 19 | A HUD line for "points waiting in the bank" and for the armor pool | later | FO-034, FO-031 |
 
@@ -653,3 +653,22 @@ first hit which hit maths is at work; then for each of the first 300 hits after 
 on; 3 god mode OFF, let one weak enemy hit the player: the armor's condition falls by the hit, health does not move;
 4 shoot an armored enemy: its line shows the pool, it dies later than before; 5 shoot a creature with DT (a
 radscorpion): "its own hide" counts down; 6 strip the armor: hits go straight to health.
+
+## 18. Tefa's answers on the armor numbers, 2026-12-23 (word for word), and what they change (FO-031, FO-046 to FO-049)
+
+> 11 we'll have different max conditions for different armor. and fixing worn armor in the wastes needs a field
+> repair kit, and adds the worn armor's remaining condition to the players armor. any armor can be used to repair any
+> armor. enemies need to have body and head armor tracked, so if they get shot in the head, then their body armor is
+> still usable for repairs. 12 helmets will be tough armor so headshots won't come easy 13 we beef creature stats up,
+> robots even more - being nearly indestructable to normal weapons and need to be shot with energy weapons 14 yes, can
+> only be fixed with power armor. no armor can unequip automatically when broken, just not pretect at all.
+
+| What Tefa decided | What it means for the build | State | ID |
+| --- | --- | --- | --- |
+| Every armor has its own max condition | the pool's size is the armor record's condition number: a table of every armor and helmet with a new number, written by our plugin. One condition point keeps stopping one point of damage | to build (the list of armors first, numbers proposed to Tefa) | FO-046 |
+| Helmets are tough, headshots do not come easy | helmets get big condition numbers in the same table; a head hit keeps eating the helmet first, as built | to build with the table | FO-046 |
+| Enemies have body and head armor tracked apart | already so as built: the two worn pieces are the game's own two items, each with its own condition, so a headshot leaves the body armor's condition alone and it is looted as it was | built, to see in the game | FO-031 |
+| No armor unequips when broken; it just protects nothing | already so as built (the game takes only a broken WEAPON out of the hands) | built, to see in the game | FO-031 |
+| Repair in the wastes needs a field repair kit; the donor armor's remaining condition is ADDED to the player's armor; any armor repairs any armor | a new item (the kit) and a new repair step in place of the game's own "same kind only, skill decides" repair: target condition + donor's remaining condition, up to the target's max; the donor is used up. Whether the kit is used up, and what merchants' repair does: to ask | to design, then build | FO-047 |
+| Creatures are beefed up; robots even more, nearly indestructible to normal weapons, to be shot with energy weapons | the built "pool from a creature's own DT and DR" (section 17, `NATURAL_POOL_PER_DT` / `_PER_DR`) is NOT the way: it comes out (both numbers to 0) before the first desk start. Instead: creature health raised by our plugin; robots get a large resistance to everything that is not an energy weapon. How much: numbers to propose | to build | FO-048 |
+| Power armor is treated like other armor, but can only be fixed with power armor | one exception in FO-047's repair step: a power armor target takes only a power armor donor | to build with FO-047 | FO-049 |
