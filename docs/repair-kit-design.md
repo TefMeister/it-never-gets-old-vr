@@ -163,3 +163,19 @@ Tefa wants the class to count in the breakdown table. 2b, 2e and 2f stand.
 thrown weapons take (proposed: the guns kit).
 
 Nothing here was run or built.
+
+## 8. The kit has condition (Tefa 2026-12-26, just after midnight)
+
+> 7 a kit has condition - once made it can be repaired with the recources it was made with. and - and that goes for all repair and lockpicking and hacking kits (scrap electronics, you pick the other 2 - used to hack anything hackable - without it hack won't start)from now - there are tiers of quality that can be crafted - recources needed will still stay the same - but once player gets to 25% 50% 75% 100% threshhold, the kits come out more durable. survival means the same for how much a player gains health, fod, h2o and hp from food consumption. repair skill affects repair kit durability.
+
+**Decided:** a kit wears instead of being used up (`FO-090`), is repaired with what it was made from, and comes out
+more durable at the skill thresholds 25 / 50 / 75 / 100 (`FO-092`; Repair skill for the repair kits). The same goes
+for a lockpicking kit and a hacking kit (`FO-091`). Survival scales what food gives (`FO-093`).
+
+**What it changes in section 7 `[hypothesis]`:** a' cannot let the game remove the kit as the donor. Either the kit is
+an item record that carries condition (then the donor removal at `0x007B5C7B` has to be skipped for a kit and its
+condition lowered instead), or it stays a misc item and the add-on keeps a "uses left" number per kit in its save
+record. The first is closer to what Tefa described (a kit that can itself be repaired) and is the one to read for.
+Not settled; nothing read anew.
+
+**Open, for Tefa:** how much ONE USE repairs and how much it wears the kit; which kit melee and thrown weapons take.
