@@ -794,6 +794,8 @@ points in this list. In My Footsteps gives 10 Sneak only while its companion is 
 
 ## 22. The field repair kit: how the game's repair screen works (read 2026-12-23, for FO-047 and FO-049; nothing built)
 
+**The design that follows from this section is `docs/repair-kit-design.md` (2026-12-25; nothing built).**
+
 From /gr's reading of the public rebuilt source, `external-research/topics/2026-12-23-how-the-repair-screen-picks-donors-and-works-out-the-result.md`
 (each step explained there). All seven addresses begin a function in our own program too, and the calls between them are as described `[measured 2026-12-23]`:
 
