@@ -129,3 +129,37 @@ helmet repairs a helmet); not said by Tefa.
 - **The tools (Tefa left the pick to me; proposed, to be checked against the items the list really has):** armor: scissors (cutting and stitching leather); guns: a wrench; energy weapons: tweezers (fine work on electronics). A tool is kept, not used up.
 - **What this changes in the design:** nothing in sections 2a to 2d (the armor kit's repair). 2e: the kit is one of three items; the recipes, the merchants' and the loot lists are `FO-062`'s job, after build 1. The wider crafting ideas of the same message are `FO-063` to `FO-067` on the board.
 - **Open (asked 2026-12-25):** a guns kit and an energy weapons kit suggest that guns, too, are repaired in the field only with their kit. Is that meant, and does any gun then repair any gun, as with armor? Until answered, guns repair as the game does it.
+
+## 7. Kit-only repair (Tefa 2026-12-25, late): what replaces sections 2a, 2c and 2d
+
+> 6 repairs, guns and armor have to be broken down to parts at the workbench or in the inventory, again workbench gives more recources when braking down equipment and weapons than doing it in the inventory and made into a repair kit, and guns and armor can only be repaired with their respective repair kits. 3 - good picks
+
+> the condition of the armor and weapons determines how much recources the player gets. another session is saving a bunch of fallout ideas
+
+**Decided:** a worn gun or armor is no longer used on another item. It is broken down into parts (inventory or
+workbench, the workbench gives more, the amount goes by its condition: `FO-089`), parts are made into a kit (`FO-062`),
+and armor, guns and energy weapons are repaired ONLY with their own kit. The tool picks (scissors, a wrench,
+tweezers) are approved. Sections 2a, 2c and 2d as written (donor armor, the 25 / 50 / 75 % share, the stub that takes
+the kit) are withdrawn; "any armor repairs any armor" and the share by the donor's class are gone with them, unless
+Tefa wants the class to count in the breakdown table. 2b, 2e and 2f stand.
+
+**The revised outline `[hypothesis, nothing read anew]`:**
+
+- **a'.** In rule 14's walk at load: every armor that is not power armor gets a repair list holding only the armor
+  kit; every weapon of the Guns skill a list holding only the guns kit; every Energy Weapons weapon the energy kit;
+  power armor nothing. The kit is then the ONLY thing the repair screen offers, and the game itself removes it after
+  the repair (its own donor removal at `0x007B5C7B`): no stub for taking the kit.
+- **b'.** The wrap at `0x00781860` stays, and matters more: the game says yes to any stack of two of the same item
+  without looking at the list. Now: yes only when the matching kit is carried; power armor never.
+- **c'.** The two formula stubs stay, simpler: result = target % + what one kit gives, capped at 100; the donor's
+  condition plays no part. Repair skill: no part, unless Tefa says so.
+- **To read first, no game:** the list function `0x007B6AA0`: does it also offer a second copy of the same item
+  beside the list (then it needs its own small patch); and what a misc item's "condition" reads as when it is the
+  donor (the kit has none).
+- **Breaking down (`FO-089`) and making kits (`FO-062`)** are their own job: the game has no such action in the
+  inventory. Until they exist, kits come from the starter kit and the console, so build 1 can still be tried.
+
+**Open, for Tefa:** how much one kit repairs (proposed: 25 % of the item's full condition); which kit melee and
+thrown weapons take (proposed: the guns kit).
+
+Nothing here was run or built.
