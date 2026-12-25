@@ -179,3 +179,19 @@ record. The first is closer to what Tefa described (a kit that can itself be rep
 Not settled; nothing read anew.
 
 **Open, for Tefa:** how much ONE USE repairs and how much it wears the kit; which kit melee and thrown weapons take.
+
+## 9. The numbers, and a fourth kit (Tefa 2026-12-26)
+
+> 6 agreed 7 melee needs it's own kit - there is a whetstone right in the game? then duct tape and one more 8 that idea should be saved now in it's own row and id
+
+(Claude had asked: 6 how much one use of a kit repairs and how many uses a basic kit lasts (proposed: 25 % of the item's full condition per use, 4 uses, one more use per tier); 7 which kit melee and thrown weapons take (proposed: the guns kit); 8 what the lockpicking kit is made from, and do bobby pins stay.)
+
+- **Agreed:** one use of a kit repairs 25 % of the item's full condition; a basic kit lasts 4 uses, one more use per
+  tier (tiers at the skill thresholds 25 / 50 / 75 / 100, `FO-092`: so 4, 5, 6, 7, 8 uses `[Claude's reading of "one
+  more per tier"; a kit made below 25 is the basic one]`).
+- **Melee weapons have their own kit (`FO-094`):** a whetstone, duct tape and one more (proposed: a leather belt).
+  So a' of section 7 points at FOUR kits: armor, guns, energy weapons, melee. Thrown and unarmed weapons were not
+  named; until said they take the melee kit. Explosives are not repaired.
+- **The lockpicking kit** is its own row, `FO-095`; the hacking kit stays `FO-091`. Neither is part of this design.
+
+Nothing is open for build 1.
