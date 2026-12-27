@@ -8,6 +8,10 @@ Tefa wore all 103 kinds in the headset, night of 2026-12-27 to 28 (the half-sway
   stay anchored and move from that point onward"*.
 - Next wish: *"small branches on dead trees should sway a little bit as well, when they are completely still it's just doesn't look good"* (FO-097).
 
+The run: 17 minutes, 23:57 to 00:14, headset at 72 pictures a second (so a picture may take 13.9 ms, not the 11.1 of the simulator's 90), 155 % with DLSS
+Quality; card 32 %, 48 degrees in the middle `[measured, collector]`. For its last minutes a tree build ran beside it at the lowest priority (processor up to 71 %).
+The game crashed on its way out after Tefa's own quit, at ntdll+4E938, the same spot as desk runs of 2026-12-27 (F-514, FO-043) `[measured, n=1 in the headset]`.
+
 **State: NOT installed. The game was not started with any of this.** Both profiles still run the set Tefa wore. The new set lies in the local work
 folder as `out5` (the installed one is `out4`).
 
