@@ -40,7 +40,7 @@ enum { IFACE_MESSAGING = 2, MSG_LOOP = 20 };       // 2, not 3 (3 is the command
 static char g_logPath[MAX_PATH];
 static SwayRange g_range = { 900.0f, 3000.0f, 0.26f };
 // read (and changed) by a measuring session through the live connector: the log says where they are
-extern "C" __declspec(dllexport) volatile LONG g_ngoSway[4] = { 1, 0, 0, 0 };     // gate on, trees seen, trees moved, all moved so far
+extern "C" __declspec(dllexport) volatile LONG g_ngoSway[4] = { 1, 0, 0, 0 };     // mode (1 = view test, 0 = all move, 2 = none move: measuring only), trees seen, trees moved, all moved so far
 static LONG g_seen, g_moved;
 
 static void Log(const char* fmt, ...)
@@ -77,8 +77,9 @@ static bool __cdecl InViewGate(BYTE* node, BYTE* camera)
 {
     if (!IsOurs(node)) return ((InView_t)FN_IN_VIEW)(node, camera);
     g_seen++;
-    bool wanted = true;
-    if (g_ngoSway[0]) {
+    const LONG mode = g_ngoSway[0];
+    bool wanted = mode != 2;
+    if (mode == 1) {
         SwayView v = { { 0 }, { 0 }, camera != nullptr };
         if (camera) {
             const float* rot = (const float*)(camera + NODE_WORLD_ROT);
