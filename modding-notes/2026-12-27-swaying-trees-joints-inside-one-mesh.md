@@ -99,6 +99,23 @@ sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that
 - Quitting a run with the still trees froze the game on its way out (n=1; known from 2026-12-22, inside the VR mod): not our trees.
 - The first screenshot after a start can come out black while the headset picture is live: take a second one before judging.
 
+## Half the sway, on in the play profile (Tefa 2026-12-27, evening)
+
+Tefa: *"yes, switch the swaying trees on in my game, but reduce the sway by 50 %"*. `build_mod.py` has a strength now (`STRENGTH = 0.5`, or
+`--strength`); same joints, same loops, half the angle: the furthest branch tip travels 3.1 to 3.5 cm, was 6.5 to 6.6 on the two trees compared
+`[verified-numerically]`, 10 of 10 trees pass `check_sway.py`. Only numbers in the animation differ from the set that ran in the game, so its cost should
+be the same `[inferred-static]`; the half-sway files were not started. On in both profiles, above everything that carries the same trees.
+
+## A standalone mod (FO-107): what is known
+
+- `ngo_sway_trees.dll` asks for the game's own program (1.4.0.525) and xNVSE, nothing from the VR mod `[inferred-static, read in the source]`. Never
+  started in the flat game.
+- The ten trees so far all come from the TTW DC Flora Overhaul, Forested Edition: that needs Tale of Two Wastelands. For New Vegas alone the trees of
+  Vurt's Wasteland Flora Overhaul come first; they sit in its .bsa.
+- The tree models are Vurt's (the Forested Edition converted by hadesTTW). Their terms were not read: the Nexus pages refuse automated reading. Two ways:
+  a small program that puts the joints into the trees the player already installed, so nobody else's file is shipped; or finished trees, with a yes
+  from the authors.
+
 ## Next
 
 1. DONE 2026-12-27: the first look and the frame cost (above). Tefa says whether the movement looks right and which set stays.
