@@ -179,7 +179,7 @@ static const WorldSource WORLD[] = {
 
 // ---- xNVSE (PluginAPI.h, only what we call) ----
 struct NVSEInterface { UINT32 nvseVersion, runtimeVersion, editorVersion, isEditor;
-    void* RegisterCommand; void* SetOpcodeBase; void* (*QueryInterface)(UINT32); UINT32 (*GetPluginHandle)(); };
+    void* RegisterCommand; void (*SetOpcodeBase)(UINT32); void* (*QueryInterface)(UINT32); UINT32 (*GetPluginHandle)(); };
 struct PluginInfo { UINT32 infoVersion; const char* name; UINT32 version; };
 struct Message { const char* sender; UINT32 type, dataLen; void* data; };
 struct Messaging { UINT32 version; bool (*RegisterListener)(UINT32, const char*, void (*)(Message*)); };
@@ -193,6 +193,8 @@ struct Serialization { UINT32 version;
 enum { IFACE_SERIALIZATION = 0, IFACE_CONSOLE = 1, IFACE_MESSAGING = 2 };
 enum { MSG_EXIT_TO_MENU = 2, MSG_PRELOAD = 6, MSG_POSTLOAD = 8, MSG_NEWGAME = 14, MSG_DEFERRED = 18, MSG_LOOP = 20 };
 static const UINT32 RUNTIME_1_4_0_525 = 0x040020D0, RECORD_TYPE = 'NGOC', RECORD_VERSION = 3;
+// xNVSE saves the record only of an add-on with a number of its own; checked against the installed ones by tools/core_rules/check_save_record.py
+static const UINT32 OUR_NUMBER = 0x3F20;
 
 // ---- state (per save) ----
 struct State {
@@ -647,7 +649,12 @@ static void RuleCheck()
 }
 
 // ---- co-save ----
-static void OnSave(void*) { if (g_ser) g_ser->WriteRecord(RECORD_TYPE, RECORD_VERSION, &g_state, sizeof(g_state)); }
+static void OnSave(void*)
+{
+    static int n = 0;
+    bool kept = g_ser && g_ser->WriteRecord(RECORD_TYPE, RECORD_VERSION, &g_state, sizeof(g_state));
+    if (Few(n)) Log("state: %s", kept ? "saved with the game" : "!! NOT saved with the game");
+}
 static void OnNewGame(void*)
 {
     memset(&g_state, 0, sizeof(g_state)); g_state.known = 1; g_state.levelSeen = 1; g_zeroGuard = 0;
@@ -704,6 +711,7 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
     g_ser = (Serialization*)nvse->QueryInterface(IFACE_SERIALIZATION);
     Messaging* msg = (Messaging*)nvse->QueryInterface(IFACE_MESSAGING);
     if (!g_console || !g_ser || !msg) { Log("xNVSE did not hand over console / co-save / messages: nothing is on"); return true; }
+    nvse->SetOpcodeBase(OUR_NUMBER);
     g_ser->SetSaveCallback(me, OnSave); g_ser->SetLoadCallback(me, OnLoad); g_ser->SetNewGameCallback(me, OnNewGame);
     msg->RegisterListener(me, "NVSE", OnMessage);
 

@@ -13,6 +13,7 @@ JOBS = {
     'spots in the game\'s program': py('check_addon_sites.py'),
     'world points, starter kit': py('check_world_sources.py'),
     'the clinic': py('check_clinic.py'),
+    'the record in the save': py('check_save_record.py'),
     'armor and creature numbers': py('toughness_table.py', 'test'),
     'level-up screen': [os.path.join(TESTS, 'perk_page_test.exe')],
     'starter kit': [os.path.join(TESTS, 'starter_kit_test.exe')],

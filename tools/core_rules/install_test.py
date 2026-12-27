@@ -10,6 +10,9 @@ OUT = os.path.join(REPO, 'core-rules', 'out')
 LIST = r'C:\Modlists\TTW VR'
 MOD, TEST_PROFILE = 'It Never Gets Old - Core Rules', 'TTW VR - MCP'
 FILES = [(os.path.join(REPO, 'build', MOD + '.esp'), MOD + '.esp'), (os.path.join(OUT, 'ngo_core_rules.dll'), os.path.join('NVSE', 'Plugins', 'ngo_core_rules.dll'))]
+# Titans of The New West writes its own max condition over ours for power armor (F-721): its settings file, as our bridge mod has it, with that one
+# switch off, goes into this mod, so it only counts where the core rules are ticked. Made fresh at every install, never kept in the repo.
+TITANS, SWITCH = os.path.join('config', 'TNW_Titans.ini'), 'bImprovedCN = 1'
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()[:12]
 
 if len(sys.argv) != 2:
@@ -21,9 +24,18 @@ ticked = [os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(L
           if '+' + MOD in open(p, encoding='utf-8', errors='replace').read().splitlines()]
 if ticked != [TEST_PROFILE]:
     sys.exit('REFUSED: ticked in %s, wanted only the test profile' % ticked)
+text = open(os.path.join(LIST, 'mods', 'Bridge - Titans settings for VR', TITANS), encoding='utf-8', newline='').read()
+if text.count(SWITCH) != 1:
+    sys.exit('STOPPED: the Titans settings file does not hold "%s" once' % SWITCH)
+made = os.path.join(REPO, 'build', 'TNW_Titans.ini')
+open(made, 'w', encoding='utf-8', newline='').write(text.replace(SWITCH, 'bImprovedCN = 0'))
+FILES.append((made, TITANS))
 stamp, changed = datetime.datetime.now().strftime('%Y-%m-%d-%H%M'), []
 for new, inside in FILES:
     old = os.path.join(LIST, 'mods', MOD, inside)
+    if not os.path.exists(old):
+        os.makedirs(os.path.dirname(old), exist_ok=True); shutil.copyfile(new, old); changed.append(old)
+        print('installed %s  %s (new)' % (sha(old), os.path.basename(new))); continue
     if sha(new) == sha(old):
         print('same      %s  %s' % (sha(new), os.path.basename(new))); continue
     base, ext = os.path.splitext(os.path.basename(old))

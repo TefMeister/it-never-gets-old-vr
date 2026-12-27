@@ -642,7 +642,7 @@ later in the same hit does nothing. Step order: 1 hit maths -> 2 TTWVR's HitMe h
 | `POOL_SCALED_BY_DIFFICULTY` | yes | the pool takes the damage as the difficulty setting scales it, like health |
 
 **Known limits, to see in the game:** a hit of less than one point may not move the piece and then passes to health;
-an enemy's armor has no condition of its own until first hit, so it starts full (and is then looted damaged); a
+an enemy's armor does NOT start full, as this said until 2026-12-27: 15 to 65 % seen live (section 26, finding 2); a
 load refills the creatures' pools; falls, poison, radiation, chems and scripts do not pass through a hit and still
 take health directly; in god mode the player's piece does not wear, so nothing is stopped (the log says so).
 
@@ -764,7 +764,7 @@ Installed in the test profile only: add-on 5ef1d1969b26 (the plugin is unchanged
 `traits-and-kit-proposal.md`.
 
 **The numbers** `[measured 2026-12-23]` from the installed files: 16 traits (two may be taken), 146 perks left on the list, a perk at **every**
-level (`iLevelsPerPerk` 1), so 49 picks. `tools/core_rules/perk_reach.py`: what each needs, what each does, `pick` = the count below.
+level (`iLevelsPerPerk` 1), so 49 picks (outside Hardcore; in Hardcore every second level, 25 picks: section 26, finding 3, 2026-12-27). `tools/core_rules/perk_reach.py`: what each needs, what each does, `pick` = the count below.
 
 **All 146 can be reached** by level-up points alone `[verified-numerically 2026-12-23]`; 47 of them later than the level they are listed for, 11 by more than five levels.
 
@@ -963,3 +963,50 @@ Asked: "should armor also protect arms, legs and head from being crippled? My ad
    (0x0089C455 and later). What those later reads are for has to be read before anything is changed there.
 
 This replaces "damage to a limb does not go through here" in sections 19 and 24 as soon as it is built. `[inferred-static]`, no game started.
+
+## 26. The desk start of rules 13 to 20, 2026-12-27 evening (one start, simulator, test profile and test save): what is proven, what is not (FO-029, FO-030, FO-031, FO-035, FO-046, FO-048, FO-050, FO-051, FO-052)
+
+Started 20:49 with the add-on f701ca5f3558 and the plugin 8456f8d6d85c. No crash. Everything below is `[verified-live 2026-12-27, n=1]` unless it says otherwise.
+"n=1" means one start on one save; the hit lines themselves were seen many times.
+
+**Works as decided:**
+
+| Rule | What was seen |
+| --- | --- |
+| 1 to 20 | every load line is there: `664 armors read, 604 got a new max condition, 11 unbreakable`; the player's DR and DT read 0 |
+| 13, armor first | a Bark Scorpion on the player: damage 50, body armor 52.5 -> 7.5, health takes 0; the next 25: armor 7.5 -> 0, health takes 17.48; broken armor: health takes all |
+| 13, the wear perk | 45 points of wear stopped a hit of 50: the piece can take the hit, so it is stopped whole (written so in the code, not a fault) |
+| 13, the helmet | a power armor helmet in a head hit: 50.0 -> 18.4, nothing to health |
+| 15, robots | energy weapon on a Protectron 19.70 -> 14.07 (x 1/1.4); a 10mm pistol 12.99 -> 0.93 (x 1/14), about 46 hits to break it; frag grenade 89.40 -> 6.39 (`normal weapon`); plasma grenade 156.50 -> 111.79 (`energy weapon`) |
+| 15, creatures | giant radscorpion 4.51 -> 1.88 |
+| 20, Med-X | `25 % and 0 point(s) of protection: 16.18 -> 12.13`, and the armor wears by the smaller number |
+| 19, starter kit | 5 stimpaks, 3 purified water, 30 rounds, 5 bobby pins, 50 caps: 5 of 5 given (seen through fault F-548 below, not yet on a new character) |
+| 2 and 18, Educated | 6 + 1 = 7 points per level-up, counted "1 of 23" and up |
+| 6 and 10, the ceiling | with every stat at 1, all 13 skills are held at 10 and the rest is banked; no room at all: 0 handed out, 7 and then 14 carried on |
+| 5 and 11, SPECIAL | 1 point per level-up on its own screen, seven placed one by one |
+| 16 and 17, the perk page | every stat at 1 and every perk in reach already taken, level 8: `0 of 131 perks shown can be taken ... 0 now, 1 wait: Done is open without a pick`, Done closes the page with a message; level 10: "CHOOSE 2 PERKS", two marked, both given (F-528). Its list is the one the page opened with: a perk given by console while it is open still counts as free |
+| 9, a stat at 10 | a point forced into a full Luck by the test tool (a player has no arrow there): `own 11: own -> 10, 1 free point(s) wait now`, the screen comes back |
+| 5, a screen shut without Done | `0 of 1 point(s) placed, 1 still wait`; the screen comes back after half a minute (section 13, thing 3: settled) |
+| 6, an ability that comes and goes | Sneak at its ceiling, a lasting +5 taken away: `Sneak 5 ... moved +5 -> 10, bank 0`; given back: `moved -5, bank 5`. So Broad Daylight and Impartial Mediation will do the same (section 21's guess), one message each time. The Pip-Boy light itself was not switched |
+| 32 books | the gas station's mailbox: Junktown Jerky Vendor + Guns and Bullets; Springvale's: Grognak + Pugilism Illustrated (copies placed from the same records). The camp's trigger 0464B6 is disabled, so its two books never appear: 32 stands |
+
+**Two faults proven, so their fixes may be built now:** F-547 / DC-001 (a Talon Combat Helmet worn, five head hits, `nothing worn there`, all to health) and
+F-548 / DC-002 (a copy of the test save without its `.nvse` file: the whole kit and a SPECIAL point a second time).
+
+**Four new findings:**
+
+1. **Titans of The New West puts its own numbers over rule 14 for power armor.** Live after a load: Enclave Power Armor Mk II max condition 1000, DR 28, DT 32
+   (rule 14 gives 1060 from TTW's DR 40 / DT 20); its helmet 125 where rule 14 gives 690, so power armor helmets are about five times weaker than decided. Cause:
+   `config/TNW_Armors/*.ini` (57 files, `DR=`, `DT=`, `CN=`) and the switch `[Stats] bImprovedCN = 1` in `config/TNW_Titans.ini` (our bridge mod "Titans settings for VR").
+   Ways out: the switch to 0 (one line; whether that stops the condition numbers alone is `[hypothesis]`), or the add-on puts its numbers back once after each load.
+2. **Enemies' armor does not start full** (section 17 said so, corrected there). Talon Combat Armor, max 340: 51, 72, 85, 153, 221, so 15 to 65 %. Enclave body armor 300 to 500
+   of 1000, helmets 50 and 62.5 of 125, raiders 31 to 37. Enemies are therefore softer than the toughness proposal reckoned. A question for Tefa.
+3. **In Hardcore mode a perk comes every second level, not every level.** TTW's own file says 1 (`iLevelsPerPerk`), but its script `TTWHardcoreFunctionScript` sets it to its global
+   `TTWHardcoreLevelsPerPerk`; the test save reads 2 live. So 25 picks up to level 50 where section 21 counts 49. Outside Hardcore 49 stands `[inferred-static]`. The SPECIAL point and the
+   skill points come every level all the same. A question for Tefa.
+4. **Nothing the add-on remembers per save was ever saved (F-720), and never had been since the first build.** xNVSE writes the record only of an add-on that asked for a number of its own
+   (`SetOpcodeBase`) while loading; ours did not, so every save got `HandleSaveGame: plugin NeverGetsOldCoreRules has the default opcode base registered for serialization` in `nvse.log`
+   and every load `state: this save has no record of ours`. In play: the skill bank, carried skill points, waiting SPECIAL points and perk picks gone at every load, and Educated counting its 23
+   from the start again. Fixed the same evening: number 3F20, `tools/core_rules/check_save_record.py` (red on the old file, green on the new one; it also compares with every other add-on installed).
+
+**Not looked at in this start:** the new character (birth scenes, traits, the kit at the vault door), an armor's wear over a long fight, the headset itself.

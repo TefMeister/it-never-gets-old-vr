@@ -93,7 +93,7 @@ static void SayWhatWaits(int level)
     if (!n) return;
     char line[160];
     if (level >= LAST_LEVEL) sprintf_s(line, "MessageEx \"%d perk pick(s) found nothing to take, and this was the last level.\"", n);
-    else sprintf_s(line, "MessageEx \"No perk is in reach for %d pick(s). They wait for your next level.\"", n);
+    else sprintf_s(line, "MessageEx \"No perk is in reach for %d pick(s). They wait for your next perk.\"", n);
     Say(line);
 }
 
