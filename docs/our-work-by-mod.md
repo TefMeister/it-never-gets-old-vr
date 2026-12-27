@@ -45,7 +45,8 @@ Small mods, each a changed copy of one settings file or a few small files, place
 | Bridge - smooth sky | no rings in the sky at dawn and dusk (FO-012) | Vanilla Plus Tonemapper |
 | Bridge - water fades into the far look | no hard line on far water (FO-002) | Nut Water Overhaul |
 | TTW VR LOD - Terrain, TTW VR LOD - Objects | the far view, generated for exactly this list; made again when the world mods change | xLODGen and the list as it stands |
-| to come | swaying branches (FO-024), papers lying on the ground (FO-023) | |
+| It Never Gets Old - Swaying Trees | the thin branches of leafy trees move a little, each on its own (FO-024): `tools/sway_trees/` makes the models, `sway-trees/` is `ngo_sway_trees.dll`, which moves only trees near and in view | the mods the trees come from; xNVSE. Built 2026-12-27, never started in the game |
+| to come | papers lying on the ground (FO-023) | |
 
 ## 5. The list's own face
 

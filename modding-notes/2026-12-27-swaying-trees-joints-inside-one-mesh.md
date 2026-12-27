@@ -1,0 +1,60 @@
+# Swaying trees: joints inside one mesh, and a gate that moves only what is seen (FO-024, FO-084)
+
+Tefa, 2026-12-27: only trees with leaves; every thin branch moves from ONE joint; each branch its own animation, angle
+and sway length; very little movement, just visible when looked at; must not cost performance; look at shop signs,
+playground swings and leafless trees too; **ask before starting the game**, then put the test tree in front of the player.
+
+**State: built, checked as files, never started in the game.** Nothing below marked `[inferred-static]` has been seen running.
+
+## How a tree is made (`tools/sway_trees/`)
+
+- NOT one object per branch (that would be 40 to 100 things to draw per tree). The tree keeps its few meshes; joints go
+  inside, every corner belongs to exactly one joint, the trunk to a still one. The game's own NCR flag is the same kind
+  of thing: a still object (STAT) with a joint-moved, looping mesh `[measured]` (read from its files).
+- `branches.py` finds trunk and branches by which pieces touch; `sway.py` adds the joints and a looping path per branch
+  (24 keys, two uneven directions, loops of 6.5 to 13 s, 0.2 to 2.2 degrees, tips 6 to 8 cm at most); `check_sway.py`
+  reads the result back with separate code; `build_mod.py` does the whole list; `to_blend_data.py` + `blend_tree.py`
+  make a Blender file with one bone per branch and its curve, to look at and to tune.
+- Changed in a model: the flag "animated" on, joints under the root, the shader's "joint-moved" flag, the root's name
+  (`NGOSwayTree`, how our add-on knows it). Untouched: every vertex, picture, colour, collision, and the far-away `_lod` models.
+- Ten Forested Edition trees pass `[verified-numerically]`: at rest every corner is where it was (0.0001 units), no
+  face lost, loops close, nothing solid at the foot moves, collision the same.
+- The `treedead01DC..05DC` of the Forested Edition are dead by NAME only: they carry leaves or needles. `treestump01DC`
+  is a juniper. `vurt_yucca` is a plant in a flowerpot (the pot swayed): left out.
+
+| Joints at most | Draws per tree (was 2 to 4) | What it means |
+| --- | --- | --- |
+| 17 | the same as before | neighbouring thin branches share a joint on 8 of the 10 trees |
+| 35 | 1 to 2 more | most branches their own |
+| no limit (24 to 101) | 2 to 5 more | every branch its own, exactly as asked |
+
+Which one ships is decided by the frame cost in the game, not here. 18 joints per draw is what the joint shaders are
+sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that more fits.
+
+## Why it needs an add-on (`sway-trees/ngo_sway_trees.dll`)
+
+- `TESObjectCELL::UpdateManagedNodes` (0x00551890) updates EVERY animated piece of scenery in the loaded land every
+  frame, wherever the player looks. Only the game's own SpeedTree plants (record kind 0x25) are skipped when out of view
+  `[inferred-static]`. This explains the frame drop reported in Jacobstown with an animated-foliage mod `[hypothesis]`.
+- The add-on points three CALLs there at itself: one of our trees answers "tree" (0x00551CD5), the view test is ours
+  (0x00551CE9: within 3,000 units and in a wide cone, always within 900), and each copy gets its own place in the loop
+  (0x00551D0E), so neighbours never move as one. A CALL that is not the game's own any more = nothing is on, and logged.
+- The camera it uses is the one the game hands its SpeedTree test (0x011D5C44, set in one place). Whether that is the
+  headset's view in TTWVR is not known: to look at in the first run.
+- The game clones a model without renaming its root, by the code. The log's first line with "0 swaying trees" while one stands there
+  would mean the name is lost; the trees then still sway, only never skipped.
+- `g_ngoSway` (exported): on/off, trees seen, trees moved. For measuring with the gate on and off in the same spot.
+
+## Swings, signs, leafless trees
+
+- Playground swings, seesaws, merry-go-rounds: a mod exists, Ashens2014's *Animated Park Equipment Pack* (New Vegas
+  mods/72264, Fallout 3 mods/24685 on Nexus) `[reported]` from search results: page, version, permission and TTW not checked.
+- Hanging shop signs: no mod found that moves them, only neon replacers `[reported]`. The same joints would do it.
+- Leafless trees: the same tools fit; not tried. Few copies; after the leafy ones.
+- Others with moving foliage: New Vegas mods/72237 and 79502 (the second with a reported drop to 30 fps in Jacobstown).
+
+## Next
+
+1. Tefa's yes, then the game: test profile only, a pine in front of the player, look; then the frame cost with 17, 35 and
+   all joints, gate on and off.
+2. Then the rest of `docs/trees-to-sway.md`: Vurt's Wasteland Flora Overhaul, the base game's and the add-ons' leafy trees.
