@@ -11,13 +11,14 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 
 | Piece | What it does | Source here | State |
 | --- | --- | --- | --- |
-| `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, five perks off the list; 32 books for every skill (FO-030); eight traits changed, the bonus packs' menu gone (FO-029, FO-035) | `tools/core_rules/build_plugin.py`, `books_even.py`, `traits.py` | seen working on the desk; the books and the traits built 2026-12-23, never started |
+| `It Never Gets Old - Core Rules.esp` | level cap 50, a book teaches 1, 6 skill points per level-up, five perks off the list; 32 books for every skill (FO-030); eight traits changed, the bonus packs' menu gone (FO-029, FO-035) | `tools/core_rules/build_plugin.py`, `books_even.py`, `traits.py` | seen working on the desk; the books too (2026-12-27); the traits wait for a new character |
+| `config/TNW_Titans.ini` | Titans' settings as our bridge mod has them, its own armor conditions off, so that rule 14's count (F-721) | made by `tools/core_rules/install_test.py` | seen working on the desk 2026-12-27 |
 | `ngo_core_rules.dll`, rules 1 to 12 | start at 0, points per level-up, no tags, ceilings, world points, the two screens, the clinic | `core-rules/ngo_core_rules.cpp` | seen working on the desk; a new character still to be played through |
-| rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | installed in the test profile, never started |
-| rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | switched on 2026-12-23 with the agreed numbers (`toughness-proposal.md`), installed in the test profile, never started |
-| rules 16 to 18 | a level-up with no perk in reach can be left, the pick waits for the next one (FO-050), Educated's 23 points (FO-040) | `core-rules/ngo_perk_page.cpp` | built 2026-12-23, installed in the test profile, never started |
-| rule 19 | the starter kit, once, on leaving Vault 101 (FO-035) | `core-rules/ngo_starter_kit.cpp` | built 2026-12-23, installed in the test profile, never started |
-| rule 20 | chems, drinks, perks and rewards that protect make every hit smaller, before the armor (FO-031); Datura Hide 3 points for 2 minutes | `core-rules/ngo_chems.cpp`, `tools/core_rules/chems.py` | built 2026-12-23, installed in the test profile, never started |
+| rule 13 | armor is extra health | `core-rules/ngo_armor_pool.cpp` | seen working on the desk 2026-12-27 (`core-rules.md` section 26), test profile only |
+| rules 14 and 15 | armor conditions, tough helmets, creatures, robots | `core-rules/ngo_toughness.cpp` | seen working on the desk 2026-12-27 (`core-rules.md` section 26), test profile only |
+| rules 16 to 18 | a level-up with no perk in reach can be left, the pick waits for the next one (FO-050), Educated's 23 points (FO-040) | `core-rules/ngo_perk_page.cpp` | seen working on the desk 2026-12-27 (`core-rules.md` section 26), test profile only |
+| rule 19 | the starter kit, once, on leaving Vault 101 (FO-035) | `core-rules/ngo_starter_kit.cpp` | seen working on the desk 2026-12-27 (`core-rules.md` section 26), test profile only |
+| rule 20 | chems, drinks, perks and rewards that protect make every hit smaller, before the armor (FO-031); Datura Hide 3 points for 2 minutes | `core-rules/ngo_chems.cpp`, `tools/core_rules/chems.py` | seen working on the desk 2026-12-27 (`core-rules.md` section 26), test profile only |
 | to come | field repair kit (FO-047, FO-049), simple crafting (FO-032) | | |
 
 Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.

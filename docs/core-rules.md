@@ -998,7 +998,9 @@ F-548 / DC-002 (a copy of the test save without its `.nvse` file: the whole kit 
 1. **Titans of The New West puts its own numbers over rule 14 for power armor.** Live after a load: Enclave Power Armor Mk II max condition 1000, DR 28, DT 32
    (rule 14 gives 1060 from TTW's DR 40 / DT 20); its helmet 125 where rule 14 gives 690, so power armor helmets are about five times weaker than decided. Cause:
    `config/TNW_Armors/*.ini` (57 files, `DR=`, `DT=`, `CN=`) and the switch `[Stats] bImprovedCN = 1` in `config/TNW_Titans.ini` (our bridge mod "Titans settings for VR").
-   Ways out: the switch to 0 (one line; whether that stops the condition numbers alone is `[hypothesis]`), or the add-on puts its numbers back once after each load.
+   **Fixed the same evening (F-721):** our core rules mod brings its own copy of that settings file with `bImprovedCN = 0` (`install_test.py` makes it fresh from the bridge mod's at every install), so the
+   switch is off only where the core rules are ticked; the mod has to stand above the bridge mod. Second start, after a load: 1060 and 690, 880 and 590, 960 and 640, all as decided. DR and DT are still
+   Titans', which does not matter: rule 13 reads them as 0.
 2. **Enemies' armor does not start full** (section 17 said so, corrected there). Talon Combat Armor, max 340: 51, 72, 85, 153, 221, so 15 to 65 %. Enclave body armor 300 to 500
    of 1000, helmets 50 and 62.5 of 125, raiders 31 to 37. Enemies are therefore softer than the toughness proposal reckoned. A question for Tefa.
 3. **In Hardcore mode a perk comes every second level, not every level.** TTW's own file says 1 (`iLevelsPerPerk`), but its script `TTWHardcoreFunctionScript` sets it to its global
@@ -1008,5 +1010,8 @@ F-548 / DC-002 (a copy of the test save without its `.nvse` file: the whole kit 
    (`SetOpcodeBase`) while loading; ours did not, so every save got `HandleSaveGame: plugin NeverGetsOldCoreRules has the default opcode base registered for serialization` in `nvse.log`
    and every load `state: this save has no record of ours`. In play: the skill bank, carried skill points, waiting SPECIAL points and perk picks gone at every load, and Educated counting its 23
    from the start again. Fixed the same evening: number 3F20, `tools/core_rules/check_save_record.py` (red on the old file, green on the new one; it also compares with every other add-on installed).
+   Second start (21:22): `state: saved with the game`, the chunk 3F20 is in the `.nvse` file, after the load `loaded (record version 3) ... 1 point(s) waiting, start points 1 ... Educated gave 1`.
 
-**Not looked at in this start:** the new character (birth scenes, traits, the kit at the vault door), an armor's wear over a long fight, the headset itself.
+`lever 14: ... 237 not understood` in the log is not a fault: they are the 237 armor add-on pieces of the load order (ARMA records, counted in the files), which have no condition.
+
+**Not looked at in these two starts:** the new character (birth scenes, traits, the kit at the vault door), an armor's wear over a long fight, the headset itself.

@@ -76,7 +76,8 @@ So the sway can grow by up to 2.6 times between calm and the strongest weather t
 add-on would rescale each KIND once when the wind changes `[hypothesis]`.
 
 **The dust storm looks black at noon and that is not a fault:** HVDustStorm has colours for the night only, and Hidden Valley's scripts switch it on only from
-21:00 to 6:00 `[read in FalloutNV.esm]`. How it looks in VR at night was not looked at. For sandstorms by day (FO-109) it needs day colours of its own.
+21:00 to 6:00 `[read in FalloutNV.esm]`. By night in VR (Hidden Valley, 23:00, simulator) it looks like an
+ordinary hazy night, as bright as the usual night weather `[verified-live 2026-12-27, n=1]`: no fault, but no storm to look at either. For sandstorms by day (FO-109) it needs day colours of its own.
 
 ## The crash on test jumps (F-719, FO-111), corrected
 
