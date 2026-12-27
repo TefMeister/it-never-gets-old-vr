@@ -1,5 +1,6 @@
 ; It Never Gets Old - slower days: the check (called about twice a second by ln_NeverGetsOldSlowerDays.txt)
-float fAFSDDay
+float fAFSDMinutes
+float fAFSDSlow
 float fAFSDTwi
 float fAFSDWant
 float fAFSDHour
@@ -10,15 +11,15 @@ float fAFSDSetE
 ref rAFSDClimate
 
 begin Function {}
-	let fAFSDDay := GetINIFloat "Main\fDayScale" "NeverGetsOld\SlowerDays.ini"
-	let fAFSDTwi := GetINIFloat "Main\fTwilightScale" "NeverGetsOld\SlowerDays.ini"
-	if fAFSDDay <= 0
-		let fAFSDDay := 21
+	let fAFSDMinutes := GetINIFloat "Main\fDayMinutes" "NeverGetsOld\SlowerDays.ini"
+	let fAFSDSlow := GetINIFloat "Main\fTwilightSlower" "NeverGetsOld\SlowerDays.ini"
+	if fAFSDMinutes < 10
+		let fAFSDMinutes := 96
 	endif
-	if fAFSDTwi <= 0
-		let fAFSDTwi := 10.5
+	if fAFSDSlow < 1
+		let fAFSDSlow := 1
 	endif
-	let fAFSDWant := fAFSDDay
+	let fAFSDWant := 1440 / fAFSDMinutes	; no climate to read: one even speed, the same length of day
 	let rAFSDClimate := GetCurrentClimate
 	if IsFormValid rAFSDClimate
 		let fAFSDHour := GameHour
@@ -32,8 +33,13 @@ begin Function {}
 			let fAFSDSetB := fAFSDSetB / 60
 			let fAFSDSetE := fAFSDSetE / 60
 		endif
-		if (fAFSDHour >= fAFSDRiseB && fAFSDHour < fAFSDRiseE) || (fAFSDHour >= fAFSDSetB && fAFSDHour < fAFSDSetE)
-			let fAFSDWant := fAFSDTwi
+		; hours of dawn and dusk count fTwilightSlower times, so the whole day still lasts fDayMinutes in every region
+		let fAFSDTwi := (fAFSDRiseE - fAFSDRiseB) + (fAFSDSetE - fAFSDSetB)
+		if fAFSDTwi >= 0 && fAFSDTwi < 24
+			let fAFSDWant := (24 + fAFSDTwi * (fAFSDSlow - 1)) * 60 / fAFSDMinutes
+			if (fAFSDHour >= fAFSDRiseB && fAFSDHour < fAFSDRiseE) || (fAFSDHour >= fAFSDSetB && fAFSDHour < fAFSDSetE)
+				let fAFSDWant := fAFSDWant / fAFSDSlow
+			endif
 		endif
 	endif
 	if TimeScale != fAFSDWant
