@@ -15,6 +15,7 @@ OURS = {  # mod folder: version, what it is
     'TTW VR main menu picture': ('2026-12-07', "OURS: Tefa's poster as the main menu picture"),
     'Bridge - smooth sky': ('2026-12-07', None),
     'Bridge - water fades into the far look': ('2026-12-07', None),
+    'It Never Gets Old - Swaying Trees': ('2026-12-27', 'OURS: joints and sway added to the Forested Edition trees, and the add-on that moves only those in view (FO-024)'),
     'Bridge - Stewie grabbed weight off': ('2026-11-14', 'OURS: one Stewie Tweaks option off (FO-003)'),
     'Bridge - TTWVR settings': ('2026-12-08', None),
     'Bridge - Titans settings for VR': ('2026-12-22', "OURS: Titans' settings without screen blood and camera shake"),

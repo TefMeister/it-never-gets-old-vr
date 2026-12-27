@@ -122,7 +122,7 @@ for k, fr in enumerate((1, 70)):
     bpy.ops.render.render(write_still=True)
 if frames:
     sc.render.resolution_x, sc.render.resolution_y = 480, 600
-    sc.frame_step = 2
-    sc.frame_end = 24 * 8
+    sc.frame_step = 1
+    sc.frame_end = 24 * 6
     sc.render.filepath = os.path.join(frames, 'f_')
     bpy.ops.render.render(animation=True)
