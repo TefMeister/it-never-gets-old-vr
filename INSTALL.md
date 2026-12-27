@@ -140,7 +140,8 @@ How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project
 longer than the rest (our mod **It Never Gets Old - Slower Days**, already ticked). Hunger, sleep and shop hours slow down with
 it. If you want the old clock back, untick that mod in Mod Organizer's left list before you start the game.
 
-**Some trees move a little, on purpose.** The thin branches of the leafy trees in the Capital Wasteland drift by about 3 cm (our mod
+**Some trees move a little, on purpose.** The thin branches of the leafy trees, in the Capital Wasteland and in the Mojave, drift by up to
+about 4 cm; only the twenty or so nearest ones move at a time (our mod
 **It Never Gets Old - Swaying Trees**, already ticked). If you would rather have them still, or a forest runs slowly, untick that mod in
 Mod Organizer's left list before you start the game. Nothing else changes, and your saves do not depend on it.
 
@@ -171,4 +172,4 @@ have to build anything yourself.
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `725faf003bcee5bf`
+*List fingerprint (for us, to know when this page must be checked again):* `ac049c35f897641f`

@@ -1,5 +1,7 @@
 # Swaying trees: joints inside one mesh, and a gate that moves only what is seen (FO-024, FO-084)
 
+**Later the same evening: all 103 leafy kinds, still trees at no extra cost, a flat start: `2026-12-27b-all-leafy-trees-and-the-still-twin.md`.**
+
 Tefa, 2026-12-27: only trees with leaves; every thin branch moves from ONE joint; each branch its own animation, angle
 and sway length; very little movement, just visible when looked at; must not cost performance; look at shop signs,
 playground swings and leafless trees too; **ask before starting the game**, then put the test tree in front of the player.

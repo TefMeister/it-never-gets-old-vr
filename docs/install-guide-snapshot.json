@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-27",
- "fingerprint": "725faf003bcee5bf",
+ "fingerprint": "ac049c35f897641f",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -83,7 +83,7 @@
    "version": "2026-12-27"
   },
   "It Never Gets Old - Swaying Trees": {
-   "files": 13,
+   "files": 106,
    "version": "2026-12-27"
   },
   "JIP LN NVSE Plugin": {

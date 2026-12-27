@@ -1,5 +1,7 @@
 # Every tree and bush to give swaying branches (FO-024)
 
+**Status 2026-12-27: every leafy kind is done** (103 kinds, 46,704 copies; the list with every kind left out and why: `tools/sway_trees/trees.tsv`; `modding-notes/2026-12-27b-all-leafy-trees-and-the-still-twin.md`). Open: the 59 kinds without leaves (FO-097). The Blender route below was replaced by joints inside the mesh, made by our own tools.
+
 Made 2026-12-08 from the `TTW VR - MCP` load order (27 plugins: the base game, both DLC sets, TTW, YUP, the far-view plugins, Vurt's WFO and the TTW DC Flora Overhaul Forested Edition), by reading every still object's and tree record's winning model and counting every placed copy (deleted ones left out). Tefa, 2026-12-08: "can you get all the trees that need doing that for FO3 and NV, and that will be our next job however long that takes". **A mod added later to the list that brings its own trees adds rows: run the list again** (`tools/tree_list.py`, then `tools/tree_md.py`).
 
 How each is done (route 3, chosen 2026-12-08): in Blender, together, the branch part of the model is cut into its branches, each with its pivot where it meets the trunk; our in-game add-on sways each branch a little every frame on its own uneven rhythm. The first one is a trial on one Forested Edition pine (see the board).
