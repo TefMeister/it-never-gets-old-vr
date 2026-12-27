@@ -20,6 +20,7 @@ SAMPLE_STEP = 12.0      # units between sample points on a face: trunk faces are
 LIMB_REACH = 6.0        # a leaf card this close to a limb hangs on the limb, not on the trunk
 MIN_REACH = 20.0        # a piece that stays this close to the trunk (moss, a stub, a patch of bark) stays still
 GROUND_SHARE = 0.08     # a piece that starts in the lowest part of the trunk is a root or the ground, and stays still
+STAYS = ('knothole', 'decal', 'bark_alpha', 'lilypad')     # pictures laid on the trunk, and leaves lying on water: these never move
 TRUNK_SHARE = 0.12      # a limb that carries more of the crown than this is trunk (a fork, the upper stem)
 
 
@@ -72,11 +73,19 @@ def sample(v, t, step=SAMPLE_STEP):
     return np.concatenate(pts)
 
 
+def nearest(tree, pts):
+    """tree.query(pts), with points that occur many times asked only once: (distance, index) per point."""
+    one, back = np.unique(pts, axis=0, return_inverse=True)
+    d, k = tree.query(one)
+    return d[back.ravel()], k[back.ravel()]
+
+
 class Gaps:
     """Distances from one piece to another, each measured once: (nearest, average over the piece)."""
 
     def __init__(self, ps):
         self.ps, self.trees, self.seen = ps, {}, {}
+        self.once = [np.unique(p['pts'], axis=0) for p in ps]
         self.lo = np.array([p['pts'].min(0) for p in ps])
         self.hi = np.array([p['pts'].max(0) for p in ps])
 
@@ -89,9 +98,16 @@ class Gaps:
         """A quick lower bound: how far apart the two boxes are."""
         return float(np.linalg.norm(np.maximum(0, np.maximum(self.lo[i] - self.hi[j], self.lo[j] - self.hi[i]))))
 
+    def under(self, i, j, limit):
+        """The nearest distance if it is under the limit, else infinity: much quicker than get."""
+        if (i, j) in self.seen:
+            d = self.seen[i, j][0]
+            return d if d < limit else np.inf
+        return float(self.tree(j).query(self.once[i], distance_upper_bound=limit)[0].min())
+
     def get(self, i, j):
         if (i, j) not in self.seen:
-            d = self.tree(j).query(self.ps[i]['pts'])[0]
+            d = nearest(self.tree(j), self.ps[i]['pts'])[0]
             self.seen[i, j] = (float(d.min()), float(d.mean()))
         return self.seen[i, j]
 
@@ -127,8 +143,31 @@ def find_trunk(ps, sh):
     return max(pool, key=lambda i: np.ptp(ps[i]['pts'][:, 2]) - 0.5 * (ps[i]['pts'][:, 2].min() - lo))
 
 
-def cut(f, max_joints=35):
-    """Cut the tree; while one limb carries a big part of the crown, call that limb trunk and cut again."""
+JOINTS_PER_DRAW = 18            # what the game's joint shaders hold (54 registers, 3 per joint)
+
+
+def draws(c):
+    """How many things the game has to draw for this tree once it is cut like this."""
+    of = {m: k for k, b in enumerate(c['branches'], 1) for m in b['members']}
+    n = 0
+    for si in range(len(c['shapes'])):
+        used = {of.get(i, 0) for i, p in enumerate(c['pieces']) if p['shape'] == si}
+        n += max(1, -(-len(used) // JOINTS_PER_DRAW))
+    return n
+
+
+def cut(f, max_joints=35, max_draws=None):
+    """Cut the tree into branches; with max_draws, neighbours share a joint until the tree is cheap enough to draw."""
+    grown = grow(f)
+    far = to_trunk(grown[1], grown[2], grown[4])
+    c = joints(*grown, max_joints, far)
+    while max_draws and draws(c) > max_draws and len(c['branches']) > 4:
+        c = joints(*grown, max(4, int(len(c['branches']) * 0.85)), far)
+    return c
+
+
+def grow(f):
+    """Trunk and branches; while one limb carries a big part of the crown, call that limb trunk and look again."""
     sh = shapes(f)
     ps = pieces(sh)
     trunk = {find_trunk(ps, sh)}
@@ -141,7 +180,7 @@ def cut(f, max_joints=35):
             load_of[o] += len(ps[i]['tris'])
         thick = [o for o in limbs if owner[o] == o and load_of[o] - len(ps[o]['tris']) > TRUNK_SHARE * total]
         if not thick or len(trunk) > 40:
-            return joints(sh, ps, trunk, owner, trunk_pts, max_joints)
+            return sh, ps, trunk, owner, trunk_pts
         trunk |= set(thick)
 
 
@@ -149,12 +188,12 @@ def hang(sh, ps, trunk, gaps):
     """Which branch every loose piece belongs to: {piece: the piece that leads its branch}."""
     bark = {sh[ps[i]['shape']]['tex'].lower() for i in trunk}
     trunk_pts = np.concatenate([ps[i]['pts'] for i in trunk])
-    to_trunk = {i: min(gaps.get(i, j)[0] for j in trunk) for i in range(len(ps)) if i not in trunk}
+    trunk_gap = {i: min(gaps.get(i, j)[0] for j in trunk) for i in range(len(ps)) if i not in trunk}
     limbs = [i for i, p in enumerate(ps) if i not in trunk
              and ('bark' in sh[p['shape']]['tex'].lower() or sh[p['shape']]['tex'].lower() in bark)]
     owner = {i: i for i in limbs}
     # a limb that never comes near the trunk grows from another limb
-    gap = {i: to_trunk[i] for i in limbs}
+    gap = {i: trunk_gap[i] for i in limbs}
     for i in sorted(limbs, key=lambda i: gap[i]):
         if gap[i] > LIMB_REACH:
             near = [(gaps.get(i, j)[0], j) for j in limbs if j != i and gap[j] < gap[i] and gaps.apart(i, j) < gap[i]]
@@ -168,22 +207,22 @@ def hang(sh, ps, trunk, gaps):
             continue
         best = None
         for j in limbs:
-            if gaps.apart(i, j) >= LIMB_REACH:
+            if gaps.apart(i, j) >= LIMB_REACH or gaps.under(i, j, LIMB_REACH) == np.inf:
                 continue
-            near, mean = gaps.get(i, j)
-            if near < LIMB_REACH and (best is None or mean < best[0]):
+            mean = gaps.get(i, j)[1]
+            if best is None or mean < best[0]:
                 best = (mean, j)
         if best:
             owner[i] = owner[best[1]]
         else:
             loose.append(i)
-    dist = {i: (max(to_trunk[i] - LIMB_REACH, 0.0), i) for i in loose}
+    dist = {i: (max(trunk_gap[i] - LIMB_REACH, 0.0), i) for i in loose}
 
     def offer(j):
         for i in dist:
             if gaps.apart(i, j) >= dist[i][0]:
                 continue
-            d = gaps.get(i, j)[0]
+            d = gaps.under(i, j, dist[i][0])
             if d < dist[i][0]:
                 dist[i] = (d, owner[j])
     for j in list(owner):
@@ -195,26 +234,37 @@ def hang(sh, ps, trunk, gaps):
     return owner, limbs, trunk_pts
 
 
-def joints(sh, ps, trunk, owner, trunk_pts, max_joints):
+def to_trunk(ps, trunk, trunk_pts):
+    tree = cKDTree(trunk_pts)
+    return {i: nearest(tree, p['pts']) for i, p in enumerate(ps) if i not in trunk}
+
+
+def joints(sh, ps, trunk, owner, trunk_pts, max_joints, far=None):
     """One joint per branch, where it leaves the trunk; what hugs the trunk or the ground stays still."""
-    trunk_tree = cKDTree(trunk_pts)
+    if far is None:
+        far = to_trunk(ps, trunk, trunk_pts)
     ground = trunk_pts[:, 2].min() + GROUND_SHARE * np.ptp(np.concatenate([p['pts'][:, 2] for p in ps]))
     groups = defaultdict(list)
     for i, o in owner.items():
-        groups[o].append(i)
+        if not any(w in sh[ps[i]['shape']]['tex'].lower() for w in STAYS):
+            groups[o].append(i)
+    # a limb that reaches the ground is a root or a prop: it and all it carries stay still
+    low = min(p['pts'][:, 2].min() for p in ps)
+    foot = low + GROUND_SHARE * (max(p['pts'][:, 2].max() for p in ps) - low)
+    rooted = {o for o, members in groups.items() if any(not ps[m]['alpha'] and ps[m]['pts'][:, 2].min() < foot for m in members)}
     # the joint: where the branch comes nearest to the trunk
     br = []
     for o, members in groups.items():
         lead = ps[o]['pts']
-        d, k = trunk_tree.query(lead)
+        d, k = far[o]
         near = d <= d.min() + 4.0
         pivot = trunk_pts[k[near]].mean(0) * 0.5 + lead[near].mean(0) * 0.5
         pts = np.concatenate([ps[m]['pts'] for m in members])
-        br.append(dict(members=members, pivot=pivot, pts=pts, gap=float(d.min()),
-                       reach=float(np.percentile(trunk_tree.query(pts)[0], 95))))
+        br.append(dict(members=members, pivot=pivot, pts=pts, gap=float(d.min()), rooted=o in rooted,
+                       reach=float(np.percentile(np.concatenate([far[m][0] for m in members]), 95))))
     for b in br:
         finish(b)
-    moves = [b['reach'] >= MIN_REACH and b['pivot'][2] > ground for b in br]
+    moves = [b['reach'] >= MIN_REACH and b['pivot'][2] > ground and not b['rooted'] for b in br]
     still = [b for b, m in zip(br, moves) if not m]
     br = [b for b, m in zip(br, moves) if m]
     if len(br) > max_joints:                    # too many: neighbours on the trunk that point the same way share one

@@ -12,10 +12,9 @@ import zlib
 
 import numpy as np
 
-from branches import cut
+from branches import JOINTS_PER_DRAW, cut
 from nifgeo import load, tris
 
-JOINTS_PER_DRAW = 18            # what the game's joint shaders hold (54 registers, 3 per joint)
 WEIGHTS = 4                     # per vertex, as in every joint-moved model of the game
 SKINNED = 0x2                   # shader flag
 ROOT_NAME = 'NGOSwayTree'       # how our add-on (sway-trees/) knows one of ours
@@ -81,10 +80,10 @@ def transform_bytes(r, t, s):
     return struct.pack('<9f3ff', *np.asarray(r, float).ravel(), *t, s)
 
 
-def sway(f, joints=17, strength=1.0, seed=0):
+def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
     """Change the read model `f` in place. Returns a report."""
     from fnv_mcp.assets.nif.file import Block
-    c = cut(f, joints)
+    c = cut(f, joints, max_draws)
     if not c['branches']:
         return dict(branches=0)
     rng = np.random.default_rng(seed)
@@ -124,9 +123,14 @@ def sway(f, joints=17, strength=1.0, seed=0):
             draws += 1
             continue
         draws += skin(f, Block, root, base, s, bone_of[si], c['branches'], nodes)
-    for b in f.blocks:
-        if b.type == 'BSXFlags':
-            b['Integer Data'] |= ANIMATED
+    flags = [b for b in f.blocks if b.type == 'BSXFlags']
+    if not flags:                                           # small bushes have none: they get one that says only "animated"
+        r = f.blocks[root]
+        r['Extra Data List'] = list(r['Extra Data List']) + [f.add('BSXFlags', Name='BSX')]
+        flags = [f.blocks[-1]]
+        flags[0]['Integer Data'] = 0
+    for b in flags:
+        b['Integer Data'] |= ANIMATED
     return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, table=table,
                 bone_of=bone_of)
 
@@ -185,10 +189,10 @@ def skin(f, Block, root, base, s, bone_of, branches, nodes):
     return draws
 
 
-def make(src, dst, joints=17, strength=1.0):
+def make(src, dst, joints=17, strength=1.0, max_draws=None):
     f = load(src)
     name = src.replace('\\', '/').split('/')[-1].lower()
-    rep = sway(f, joints, strength, zlib.crc32(name.encode()))
+    rep = sway(f, joints, strength, zlib.crc32(name.encode()), max_draws)
     if rep['branches']:
         with open(dst, 'wb') as o:
             o.write(f.write())

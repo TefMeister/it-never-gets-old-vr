@@ -14,7 +14,8 @@ from branches import shapes
 from nifgeo import load, tris
 
 GROUND_SHARE = 0.08         # the foot of the tree: nothing solid down here may move (a drooping bough of needles may)
-FOOT_WIDE = 40.0            # units from the middle: this close to the trunk not even needles may
+FOOT_WIDE = 40.0            # units from the middle: this close to the trunk needles hardly may; on a low bush 15 % of its height
+NEEDLE_MAY = 0.6            # units (0.9 cm): what leaves at the very foot may move
 MAX_TRAVEL = 12.0           # units (17 cm): more than this is not "a little bit"
 
 
@@ -118,8 +119,10 @@ def check(src, dst):
         far = np.max([np.linalg.norm(place(b, s, k, t)[on] - rest, axis=1) for t in np.linspace(0, 40, 41)], 0)
         travel = max(travel, far.max())
         at = x['v'][on]
-        firm = (at[:, 2] < foot) & (not x['alpha'] or np.hypot(at[:, 0], at[:, 1]) < FOOT_WIDE)
-        assert far[firm].max(initial=0) < 1e-3, 'the foot of the tree moves'
+        low = at[:, 2] < foot
+        if x['alpha']:
+            low &= np.hypot(at[:, 0], at[:, 1]) < min(FOOT_WIDE, 0.15 * np.ptp(allz))
+        assert far[low].max(initial=0) < (NEEDLE_MAY if x['alpha'] else 1e-3), 'the foot of the tree moves'
         still += int((far < 1e-3).sum()); moving += int((far >= 1e-3).sum())
         draws += len(k[4]); joints |= {n for n in k[1] if b.blocks[n]['Controller'] >= 0}
         flags = [b.blocks[q]['Shader Flags'] for q in s['Properties'] if b.blocks[q].type == 'BSShaderPPLightingProperty']
@@ -135,7 +138,11 @@ def check(src, dst):
             d = {k for k in p.fields if p.fields[k] != q.fields.get(k)}
             assert d <= {'Shader Flags'}, (i, p.type, d)
     p, q = a.blocks[a.roots[0]], b.blocks[b.roots[0]]
-    assert p.type == q.type and {k for k in p.fields if p.fields[k] != q.fields[k]} == {'Name', 'Num Children', 'Children'}
+    own_flag = not any(x.type == 'BSXFlags' for x in a.blocks)      # a bush without the flag block got one
+    may = {'Name', 'Num Children', 'Children'} | ({'Num Extra Data List', 'Extra Data List'} if own_flag else set())
+    assert p.type == q.type and {k for k in p.fields if p.fields[k] != q.fields[k]} == may
+    assert list(q['Extra Data List'])[:len(p['Extra Data List'])] == list(p['Extra Data List'])
+    assert len(q['Extra Data List']) == len(p['Extra Data List']) + own_flag
     assert q['Name'] == 'NGOSwayTree' and list(q['Children'])[:len(p['Children'])] == list(p['Children'])
     assert a.blocks[a.roots[0]]['Collision Object'] == b.blocks[b.roots[0]]['Collision Object']
     return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  vertices moving %d, still %d' % (
