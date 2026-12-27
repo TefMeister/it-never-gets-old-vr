@@ -77,15 +77,21 @@ sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that
 - The game's own flat window covers the whole monitor and stays black on a desk run. `tools/desk_windows.ps1`, started beside the game,
   keeps it small at the back and puts the headset picture in the free middle, without taking the keyboard.
 
-- **What the trees cost, joint for every branch** (same spot, noon, simulator capped at 90, `fnv_profile` 5 s and a 12 s sampling):
+- **What the trees cost** (standing by the pines, noon, simulator capped at 90, headset picture live; "working" = the main thread's time per
+  picture that is not a wait, from `fnv_profile sample` 12 s and 8 s at 250 a second):
 
-  | | frames a second | main thread really working, per picture | graphics card | `post_render` (holds the scenery animation) |
+  | trees | joints per tree | draws per tree | working, per picture | more than still trees |
   | --- | --- | --- | --- | --- |
-  | swaying trees, 25 of 104 moving | 90.2 (85.2 while sampled) | **11.0 ms** | 41 % | 0.35 ms |
-  | original still trees | 90.2 (90.3 while sampled) | **6.9 ms** | 38 % | 0.22 ms |
+  | original, still | none | 1 to 2 | 6.94, 6.98, 7.00 ms (2 starts) | |
+  | 17-joint set | 17 to 19 | 1 to 3 | 7.46, 7.71 ms (1 start) | +0.6 ms |
+  | 35-joint set | 24 to 37 | 2 to 5 | 7.86, 8.08 ms (1 start) | +1.0 ms |
+  | a joint for every branch (installed) | 24 to 102 | 4 to 7 | 8.56, 8.42, 8.70 ms (2 starts) | **+1.6 ms** |
 
-  `[measured 2026-12-27, n=1 start each, headset picture live in both]`. So about **4 ms of processor work per picture**, nearly all of it
-  drawing: "working" = the samples not in a wait. The frame counter alone hides it, both runs sit at the simulator's 90 ceiling.
+  `[measured 2026-12-27, n as in the table]`. All sets held 90 frames a second; a picture may take 11.1 ms at 90. The card: 38 % without, 41 %
+  with. One more start of the full set (18:06) read 10.99 ms and 85 frames a second while sampled; two later starts did not repeat it, cause
+  not found. The core rules add-on was off in the starts of 18:03 to 18:09 and on in the later ones: the still trees read the same both ways.
+  The frame counter alone hides all of this, every run sits at the simulator's ceiling.
+- The cost grows with the trees in view and with every further kind of tree given joints; these ten kinds hold the six most placed ones.
 - **Moving them is cheap, drawing them is not:** the view test on 0.50 ms, nothing moving 0.39, everything moving 1.36 to 1.39 in
   `post_render` (`g_ngoSway[0]` = 1 / 2 / 0, two rounds, one start) `[measured, n=1 start]`. The view test is worth keeping.
 - That start (18:00) ran at 55 to 58 frames a second, the card at 77 to 87 %. The next start of the same trees held 90, so its whole-frame
@@ -95,6 +101,5 @@ sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that
 
 ## Next
 
-1. Tefa's yes, then the game: test profile only, a pine in front of the player, look; then the frame cost with 17, 35 and
-   all joints, gate on and off.
+1. DONE 2026-12-27: the first look and the frame cost (above). Tefa says whether the movement looks right and which set stays.
 2. Then the rest of `docs/trees-to-sway.md`: Vurt's Wasteland Flora Overhaul, the base game's and the add-ons' leafy trees.

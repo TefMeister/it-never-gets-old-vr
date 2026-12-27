@@ -10,7 +10,7 @@ anything about computers or mods. Do the steps in order. Do not skip one.
 > Lines marked **⏳ NOT READY YET** are parts that do not exist yet (the list is still being built). Lines marked
 > **❓ NOT TRIED YET** were written from what we know but have not been done by someone following this page.
 
-**Guide checked against the list:** 2026-12-23.
+**Guide checked against the list:** 2026-12-27.
 
 ---
 
@@ -136,6 +136,10 @@ pictures, so without NMC the far land may look a shade different from the land c
 
 How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project.
 
+**The clock runs slower on purpose.** One day in the game lasts 96 real minutes instead of 48, and dawn and dusk take a little
+longer than the rest (our mod **It Never Gets Old - Slower Days**, already ticked). Hunger, sleep and shop hours slow down with
+it. If you want the old clock back, untick that mod in Mod Organizer's left list before you start the game.
+
 **Two mods of ours you leave switched off for now.** In Mod Organizer's left list you may see **It Never Gets Old -
 Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: do not tick them.
 - *Core Rules* is our own change to how a character grows (every stat and skill starts at 0, one stat point per
@@ -163,4 +167,4 @@ have to build anything yourself.
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `8119f825a2f8d7e2`
+*List fingerprint (for us, to know when this page must be checked again):* `082f650e045b1f4f`

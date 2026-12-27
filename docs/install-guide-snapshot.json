@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-23",
- "fingerprint": "8119f825a2f8d7e2",
+ "checked": "2026-12-27",
+ "fingerprint": "082f650e045b1f4f",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -77,6 +77,10 @@
   "Improved Console": {
    "files": 2,
    "version": ""
+  },
+  "It Never Gets Old - Slower Days": {
+   "files": 4,
+   "version": "2026-12-27"
   },
   "JIP LN NVSE Plugin": {
    "files": 3,
@@ -288,7 +292,7 @@
   "falloutcustom.ini": "08ced2333941b74f",
   "falloutprefs.ini": "88539859b76a2814",
   "loadorder.txt": "a453c53ec5399eb1",
-  "modlist.txt": "a0539bad7b3b7617",
+  "modlist.txt": "7f4ab344f5673d1a",
   "plugins.txt": "f13b7cf55a784e61"
  }
 }
