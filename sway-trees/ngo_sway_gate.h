@@ -20,6 +20,19 @@ inline bool SwayWanted(const float centre[3], float radius, const SwayView& v, c
     return ahead + radius >= r.cone * dist;
 }
 
+// No more than so many trees at once: with more than that moving, the reach shrinks a little every picture, so the nearest
+// ones keep moving; with clearly fewer it grows back. Between the two it rests, so trees at the edge do not flicker.
+inline float SwayReach(float reach, int moved, int most, const SwayRange& r)
+{
+    if (moved > most) reach *= 0.98f;
+    else if (moved * 10 < most * 7) reach *= 1.01f;
+    return reach < r.nearBy ? r.nearBy : reach > r.farthest ? r.farthest : reach;
+}
+
+// The little table that remembers what each tree shows: a place per tree, by its address.
+const unsigned SWAY_SLOTS = 4096, SWAY_AGAIN = 16;                     // places; set again every so many pictures
+inline unsigned SwaySlot(unsigned address) { return ((address >> 4) * 2654435761u) >> 20; }
+
 // Every copy of a tree gets its own place in the loop, from where it stands: the same after every load.
 inline float SwayOffset(const float at[3])
 {

@@ -5,6 +5,8 @@
 What it makes: the same tree (every vertex, picture, colour and the collision untouched), plus one joint per branch.
 Each branch has its own angle, reach, direction and loop length, so the tree never moves as one. The leaves stay ONE
 mesh moved by joints (like the game's own NCR flag), so a tree does not turn into dozens of objects to draw.
+Beside every mesh with joints stands its untouched original, hidden: our add-on shows that one while the tree is far
+away or out of view, because a mesh with joints costs far more to draw, also when it stands still.
 """
 import struct
 import sys
@@ -18,6 +20,10 @@ from nifgeo import load, tris
 WEIGHTS = 4                     # per vertex, as in every joint-moved model of the game
 SKINNED = 0x2                   # shader flag
 ROOT_NAME = 'NGOSwayTree'       # how our add-on (sway-trees/) knows one of ours
+NEAR_NAME, FAR_NAME = 'NGONear', 'NGOFar'       # the mesh with joints, and its still original beside it
+GROUP_NAME = 'SwayJoints'       # all joints hang on this one node, and it is hidden: nothing on them to draw, so the game
+JOINT_FLAGS = 0x8000E | 0x1     # skips a tree's 50 joints at one look (387 trees at Point Lookout = 20,000 looks a picture)
+HIDDEN = 0x1                    # object flag: without our add-on the original stays hidden, the tree is drawn once
 ANIMATED = 0x1                  # BSXFlags: without it the game never moves the model
 LOOPING = 0x48                  # controller: active, looping (as dlc05holorobotactivate)
 TIP_TRAVEL = (1.6, 4.2)         # how far a branch tip wanders from rest, game units (1 unit = 1.4 cm): 2 to 6 cm
@@ -96,14 +102,14 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
             p = c['pieces'][m]
             bone_of[p['shape']][p['verts']] = k
     # the joints: number 0 holds everything that stays still
-    nodes = [f.add('NiNode', Name='SwayStill', Flags=0x8000E)]
+    nodes = [f.add('NiNode', Name='SwayStill', Flags=JOINT_FLAGS)]
     table = []
     for k, b in enumerate(c['branches'], 1):
         loop, times, rv = motion(b, rng, strength)
         q = [quat(x) for x in rv]
         q[-1] = q[0]                                        # the loop closes exactly
         pivot = tuple(float(np.float32(x)) for x in b['pivot'] - base)
-        node = f.add('NiNode', Name='Sway%02d' % k, Flags=0x8000E, Translation=pivot)
+        node = f.add('NiNode', Name='Sway%02d' % k, Flags=JOINT_FLAGS, Translation=pivot)
         data = f.add('NiTransformData', Rotations={'type': 1, 'xyz': None, 'keys': [
             {'time': float(np.float32(t)), 'value': v} for t, v in zip(times, q)]})
         ip = f.add('NiTransformInterpolator', Translation=pivot, Rotation=q[0], Scale=1.0, Data=data)
@@ -114,7 +120,6 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
                           angle=float(np.degrees(np.linalg.norm(rv, axis=1).max())), times=times.tolist(),
                           rotvec=rv.tolist()))
     f.blocks[root]['Name'] = ROOT_NAME
-    f.blocks[root]['Children'] = list(f.blocks[root]['Children']) + nodes
     draws = before = 0
     for si, s in enumerate(c['shapes']):
         before += 1
@@ -122,7 +127,11 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
         if len(used) == 1 and used[0] == 0:                 # nothing of this mesh moves: leave it as it was
             draws += 1
             continue
+        still_twin(f, Block, s['index'])
         draws += skin(f, Block, root, base, s, bone_of[si], c['branches'], nodes)
+    group = f.add('NiNode', Name=GROUP_NAME, Flags=JOINT_FLAGS)
+    f.blocks[group]['Children'] = nodes
+    f.blocks[root]['Children'] = list(f.blocks[root]['Children']) + [group]     # last: the add-on stops looking there
     flags = [b for b in f.blocks if b.type == 'BSXFlags']
     if not flags:                                           # small bushes have none: they get one that says only "animated"
         r = f.blocks[root]
@@ -133,6 +142,20 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
         b['Integer Data'] |= ANIMATED
     return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, table=table,
                 bone_of=bone_of)
+
+
+def still_twin(f, Block, index):
+    """Put a hidden copy of the untouched mesh beside it, with data of its own."""
+    shape = f.blocks[index]
+    d = f.blocks[shape['Data']]
+    f.blocks.append(Block(d.type, dict(d.fields)))
+    twin = Block(shape.type, dict(shape.fields))
+    twin['Data'], twin['Name'], twin['Flags'] = len(f.blocks) - 1, FAR_NAME, shape['Flags'] | HIDDEN
+    twin['Properties'] = list(shape['Properties'])
+    f.blocks.append(twin)
+    shape['Name'] = NEAR_NAME
+    parent = next(b for b in f.blocks if b.fields and index in b.fields.get('Children', []))
+    parent['Children'] = list(parent['Children']) + [len(f.blocks) - 1]
 
 
 def skin(f, Block, root, base, s, bone_of, branches, nodes):

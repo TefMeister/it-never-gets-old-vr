@@ -95,10 +95,34 @@ def same_faces(a, b):
     return len(a) == len(b) and np.array_equal(key(np.asarray(a, int)), key(np.asarray(b, int)))
 
 
+def check_twins(a, b, A, B, twins):
+    """Beside every mesh with joints its original, hidden, exactly as it was. Returns the parents that got one more child."""
+    more = {}
+    moving = [s['index'] for s in B if b.blocks[s['index']]['Skin Instance'] >= 0]
+    assert len(twins) == len(moving)
+    up = {c: i for i, x in enumerate(b.blocks) if x.fields for c in x.fields.get('Children', []) if c >= 0}
+    was = {s['index']: s for s in A}
+    for near, t in zip(moving, twins):
+        o, n, w = a.blocks[near], b.blocks[near], b.blocks[t['index']]
+        assert n['Name'] == 'NGONear' and not n['Flags'] & 1 and w['Name'] == 'NGOFar' and w['Flags'] == o['Flags'] | 1
+        assert w.type == o.type and up[near] == up[t['index']]
+        assert {k for k in o.fields if o.fields[k] != w.fields[k]} <= {'Name', 'Flags', 'Data'}
+        d, e = a.blocks[o['Data']], b.blocks[w['Data']]
+        assert w['Data'] != n['Data'] and d.type == e.type and all(d.fields[k] == e.fields[k] for k in d.fields)
+        assert np.array_equal(was[near]['v'], t['v']) and np.array_equal(was[near]['t'], t['t'])
+        assert not any(b.blocks[q]['Shader Flags'] & 2 for q in w['Properties'] if b.blocks[q].type == 'BSShaderPPLightingProperty')
+        more.setdefault(up[near], []).append(t['index'])
+    return more
+
+
 def check(src, dst):
     a, b = load(src), load(dst)
     A, B = shapes(a), shapes(b)
+    twins = [s for s in B if s['name'] == 'NGOFar']
+    B = [s for s in B if s['name'] != 'NGOFar']
+    B.sort(key=lambda s: [x['index'] for x in A].index(s['index']))
     assert [s['index'] for s in A] == [s['index'] for s in B]
+    more = check_twins(a, b, A, B, twins)
     worst_rest = travel = 0.0
     draws = still = moving = 0
     joints = set()
@@ -127,6 +151,7 @@ def check(src, dst):
         draws += len(k[4]); joints |= {n for n in k[1] if b.blocks[n]['Controller'] >= 0}
         flags = [b.blocks[q]['Shader Flags'] for q in s['Properties'] if b.blocks[q].type == 'BSShaderPPLightingProperty']
         assert flags and all(q & 2 for q in flags)
+    assert all(b.blocks[n]['Flags'] & 1 for n in joints)
     assert worst_rest < 0.05, worst_rest
     assert 0.5 < travel < MAX_TRAVEL, travel
     assert next(x for x in b.blocks if x.type == 'BSXFlags')['Integer Data'] & 1
@@ -136,6 +161,9 @@ def check(src, dst):
             assert p.raw == q.raw and p.type == q.type
         elif p.type not in ('BSXFlags', 'NiTriStripsData', 'NiTriStrips', 'NiTriShape') and i != a.roots[0]:
             d = {k for k in p.fields if p.fields[k] != q.fields.get(k)}
+            if i in more:
+                assert d == {'Num Children', 'Children'} and list(q['Children']) == list(p['Children']) + more[i]
+                continue
             assert d <= {'Shader Flags'}, (i, p.type, d)
     p, q = a.blocks[a.roots[0]], b.blocks[b.roots[0]]
     own_flag = not any(x.type == 'BSXFlags' for x in a.blocks)      # a bush without the flag block got one
@@ -144,6 +172,12 @@ def check(src, dst):
     assert list(q['Extra Data List'])[:len(p['Extra Data List'])] == list(p['Extra Data List'])
     assert len(q['Extra Data List']) == len(p['Extra Data List']) + own_flag
     assert q['Name'] == 'NGOSwayTree' and list(q['Children'])[:len(p['Children'])] == list(p['Children'])
+    after = list(q['Children'])[len(p['Children']):]
+    twin_here = more.get(b.roots[0], [])
+    assert after[:-1] == twin_here
+    group = b.blocks[after[-1]]
+    assert group['Name'] == 'SwayJoints' and group['Flags'] & 1 and group['Scale'] == 1 and not any(group['Translation'])
+    assert np.array_equal(np.reshape(group['Rotation'], (3, 3)), np.eye(3)) and joints <= set(group['Children'])
     assert a.blocks[a.roots[0]]['Collision Object'] == b.blocks[b.roots[0]]['Collision Object']
     return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  vertices moving %d, still %d' % (
         dst.replace('\\', '/').split('/')[-1], len(joints), draws, len(A), worst_rest, travel, travel * 1.42875, moving, still))
