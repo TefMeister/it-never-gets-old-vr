@@ -5,6 +5,7 @@
 What it makes: the same tree (every vertex, picture, colour and the collision untouched), plus one joint per branch.
 Each branch has its own angle, reach, direction and loop length, so the tree never moves as one. The leaves stay ONE
 mesh moved by joints (like the game's own NCR flag), so a tree does not turn into dozens of objects to draw.
+Where a branch meets the trunk it stands still, and it moves more the further out it goes: anchor.py.
 Beside every mesh with joints stands its untouched original, hidden: our add-on shows that one while the tree is far
 away or out of view, because a mesh with joints costs far more to draw, also when it stands still.
 """
@@ -14,10 +15,10 @@ import zlib
 
 import numpy as np
 
+from anchor import WEIGHTS, follow
 from branches import JOINTS_PER_DRAW, cut
 from nifgeo import load, tris
 
-WEIGHTS = 4                     # per vertex, as in every joint-moved model of the game
 SKINNED = 0x2                   # shader flag
 ROOT_NAME = 'NGOSwayTree'       # how our add-on (sway-trees/) knows one of ours
 NEAR_NAME, FAR_NAME = 'NGONear', 'NGOFar'       # the mesh with joints, and its still original beside it
@@ -61,24 +62,39 @@ def motion(b, rng, strength):
     return loop, t * loop, rv * (angle / np.linalg.norm(rv, axis=1).max())
 
 
-def partition(tri, bone_of, order):
-    """One draw per at most JOINTS_PER_DRAW joints. Returns the NiSkinPartition bytes and the number of draws."""
-    tb = bone_of[tri[:, 0]]
-    used = [b for b in order if np.any(tb == b)]
-    groups = [used[i:i + JOINTS_PER_DRAW] for i in range(0, len(used), JOINTS_PER_DRAW)]
+def pack(sets):
+    """Put the joint sets of the faces into as few draws of at most JOINTS_PER_DRAW joints as a simple rule finds."""
+    draws = []
+    for x in sorted(sets, key=lambda x: (-len(x), sorted(x))):
+        fits = [(len(d | x) - len(d), i) for i, d in enumerate(draws) if len(d | x) <= JOINTS_PER_DRAW]
+        if fits:
+            draws[min(fits)[1]] |= x
+        else:
+            draws.append(set(x))
+    return draws
+
+
+def partition(tri, W):
+    """One draw per at most JOINTS_PER_DRAW joints. W = share of each joint per vertex. Returns the bytes and the number of draws."""
+    sets = [frozenset(np.nonzero(W[t].any(0))[0].tolist()) for t in tri]
+    groups = pack(set(sets))
+    home = {x: next(i for i, d in enumerate(groups) if x <= d) for x in set(sets)}
+    home = np.array([home[x] for x in sets])
+    groups = [(sorted(g), tri[home == i]) for i, g in enumerate(groups) if np.any(home == i)]
     out = [struct.pack('<I', len(groups))]
-    for g in groups:
-        t = tri[np.isin(tb, g)]
+    for g, t in groups:
         vmap, inv = np.unique(t, return_inverse=True)
         t = inv.reshape(-1, 3)
-        local = {b: i for i, b in enumerate(g)}
-        idx = np.zeros((len(vmap), WEIGHTS), np.uint8)
-        idx[:, 0] = [local[b] for b in bone_of[vmap]]
-        wt = np.zeros((len(vmap), WEIGHTS), np.float32)
-        wt[:, 0] = 1.0
+        w = W[np.ix_(vmap, g)]
+        idx = np.argsort(-w, 1, 'stable')[:, :WEIGHTS]
+        wt = np.take_along_axis(w, idx, 1).astype(np.float32)
+        if len(g) < WEIGHTS:
+            pad = ((0, 0), (0, WEIGHTS - len(g)))
+            idx, wt = np.pad(idx, pad), np.pad(wt, pad)
+        idx[wt == 0] = 0
         out += [struct.pack('<5H', len(vmap), len(t), len(g), 0, WEIGHTS), struct.pack('<%dH' % len(g), *g),
                 b'\1', vmap.astype('<u2').tobytes(), b'\1', wt.astype('<f4').tobytes(),
-                b'\1', t.astype('<u2').tobytes(), b'\1', idx.tobytes()]
+                b'\1', t.astype('<u2').tobytes(), b'\1', idx.astype(np.uint8).tobytes()]
     return b''.join(out), len(groups)
 
 
@@ -96,11 +112,7 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
     root = f.roots[0]
     assert np.allclose(np.array(f.blocks[root]['Rotation']).reshape(3, 3), np.eye(3)) and f.blocks[root]['Scale'] == 1.0
     base = np.array(f.blocks[root]['Translation'], float)
-    bone_of = [np.zeros(len(s['v']), int) for s in c['shapes']]
-    for k, b in enumerate(c['branches'], 1):
-        for m in b['members']:
-            p = c['pieces'][m]
-            bone_of[p['shape']][p['verts']] = k
+    shares = follow(c)
     # the joints: number 0 holds everything that stays still
     nodes = [f.add('NiNode', Name='SwayStill', Flags=JOINT_FLAGS)]
     table = []
@@ -123,12 +135,11 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
     draws = before = 0
     for si, s in enumerate(c['shapes']):
         before += 1
-        used = np.unique(bone_of[si][np.unique(s['t'])])
-        if len(used) == 1 and used[0] == 0:                 # nothing of this mesh moves: leave it as it was
+        if not shares[si][np.unique(s['t']), 1:].any():     # nothing of this mesh moves: leave it as it was
             draws += 1
             continue
         still_twin(f, Block, s['index'])
-        draws += skin(f, Block, root, base, s, bone_of[si], c['branches'], nodes)
+        draws += skin(f, Block, root, base, s, shares[si], c['branches'], nodes)
     group = f.add('NiNode', Name=GROUP_NAME, Flags=JOINT_FLAGS)
     f.blocks[group]['Children'] = nodes
     f.blocks[root]['Children'] = list(f.blocks[root]['Children']) + [group]     # last: the add-on stops looking there
@@ -140,8 +151,7 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
         flags[0]['Integer Data'] = 0
     for b in flags:
         b['Integer Data'] |= ANIMATED
-    return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, table=table,
-                bone_of=bone_of)
+    return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, table=table)
 
 
 def still_twin(f, Block, index):
@@ -158,8 +168,8 @@ def still_twin(f, Block, index):
     parent['Children'] = list(parent['Children']) + [len(f.blocks) - 1]
 
 
-def skin(f, Block, root, base, s, bone_of, branches, nodes):
-    """Hang one mesh on the joints. The mesh keeps its own place and vertices."""
+def skin(f, Block, root, base, s, W, branches, nodes):
+    """Hang one mesh on the joints; W = how much each vertex follows each joint. The mesh keeps its own place and vertices."""
     shape = f.blocks[s['index']]
     d = f.blocks[shape['Data']]
     v = np.array(d['Vertices'], float)
@@ -171,24 +181,21 @@ def skin(f, Block, root, base, s, bone_of, branches, nodes):
     scale = float(np.cbrt(np.linalg.det(M[:, :3])))
     r, t = M[:, :3] / scale, M[:, 3]
     inv_r, inv_s = r.T, 1.0 / scale
-    used = [int(b) for b in np.unique(bone_of[np.unique(tri)])]
-    local = np.full(len(nodes), -1)
-    local[used] = range(len(used))
-    body = [transform_bytes(inv_r, -inv_s * inv_r @ t, inv_s), struct.pack('<IB', len(used), 1)]
     on = np.zeros(len(v), bool)
     on[np.unique(tri)] = True
+    used = [int(b) for b in np.nonzero(W[on].any(0))[0]]
+    body = [transform_bytes(inv_r, -inv_s * inv_r @ t, inv_s), struct.pack('<IB', len(used), 1)]
     for b in used:
         pivot = np.zeros(3) if b == 0 else branches[b - 1]['pivot'] - base
-        ids = np.where((bone_of == b) & on)[0]
+        ids = np.where((W[:, b] > 0) & on)[0]
         local_v = v[ids]
         mid = (local_v.min(0) + local_v.max(0)) / 2         # in the mesh's own space, then moved into the joint's
         rad = np.linalg.norm(local_v - mid, axis=1).max() * scale
         body += [transform_bytes(r, t - pivot, scale), struct.pack('<4fH', *(scale * r @ mid + t - pivot), rad, len(ids))]
         rec = np.zeros(len(ids), dtype=[('i', '<u2'), ('w', '<f4')])
-        rec['i'], rec['w'] = ids, 1.0
+        rec['i'], rec['w'] = ids, W[ids, b]
         body.append(rec.tobytes())
-    lb = np.where(on, local[bone_of], 0)
-    part, draws = partition(tri, lb, list(range(len(used))))
+    part, draws = partition(tri, W[:, used])
     f.blocks.append(Block('NiSkinData', raw=b''.join(body)))
     f.blocks.append(Block('NiSkinPartition', raw=part))
     n = len(f.blocks)

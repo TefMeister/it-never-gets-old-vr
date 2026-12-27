@@ -143,7 +143,7 @@ def find_trunk(ps, sh):
     return max(pool, key=lambda i: np.ptp(ps[i]['pts'][:, 2]) - 0.5 * (ps[i]['pts'][:, 2].min() - lo))
 
 
-JOINTS_PER_DRAW = 18            # what the game's joint shaders hold (54 registers, 3 per joint)
+JOINTS_PER_DRAW = 18            # what the game's joint shaders hold (54 registers, 3 per joint); one of them is the still one
 
 
 def draws(c):
@@ -151,8 +151,8 @@ def draws(c):
     of = {m: k for k, b in enumerate(c['branches'], 1) for m in b['members']}
     n = 0
     for si in range(len(c['shapes'])):
-        used = {of.get(i, 0) for i, p in enumerate(c['pieces']) if p['shape'] == si}
-        n += max(1, -(-len(used) // JOINTS_PER_DRAW))
+        used = {of.get(i, 0) for i, p in enumerate(c['pieces']) if p['shape'] == si} - {0}
+        n += max(1, -(-len(used) // (JOINTS_PER_DRAW - 1)))
     return n
 
 
@@ -264,6 +264,7 @@ def joints(sh, ps, trunk, owner, trunk_pts, max_joints, far=None):
                        reach=float(np.percentile(np.concatenate([far[m][0] for m in members]), 95))))
     for b in br:
         finish(b)
+        b['feet'] = [dict(members=b['members'], pivot=b['pivot'], length=b['length'])]
     moves = [b['reach'] >= MIN_REACH and b['pivot'][2] > ground and not b['rooted'] for b in br]
     still = [b for b, m in zip(br, moves) if not m]
     br = [b for b, m in zip(br, moves) if m]
@@ -276,7 +277,8 @@ def joints(sh, ps, trunk, owner, trunk_pts, max_joints, far=None):
             w = np.array([len(b['pts']) for b in g], float)
             m = dict(members=sum((b['members'] for b in g), []), pts=np.concatenate([b['pts'] for b in g]),
                      reach=max(b['reach'] for b in g),
-                     pivot=np.average([b['pivot'] for b in g], axis=0, weights=w), gap=max(b['gap'] for b in g))
+                     pivot=np.average([b['pivot'] for b in g], axis=0, weights=w), gap=max(b['gap'] for b in g),
+                     feet=sum((b['feet'] for b in g), []))        # each still begins at its own place on the trunk
             finish(m)
             merged.append(m)
         br = merged

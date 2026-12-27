@@ -4,19 +4,25 @@
 
 Asks: with every joint at rest, is each vertex where it was? Is every face still there, drawn once? Does anything move
 more than it may? Do the loops close? Do the trunk's vertices never move? Is everything else in the file unchanged?
+And Tefa's rule of 2026-12-28, "the cut off point where the joint is, that spot must always stay anchored": does
+whatever touches the trunk stand still, and do pieces that touch each other never slide apart?
 """
 import struct
 import sys
 
 import numpy as np
+from scipy.spatial import cKDTree
 
-from branches import shapes
+from branches import grow, sample, shapes
 from nifgeo import load, tris
 
 GROUND_SHARE = 0.08         # the foot of the tree: nothing solid down here may move (a drooping bough of needles may)
 FOOT_WIDE = 40.0            # units from the middle: this close to the trunk needles hardly may; on a low bush 15 % of its height
 NEEDLE_MAY = 0.6            # units (0.9 cm): what leaves at the very foot may move
 MAX_TRAVEL = 12.0           # units (17 cm): more than this is not "a little bit"
+TOUCHES = 0.8               # units: closer than this to the trunk, or to another piece, is touching it
+FOOT_MAY = 0.05             # units (0.7 mm): what touches the trunk may move this much
+SLIDE_MAY = 0.07            # units (1 mm): what touches may slide this far past the other
 
 
 def read_skin(f, shape):
@@ -35,7 +41,7 @@ def read_skin(f, shape):
     raw = f.blocks[p].raw
     off = 4
     faces, per_draw = [], []
-    vb = {}
+    vb = [{} for _ in range(nb)]                    # per joint: vertex -> share, as the draws have it
     for _ in range(struct.unpack_from('<I', raw)[0]):
         nv, nt, k, ns, nw = struct.unpack_from('<5H', raw, off); off += 10
         assert ns == 0 and nw == 4
@@ -45,13 +51,15 @@ def read_skin(f, shape):
         t = np.frombuffer(raw, '<u2', nt * 3, off).reshape(-1, 3); off += 6 * nt + 1
         ix = np.frombuffer(raw, 'u1', nv * 4, off).reshape(-1, 4); off += 4 * nv
         assert np.allclose(wt.sum(1), 1) and ix.max() < k and t.max() < nv
-        for a, b in zip(vm, ix[:, 0]):
-            assert vb.setdefault(int(a), pb[b]) == pb[b]
+        assert (wt >= 0).all()
+        for a, bs, ws in zip(vm.tolist(), ix.tolist(), wt.tolist()):
+            for b, w in zip(bs, ws):
+                assert w == 0 or vb[pb[b]].setdefault(a, w) == w
         faces.append(vm[t]); per_draw.append(k)
     assert off == len(raw)
     for b, x in enumerate(data):                    # both lists of the file agree on which joint holds which vertex
-        assert all(vb[int(i)] == b for i in x[5]['i'])
-    return root, bones, data, np.concatenate(faces), per_draw, vb
+        assert dict(zip(x[5]['i'].tolist(), x[5]['w'].tolist())) == vb[b]
+    return root, bones, data, np.concatenate(faces), per_draw
 
 
 def pose(f, node, t):
@@ -76,14 +84,17 @@ def pose(f, node, t):
 def place(f, shape, skin, t):
     """Where the game puts the vertices of this mesh at time t (None = every joint at rest)."""
     v = np.array(f.blocks[shape['Data']]['Vertices'], float)
-    out = np.full(v.shape, np.nan)
+    out, share = np.zeros(v.shape), np.zeros(len(v))
     _, bones, data, *_ = skin
     for node, (r, tr, s, mid, rad, w) in zip(bones, data):
         R, T = pose(f, node, t)
         ids = w['i']
         local = s * v[ids] @ r.T + tr
         assert np.linalg.norm(local - mid, axis=1).max() <= rad * 1.001 + 0.05
-        out[ids] = local @ R.T + T
+        out[ids] += w['w'][:, None] * (local @ R.T + T)
+        share[ids] += w['w']
+    assert np.all((share == 0) | (np.abs(share - 1) < 1e-5))
+    out[share == 0] = np.nan
     return out + np.array(f.blocks[f.roots[0]]['Translation'])
 
 
@@ -115,6 +126,22 @@ def check_twins(a, b, A, B, twins):
     return more
 
 
+def anchored(a, moves):
+    """The furthest that anything touching the trunk moves, and the furthest that touching pieces slide past each other."""
+    sh, ps, trunk = grow(a)[:3]
+    bark = cKDTree(np.concatenate([sample(sh[ps[i]['shape']]['v'], ps[i]['tris'], 1.2) for i in trunk]))
+    v, m, who = [], [], []
+    for i, p in enumerate(ps):
+        ids = np.unique(p['tris'])
+        v.append(sh[p['shape']]['v'][ids]); m.append(moves[p['shape']][:, ids]); who.append(np.full(len(ids), i))
+    v, m, who = np.concatenate(v), np.concatenate(m, 1), np.concatenate(who)
+    on = bark.query(v, distance_upper_bound=TOUCHES)[0] < TOUCHES
+    foot = np.linalg.norm(m[:, on], axis=2).max(initial=0)
+    pr = cKDTree(v).query_pairs(TOUCHES, output_type='ndarray')
+    pr = pr[who[pr[:, 0]] != who[pr[:, 1]]]
+    return foot, np.linalg.norm(m[:, pr[:, 0]] - m[:, pr[:, 1]], axis=2).max(initial=0)
+
+
 def check(src, dst):
     a, b = load(src), load(dst)
     A, B = shapes(a), shapes(b)
@@ -126,11 +153,14 @@ def check(src, dst):
     worst_rest = travel = 0.0
     draws = still = moving = 0
     joints = set()
+    times = np.linspace(0, 40, 41)
+    moves = {}
     allz = np.concatenate([x['v'][np.unique(x['t'])][:, 2] for x in A])
     foot = allz.min() + GROUND_SHARE * (allz.max() - allz.min())
     for x, y in zip(A, B):
         s = b.blocks[y['index']]
         assert same_faces(x['t'], y['t'])
+        moves[len(moves)] = np.zeros((len(times), len(x['v']), 3))
         if s['Skin Instance'] < 0:
             draws += 1
             still += len(np.unique(x['t']))
@@ -140,7 +170,8 @@ def check(src, dst):
         on = np.unique(x['t'])
         rest = place(b, s, k, None)[on]
         worst_rest = max(worst_rest, np.abs(rest - x['v'][on]).max())
-        far = np.max([np.linalg.norm(place(b, s, k, t)[on] - rest, axis=1) for t in np.linspace(0, 40, 41)], 0)
+        moves[len(moves) - 1][:, on] = [place(b, s, k, t)[on] - rest for t in times]
+        far = np.linalg.norm(moves[len(moves) - 1][:, on], axis=2).max(0)
         travel = max(travel, far.max())
         at = x['v'][on]
         low = at[:, 2] < foot
@@ -154,6 +185,9 @@ def check(src, dst):
     assert all(b.blocks[n]['Flags'] & 1 for n in joints)
     assert worst_rest < 0.05, worst_rest
     assert 0.5 < travel < MAX_TRAVEL, travel
+    foot_moves, slide = anchored(a, moves)
+    assert foot_moves < FOOT_MAY, 'a branch moves where it touches the trunk: %.2f units' % foot_moves
+    assert slide < SLIDE_MAY, 'touching pieces slide past each other: %.2f units' % slide
     assert next(x for x in b.blocks if x.type == 'BSXFlags')['Integer Data'] & 1
     # everything not about the sway is byte for byte what it was
     for i, (p, q) in enumerate(zip(a.blocks, b.blocks)):
@@ -179,8 +213,8 @@ def check(src, dst):
     assert group['Name'] == 'SwayJoints' and group['Flags'] & 1 and group['Scale'] == 1 and not any(group['Translation'])
     assert np.array_equal(np.reshape(group['Rotation'], (3, 3)), np.eye(3)) and joints <= set(group['Children'])
     assert a.blocks[a.roots[0]]['Collision Object'] == b.blocks[b.roots[0]]['Collision Object']
-    return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  vertices moving %d, still %d' % (
-        dst.replace('\\', '/').split('/')[-1], len(joints), draws, len(A), worst_rest, travel, travel * 1.42875, moving, still))
+    return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  foot %.3f  slide %.3f  vertices moving %d, still %d' % (
+        dst.replace('\\', '/').split('/')[-1], len(joints), draws, len(A), worst_rest, travel, travel * 1.42875, foot_moves, slide, moving, still))
 
 
 if __name__ == '__main__':

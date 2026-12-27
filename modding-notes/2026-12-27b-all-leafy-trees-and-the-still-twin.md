@@ -3,6 +3,8 @@
 Follows `2026-12-27-swaying-trees-joints-inside-one-mesh.md`. Same evening, `/pd` with Tefa's leave to start the game. Every number below is the
 simulator at noon, not the headset; Tefa has not worn any of it.
 
+**Worn by Tefa 2026-12-28 and the next step (branches anchored at their joint): `2026-12-28-branches-anchored-at-their-joint.md`.**
+
 **State: installed in the real mod, on in both profiles.** 103 kinds of tree (46,704 placed copies) instead of ten; the ten-tree version is kept
 outside the list, in the local work folder.
 
