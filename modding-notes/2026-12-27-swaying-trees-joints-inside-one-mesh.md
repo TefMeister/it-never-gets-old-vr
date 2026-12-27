@@ -77,6 +77,22 @@ sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that
 - The game's own flat window covers the whole monitor and stays black on a desk run. `tools/desk_windows.ps1`, started beside the game,
   keeps it small at the back and puts the headset picture in the free middle, without taking the keyboard.
 
+- **What the trees cost, joint for every branch** (same spot, noon, simulator capped at 90, `fnv_profile` 5 s and a 12 s sampling):
+
+  | | frames a second | main thread really working, per picture | graphics card | `post_render` (holds the scenery animation) |
+  | --- | --- | --- | --- | --- |
+  | swaying trees, 25 of 104 moving | 90.2 (85.2 while sampled) | **11.0 ms** | 41 % | 0.35 ms |
+  | original still trees | 90.2 (90.3 while sampled) | **6.9 ms** | 38 % | 0.22 ms |
+
+  `[measured 2026-12-27, n=1 start each, headset picture live in both]`. So about **4 ms of processor work per picture**, nearly all of it
+  drawing: "working" = the samples not in a wait. The frame counter alone hides it, both runs sit at the simulator's 90 ceiling.
+- **Moving them is cheap, drawing them is not:** the view test on 0.50 ms, nothing moving 0.39, everything moving 1.36 to 1.39 in
+  `post_render` (`g_ngoSway[0]` = 1 / 2 / 0, two rounds, one start) `[measured, n=1 start]`. The view test is worth keeping.
+- That start (18:00) ran at 55 to 58 frames a second, the card at 77 to 87 %. The next start of the same trees held 90, so its whole-frame
+  numbers do not count; Village had been running in another window until about then `[hypothesis: that was the cause]`.
+- Quitting a run with the still trees froze the game on its way out (n=1; known from 2026-12-22, inside the VR mod): not our trees.
+- The first screenshot after a start can come out black while the headset picture is live: take a second one before judging.
+
 ## Next
 
 1. Tefa's yes, then the game: test profile only, a pine in front of the player, look; then the frame cost with 17, 35 and
