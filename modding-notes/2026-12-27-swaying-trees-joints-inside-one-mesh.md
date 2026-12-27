@@ -114,7 +114,7 @@ be the same `[inferred-static]`; the half-sway files were not started. On in bot
   Vurt's Wasteland Flora Overhaul come first; they sit in its .bsa.
 - The tree models are Vurt's (the Forested Edition converted by hadesTTW). Their terms were not read: the Nexus pages refuse automated reading. Two ways:
   a small program that puts the joints into the trees the player already installed, so nobody else's file is shipped; or finished trees, with a yes
-  from the authors.
+  from the authors. **Decided (Tefa 2026-12-27): the program**, *"small program that just modifies vurt's mods"*.
 
 ## Next
 
