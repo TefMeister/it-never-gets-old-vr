@@ -43,8 +43,11 @@ const LONG kTellFirst = 40;
 bool simulator_swapchain_shape(const D3D11_TEXTURE2D_DESC& d) {
     const bool typeless = d.Format == DXGI_FORMAT_B8G8R8A8_TYPELESS || d.Format == DXGI_FORMAT_R8G8B8A8_TYPELESS ||
                           d.Format == DXGI_FORMAT_R16G16B16A16_TYPELESS || d.Format == DXGI_FORMAT_R10G10B10A2_TYPELESS;
+    // TTWVR 1.3h4 also asks to compute into the two eye pictures (simulator log 2026-12-27: usageFlags 0x25, not 0x21),
+    // so that one extra use is allowed; without it the eyes were left out and the headset picture stayed black.
+    const UINT use = d.BindFlags & ~static_cast<UINT>(D3D11_BIND_UNORDERED_ACCESS);
     return typeless && d.MiscFlags == 0 && d.Usage == D3D11_USAGE_DEFAULT &&
-           d.BindFlags == (D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE) && d.SampleDesc.Count == 1 &&
+           use == (D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE) && d.SampleDesc.Count == 1 &&
            d.ArraySize == 1 && d.MipLevels == 1 && d.Width >= kSmallestEye;
 }
 

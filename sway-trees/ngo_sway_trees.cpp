@@ -35,7 +35,7 @@ struct NVSEInterface {
 };
 struct Message { const char* sender; UINT32 type, dataLen; void* data; };
 struct Messaging { UINT32 version; bool (*RegisterListener)(UINT32, const char*, void (*)(Message*)); };
-enum { IFACE_MESSAGING = 3, MSG_LOOP = 20 };
+enum { IFACE_MESSAGING = 2, MSG_LOOP = 20 };       // 2, not 3 (3 is the command table): seen 2026-12-27, no line was ever logged
 
 static char g_logPath[MAX_PATH];
 static SwayRange g_range = { 900.0f, 3000.0f, 0.26f };

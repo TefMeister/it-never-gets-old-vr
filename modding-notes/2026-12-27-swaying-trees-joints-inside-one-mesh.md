@@ -53,6 +53,30 @@ sure to hold; the game's own files show up to 29 in one draw `[hypothesis]` that
 - Leafless trees: the same tools fit; not tried. Few copies; after the leafy ones.
 - Others with moving foliage: New Vegas mods/72237 and 79502 (the second with a reported drop to 30 fps in Jacobstown).
 
+## First starts, 2026-12-27 evening (simulator, test profile, the Save 5 copy, core rules add-on switched off for the run)
+
+- Start 1: the add-on's three CALLs were the game's own with the whole list loaded: `on: view test 1, own timing 1, tree answer 1`
+  `[verified-live 2026-12-27, n=1]`. The counting never reported: the add-on asked xNVSE for interface 3 (the command table) instead of 2
+  (messages). Fixed the same evening.
+- **Do not conjure one of these trees into the world.** `fnv_place at` with VurtsTreeDead04 (14008696) crashed the game at once: reading
+  0x3EC, 0x008256D0 < 0x006FCFB1 < 0x00548905. That is the game's step "hide this tree's far-away stand-in", at the start of
+  `AttachReference3D`, before the model is attached, so our joints were not reached `[inferred-static]` from the call trace. Whether the
+  original still tree crashes the same way was not tried. For a look: stand the player in front of a tree that is there already.
+
+- Start 2, counter fixed: `104 swaying tree(s) in the loaded land, 25 moved` standing by the pines at (-11700, -16000, 13400)
+  `[verified-live 2026-12-27, n=2 starts]`: the view test lets about a quarter move. Between nine pictures 60 frames apart the crowns change
+  2 to 7 times as much as rock and trunks, trunks stand still, no gaps or stretched leaves `[measured, n=1 spot]`. The view itself drifts a
+  little (rock changes 2 to 5 too), so how much a branch moves was not measured. **No frame time numbers yet**: Village was running at the
+  same time in another window (this game fell to 32 frames a second, Village to 25), so nothing measured then counts.
+- **The black headset picture (Tefa saw it) was our desk add-on, not the trees**: TTWVR 1.3h4 asks for its eye pictures with one more use
+  than 1.0.0 did (simulator log: usageFlags 0x25, was 0x21), and `desk-shim/shareable.cpp` only accepted the old shape. Fixed; the next start
+  made all six 4096x3456 pictures shareable and the simulator showed the world live `[verified-live 2026-12-27, n=1 start]`. Desk runs only.
+- **Only the branches move** `[measured, n=1 pair, live headset picture 2 s apart]`: mean change rock wall 0.08, near rock 0.15, juniper
+  trunk 1.6, against juniper crown 15.9, aspen crown 19.8, pines 10.8 (grey levels of 255). How far a branch travels to the eye, and whether
+  it looks right, is Tefa's to judge.
+- The game's own flat window covers the whole monitor and stays black on a desk run. `tools/desk_windows.ps1`, started beside the game,
+  keeps it small at the back and puts the headset picture in the free middle, without taking the keyboard.
+
 ## Next
 
 1. Tefa's yes, then the game: test profile only, a pine in front of the player, look; then the frame cost with 17, 35 and
