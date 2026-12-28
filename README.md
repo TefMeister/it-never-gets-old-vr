@@ -21,7 +21,7 @@ modlist.
   its stat allows, every skill has the same number of books, armor takes the damage before your health does, and robots
   need energy weapons.
 
-## Where it stands (2026-12-23)
+## Where it stands (2026-12-28)
 
 <!-- where it stands: copied by Lanes from the front page's row; change the row, not this line -->
 **Newest (2026-12-28):** Our own upcoming Wabbajack modlist: Fallout 3 and New Vegas as one game, played in a real headset since 8 December. Our own character rules (everything starts at 0, level cap 50, skills held by their SPECIAL stat), armor as extra health, tougher creatures and robots, and 32 books for every skill run in the game on a test save. The thin branches of 103 kinds of leafy trees move a little with no drop in frame rate in the headset, and one day lasts 96 real minutes instead of 48. Newest: 159 kinds, dead trees too, whose branches no longer slide past each other, and calmer grass; installed, not started in the game yet.
@@ -29,10 +29,14 @@ modlist.
 
 - **The base plays in a real headset** (since 2026-12-08): both wastelands, with our own
   fixes for the sky and the water.
-- **The rules run in the game** on our test setup: the starting stats, the points per level, the skill ceilings and
-  the bobbleheads work there. They are switched off in the list itself until a new character has been played through.
-- **Built, not started in the game yet:** armor as extra health, tougher creatures and robots, the even skill books,
-  the changed traits and the starter kit.
+- **The rules run in the game** on our test setup, on a test save, not worn in a headset yet: the starting stats, the
+  points per level, the skill ceilings and the bobbleheads, and since 2026-12-27 armor that takes the damage before your
+  health does, tougher creatures, robots that need energy weapons, the even skill books and the starter kit. They are
+  switched off in the list itself until a new character has been played through.
+- **Known faults in the rules, still to fix:** most helmets do not protect the head yet, and armor does not protect arms
+  and legs from being crippled yet.
+- **Built, not started in the game yet:** the changed traits, the newest swaying trees (dead ones too) and the calmer
+  grass.
 - **Still to make:** repairing armor in the field, simple crafting, and the Wabbajack file itself.
 
 [`INSTALL.md`](INSTALL.md) is the step-by-step guide for anyone. It is kept up to date while the list is being made,
