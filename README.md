@@ -35,8 +35,8 @@ modlist.
   switched off in the list itself until a new character has been played through.
 - **Known faults in the rules, still to fix:** most helmets do not protect the head yet, and armor does not protect arms
   and legs from being crippled yet.
-- **Built, not started in the game yet:** the changed traits, the newest swaying trees (dead ones too) and the calmer
-  grass.
+- **Built, not started in the game yet:** the changed traits, the newest swaying trees (dead ones too), the calmer
+  grass, and the mountains and fuller skyline on the Mojave horizon.
 - **Still to make:** repairing armor in the field, simple crafting, and the Wabbajack file itself.
 
 [`INSTALL.md`](INSTALL.md) is the step-by-step guide for anyone. It is kept up to date while the list is being made,

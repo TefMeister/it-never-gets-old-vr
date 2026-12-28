@@ -9,3 +9,4 @@ One line per idea, so nothing is offered twice.
 - 2026-11-10 dropped `all-games--vr-comfort-options` - VR comfort options
 - 2026-11-10 dropped `all-games--a-launcher-to-switch-gameplay-features-on-or-off-before-playing` - A launcher to switch gameplay features on or off before playing
 - 2026-11-10 dropped `all-games--bullet-casings-stay-on-the-floor-until-the-level-ends` - Bullet casings stay on the floor until the level ends
+- 2026-12-28 chosen `all-games--vr-comfort-options-id-re8-325` - VR comfort options `[ID RE8-325]`
