@@ -189,6 +189,14 @@ Vurt's WFO.esm, Flora Overhaul.esp, (the LOD plugins), Titans of The New West.es
 ```
 Every other mod is plugins and files only (no .esp/.esm).
 
+**The end of the order since 2026-12-28:** ... YUPTTW.esm, Wasted Return of LOD.esm, Vurt's WFO.esm, Skylines_Exteriors.esm, MojaveMountainRanges LOD.esm, SSTMojaveMountains.esm, Flora
+Overhaul.esp, Wasted LOD rocks.esp, Wasted Mojave Rock LOD.esp, TTW Fallout 3 LOD.esp, VNV LOD Plugins.esp, HighPriorityLOD.esp, HighPriorityLOD_TTW.esp, It Never Gets Old - Mojave
+Mountains.esp, Titans of The New West.esp (and in `TTW VR - MCP` It Never Gets Old - Core Rules.esp, last).
+
+**The game goes by the DATES of the plugin files, not by these lists** `[measured 2026-12-28]`. Mod Organizer dates them 2000-01-01, -02, -03 ... in the list's order, and when it starts it may read
+the order back from the dates. The profiles share the files, so adding plugins in one profile's list only can shuffle the other: four new plugins put Core Rules into the middle of the
+test profile. After adding a plugin by hand: write both profiles AND date the files (`install.py`, `dates` and `same_order`), with every plugin in the same order in both.
+
 ## 6. Putting it all back from nothing, step by step
 
 1. Steam: install Fallout 3 GOTY and Fallout: New Vegas. Start each once to the main menu, quit. Back up any saves
@@ -271,14 +279,39 @@ as in his list) `[measured]`. "Spots" = squares of 1024 units with a far buildin
   high, 14 points), so probably more trees and rocks `[hypothesis]`; 973 of the 1,231 tallest spots (over 2,000 units) are among those too, source unknown.
 - **Mojave Mountains is not in those counts at all:** its 63 mountains round the edge of the map are not in his far-view files; they are "imposters", shown by the game itself.
 
-**How the mountain mods work, and their clash (FO-116, read from the plugins 2026-12-28, nothing installed)** `[measured]`:
-- Mountain Ranges 1.0 (72 things round Mount Charleston) and Mojave Mountains 1.02 (63) each make a region with an imposter list and add it to the region list of all 16,384
+**How the mountain mods work, and their clash (FO-116, read from the plugins 2026-12-28)** `[measured]`:
+- Mountain Ranges 1.0 (73 things round Mount Charleston) and Mojave Mountains 1.02 (63) each make a region with an imposter list and add it to the region list of all 16,384
   Mojave cells. No land is changed by either, nor by Skylines (250 things moved, 359 added, 60 cells). Masters: FalloutNV.esm only.
 - The last plugin to load wins a cell whole. So with both on only ONE set of mountains shows, and 357 cells lose YUPTTW's and TTW's fix of one flag field, 4 cells their
   water type; Vurt's WFO wins 1,453 of the cells, so loaded after them it hides the mountains there. His list has a merge plugin of its own for this.
-- FIX: a small plugin of ours, last of the world plugins: the 16,384 cells as they win now, with both regions added to the list; made by a script, checked cell by cell.
+- Corrected later the same evening, with the "LOD Files" here `[measured]`: Mountain Ranges' LOD plugin places the same 73 things in the same spots as its main plugin, but as
+  far-view things, so xLODGen bakes them and they need no region. Only ONE of its two plugins may be on (both = everything drawn twice): ours is the LOD one, the main
+  download is not needed.
+- That leaves one mod that needs its region in the cells, Mojave Mountains. Loaded after every plugin that changes those cells it undoes something real in only 12 of the
+  16,384 (7 of Vurt's map regions, 4 water types, 1 region YUPTTW took out); the 357 cells above differ only in unused bits.
+- FIX: `tools/mojave_mountains/build_patch.py` makes a tiny plugin of ours, last of the world plugins: those 12 cells as they were plus the mountains' region, and the world
+  record as it wins now plus the wider south edge Mojave Mountains needs. It reads the result back and compares.
+- Skylines goes BELOW Decent LOD Kit 1.12, which brings its own versions of eight of Skylines' models and the same files for the rest it shares.
 - Whether TTWVR draws imposters at all in the headset: not known, first thing to look at in the game.
 - Files: Mountain Ranges needs its "LOD Files" too (far models); "Alternate Meshes" and the Decent LOD Kit's Skylines patch are not needed (same files, or one light).
+
+**INSTALLED 2026-12-28 evening, both profiles (FO-116). Not started in the game yet.** Downloads kept in the kit, `2026-12-28 mountains`; Defender found nothing in them.
+
+| Mod Organizer name | Made by | Version | Nexus (newvegas) | File (fingerprint) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Mojave Mountain Ranges | Gerald | 1.1 LOD | 95940, "LOD Files" | `Mojave Mountain Ranges LOD Files-95940-1-1LOD-1771430766.rar` (a18e39e1c588406f) | As is. NOT the main file beside it (everything twice). Plugin `MojaveMountainRanges LOD.esm` |
+| Mojave Mountains | Spifferino | 1.02 | 95819 | `Mojave Mountains 95819 1.02 2026-07-30T21-01Z 8qL7ZTI4.zip` (3b6775d618bb7fdc) | As is, its four preview pictures (.png) left out. Plugin `SSTMojaveMountains.esm`, after every plugin that changes Mojave cells |
+| Mojave Skylines - Exteriors | FireKahuna | 2.2 | 91853 | `Mojave Skylines - Exteriors-91853-2-2-1756650122.zip` (935083c224c1fdca) | As is, BELOW Decent LOD Kit. Plugin `Skylines_Exteriors.esm` |
+| It Never Gets Old - Mojave Mountains Patch | **OURS** | 2026-12-28 | `tools/mojave_mountains/build_patch.py` | plugin `It Never Gets Old - Mojave Mountains.esp`, 2,203 bytes | After `HighPriorityLOD_TTW.esp`. Make it again when a plugin that changes Mojave cells comes or goes |
+| TTW VR LOD - Objects - Mojave Mountains | **OURS**, by xLODGen 132 | 2026-12-28 | run 2 below, only `WastelandNV` ticked | 506 files, 787 MB | Right above `TTW VR LOD - Objects` |
+
+- Put in by `tools/mojave_mountains/install.py` (`mods`, then `profiles`; copies of the profile files: `*.bak-2026-12-28-mountains`). To take it all out: untick the five mods.
+- The run: December's settings, `High Priority Core` and both old far-view mods unticked during it, 1 minute, no errors; the same 7 notes about tree pictures as in December. No land
+  run: none of the three changes land.
+- Old against new `[measured]`: every old file has a new one and 16 far models are new; 40,684 of the 40,691 filled spots are still filled, 785 are new, all round Mount Charleston, up to
+  12,590 units high; points 5.82 -> 5.96 million (+2.5 %) for the whole Mojave.
+- What the game sees through Mod Organizer, both profiles, twice each `[measured]`: every plugin on and in the right order, the new far view on top.
+
 - So Tefa's memory of 2026-11-13 (*"i do remember it having more stuff and buildings"*) fits for the Mojave.
 - The 4-pixel land pictures at our edges are the unpainted land outside the map; his are his smallest size (128) in exactly the same 2,896 + 316 places.
 - To get the same: those mods in our list, then the objects run of xLODGen again (5 minutes in December) `[inferred-static]`; not decided.
@@ -386,6 +419,7 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 
 ## 7. Change log (newest first; one line per change, the same session)
 
+- 2026-12-28 evening: mountains and a fuller skyline on the Mojave horizon (FO-116): three mods, a tiny plugin of ours and the Mojave's far view made again, both profiles; section 6b. Not started yet.
 - 2026-12-22 afternoon: OUR OWN mod `It Never Gets Old - EVP link` put into `mods\` (one file, `NVSE\Plugins\ngo_evp.dll`, built by `evp\build.bat`): Enhanced VR Presence's game part (FO-022). **In NO profile yet, unticked, never started.** It writes into Documents / My Games / FalloutNV / EVP (made at its first start).
 - 2026-12-22 afternoon: OUR OWN mod `It Never Gets Old - Core Rules` put into `mods\` (plugin `It Never Gets Old - Core Rules.esp` + add-on `NVSE\Plugins\ngo_core_rules.dll`): **in NO profile yet, unticked, never started.** It waits for one desk start (`docs/core-rules.md` section 11). Made by `python tools/core_rules/build_plugin.py` and `core-rules\build.bat`; checked by `check_plugin.py` and `check_addon_sites.py`. When it is ticked: the plugin goes LAST in the load order (after `Titans of The New West.esp`), then the install guide check.
 - 2026-12-22: Tefa's four downloads in, both profiles (`TTW VR`, `TTW VR - MCP`), nothing started yet: TTWVR 1.3h4 as mod `TTWVR 2026-12-21` (the December one unticked), NV Destruction 1.0.0, Titans of The New West 2.1.51d + its INI, and two settings mods of ours that switch their screen shakes and screen blood off for VR (rows 5a to 6). Profile files backed up beside themselves as `.bak-2026-12-22`. Install guide gone over: Wabbajack fetches the two Nexus mods by itself; nothing new for a person to do by hand. Also started: the core rules (`docs/core-rules.md`).

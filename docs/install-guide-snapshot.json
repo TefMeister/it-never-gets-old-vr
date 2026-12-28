@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-28",
- "fingerprint": "e4a57bd87d91482d",
+ "fingerprint": "b7a8515d3e4d82dd",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -78,6 +78,10 @@
    "files": 2,
    "version": ""
   },
+  "It Never Gets Old - Mojave Mountains Patch": {
+   "files": 2,
+   "version": "2026-12-28"
+  },
   "It Never Gets Old - Slower Days": {
    "files": 4,
    "version": "2026-12-27"
@@ -129,6 +133,18 @@
   "Mod Limit Fix": {
    "files": 2,
    "version": ""
+  },
+  "Mojave Mountain Ranges": {
+   "files": 14,
+   "version": "1.1LOD"
+  },
+  "Mojave Mountains": {
+   "files": 14,
+   "version": "1.02"
+  },
+  "Mojave Skylines - Exteriors": {
+   "files": 32,
+   "version": "2.2"
   },
   "More LODs Additions and fixes": {
    "files": 428,
@@ -218,6 +234,10 @@
    "files": 2328,
    "version": "2026-12-08"
   },
+  "TTW VR LOD - Objects - Mojave Mountains": {
+   "files": 507,
+   "version": "2026-12-28"
+  },
   "TTW VR LOD - Terrain": {
    "files": 47980,
    "version": "2026-12-08"
@@ -295,8 +315,8 @@
   "fallout.ini": "3872508c76dad745",
   "falloutcustom.ini": "01c17e1bfa0e3908",
   "falloutprefs.ini": "88539859b76a2814",
-  "loadorder.txt": "a453c53ec5399eb1",
-  "modlist.txt": "a7adff180a5295bb",
-  "plugins.txt": "f13b7cf55a784e61"
+  "loadorder.txt": "f7a571baa0d79f8d",
+  "modlist.txt": "28f542ceb9af190f",
+  "plugins.txt": "3a66f226ec885ac2"
  }
 }

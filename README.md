@@ -72,6 +72,8 @@ of our own. No file of Begin Again's is in it; we did read which public mods it 
   which mods work well together, the far view above all. (He has no part in this list himself and has not endorsed it;
   none of his own files are in it.)
 - **The TTW team**: Tale of Two Wastelands.
+- **Gerald** (Mojave Mountain Ranges), **Spifferino** (Mojave Mountains) and **FireKahuna** (Mojave Skylines - Exteriors): the
+  mountains and the skyline on our Mojave horizon.
 - **Every author of every mod in the list**: each mod keeps its own page and credit; they are named and linked in
   [`docs/ttw-vr-mod-trail.md`](docs/ttw-vr-mod-trail.md).
 - **The Best of Times** (moddinglinked.com): the setup guide our base follows.

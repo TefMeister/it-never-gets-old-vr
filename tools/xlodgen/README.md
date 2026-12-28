@@ -14,6 +14,9 @@ Mod Organizer first (`ModOrganizer.exe "moshortcut://:xLODGen"`), wait for the o
 | Press Generate / Cancel, list controls | `python xl_win.py click "Generate"`, `python xl_win.py list` |
 | Wait until the run is done; save the log | `python xl_wait.py`, `python xl_log.py run.log 30` |
 
+One world only: item 0 is `WastelandNV` and starts ticked, `python xl_names.py` lists all 55 by number; the Mojave's objects run takes one minute (2026-12-28).
+Beside another window's work: set `xLODGenx64` to BelowNormal before Generate, its helpers take that over.
+
 Facts learned: "Protect Borders" and "Hide Quads" exist only on LOD4; "Bake specular" needs "Bake normal-maps" first;
 "Occlusion" is greyed out in FNV mode; the per-level values are kept when "Settings for" is switched by message.
 Values come from `docs/ttw-vr-mod-trail.md` section 6b.

@@ -149,6 +149,11 @@ Mod Organizer's left list before you start the game. Nothing else changes, and y
 grass back, open the profile's `falloutcustom.ini` (in Mod Organizer: the puzzle icon, then INI Editor) and delete the two lines that
 begin with `fGrassWindMagnitude`.
 
+**There are mountains at the edge of the Mojave.** Three mods add mountains round the edge of the map, a proper Mount Charleston and more
+of the Vegas skyline, all in the distance. In Mod Organizer's left list they belong together: **Mojave Mountain Ranges**, **Mojave
+Mountains**, **Mojave Skylines - Exteriors**, **It Never Gets Old - Mojave Mountains Patch** and **TTW VR LOD - Objects - Mojave
+Mountains**, all already ticked. If you want the old horizon back, untick all five, not just some of them.
+
 **Two mods of ours you leave switched off for now.** In Mod Organizer's left list you may see **It Never Gets Old -
 Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: do not tick them.
 - *Core Rules* is our own change to how a character grows (every stat and skill starts at 0, one stat point per
@@ -176,4 +181,4 @@ have to build anything yourself.
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `e4a57bd87d91482d`
+*List fingerprint (for us, to know when this page must be checked again):* `b7a8515d3e4d82dd`

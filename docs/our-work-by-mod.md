@@ -23,6 +23,12 @@ The game from 0: SPECIAL, skills, ceilings, books, armor as extra health, how to
 
 Needs: xNVSE, TTW 3.4, JIP LN. Works without VR. The plugin goes last in the load order.
 
+## 1a. It Never Gets Old - Mojave Mountains Patch (FO-116)
+
+`It Never Gets Old - Mojave Mountains.esp`, made by `tools/mojave_mountains/build_patch.py`: lets Spifferino's Mojave Mountains sit beside YUPTTW, Tale of Two Wastelands and Vurt's WFO
+without undoing them (12 map cells and one world record). With it goes `TTW VR LOD - Objects - Mojave Mountains`, the Mojave's far view made again by xLODGen; that one is made of other
+people's models, so it is never shared, only made again. Installed 2026-12-28, not seen in the game yet.
+
 ## 2. It Never Gets Old - EVP link
 
 `ngo_evp.dll` (`evp/`): lets our Enhanced VR Presence app see the game and hold the player still while its camera flies
