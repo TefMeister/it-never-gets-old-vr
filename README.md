@@ -24,7 +24,7 @@ modlist.
 ## Where it stands (2026-12-23)
 
 <!-- where it stands: copied by Lanes from the front page's row; change the row, not this line -->
-**Newest (2026-12-23):** Our own upcoming Wabbajack modlist: Fallout 3 and New Vegas as one game, played in a real headset since 8 December. Our own character rules (everything starts at 0, level cap 50, skills held by their SPECIAL stat) run in the game on a test save. Armor as extra health, tougher creatures and robots, 32 books for every skill, the changed traits and a starter kit are built and wait for their first start; a read of that code found nine faults and no crash, to be fixed after it. A brand-new character is still to be played.
+**Newest (2026-12-28):** Our own upcoming Wabbajack modlist: Fallout 3 and New Vegas as one game, played in a real headset since 8 December. Our own character rules (everything starts at 0, level cap 50, skills held by their SPECIAL stat), armor as extra health, tougher creatures and robots, and 32 books for every skill run in the game on a test save. The thin branches of all 103 kinds of leafy trees move a little, each on its own, with no drop in frame rate in the headset, and one day lasts 96 real minutes instead of 48.
 <!-- /where it stands -->
 
 - **The base plays in a real headset** (since 2026-12-08): both wastelands, with our own
