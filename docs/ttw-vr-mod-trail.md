@@ -266,7 +266,19 @@ as in his list) `[measured]`. "Spots" = squares of 1024 units with a far buildin
 - **Capital Wasteland:** the same places are filled; his things have about a third more points, our land is twice as sharp.
 - **Mojave: his has more.** 9,404 spots where ours has nothing, spread over the whole map, some with mountains up to 12,600 units (about 175 m) high, the tallest round
   cell -31,26. Not a fault in ours: his list has mods that ADD scenery and ours does not. On in his profile: Mojave Mountain Ranges (Nexus 95940), Mojave Mountains (95819),
-  Mojave Skylines - Exteriors (91853, its page: fills the empty far areas between the separate worlds). Which mod gives which spot `[hypothesis]`, not split.
+  Mojave Skylines - Exteriors (91853, its page: fills the empty far areas between the separate worlds). Split the same evening, once the mods were here `[measured]`: Mountain Ranges
+  accounts for 982 of the 9,404 spots and Skylines for 314; the other 8,108 come from something else in his list, mostly low things with few points (middle: 504 units
+  high, 14 points), so probably more trees and rocks `[hypothesis]`; 973 of the 1,231 tallest spots (over 2,000 units) are among those too, source unknown.
+- **Mojave Mountains is not in those counts at all:** its 63 mountains round the edge of the map are not in his far-view files; they are "imposters", shown by the game itself.
+
+**How the mountain mods work, and their clash (FO-116, read from the plugins 2026-12-28, nothing installed)** `[measured]`:
+- Mountain Ranges 1.0 (72 things round Mount Charleston) and Mojave Mountains 1.02 (63) each make a region with an imposter list and add it to the region list of all 16,384
+  Mojave cells. No land is changed by either, nor by Skylines (250 things moved, 359 added, 60 cells). Masters: FalloutNV.esm only.
+- The last plugin to load wins a cell whole. So with both on only ONE set of mountains shows, and 357 cells lose YUPTTW's and TTW's fix of one flag field, 4 cells their
+  water type; Vurt's WFO wins 1,453 of the cells, so loaded after them it hides the mountains there. His list has a merge plugin of its own for this.
+- FIX: a small plugin of ours, last of the world plugins: the 16,384 cells as they win now, with both regions added to the list; made by a script, checked cell by cell.
+- Whether TTWVR draws imposters at all in the headset: not known, first thing to look at in the game.
+- Files: Mountain Ranges needs its "LOD Files" too (far models); "Alternate Meshes" and the Decent LOD Kit's Skylines patch are not needed (same files, or one light).
 - So Tefa's memory of 2026-11-13 (*"i do remember it having more stuff and buildings"*) fits for the Mojave.
 - The 4-pixel land pictures at our edges are the unpainted land outside the map; his are his smallest size (128) in exactly the same 2,896 + 316 places.
 - To get the same: those mods in our list, then the objects run of xLODGen again (5 minutes in December) `[inferred-static]`; not decided.
