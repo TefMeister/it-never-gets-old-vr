@@ -252,8 +252,24 @@ much shorter list (far objects 25000, far trees and grass 0, land 0.75), read on
 (`TTWVR.dll` 0x1004F0D1 compares with 2, named "Steam Frame standalone"); our log says `Running on: Windows PC`, so not here.
 Any version after 1.3h4 (built 2026-12-20) is not on this PC and was not looked at.
 
-**Not settled:** SpringHeelJon's object models are bigger than ours (2.44 against 1.46 GB, and his may be packed), so his horizon may well hold more
-buildings, rocks or heavier trees than ours; his land and picture sheets are smaller. What is in them is not known: his files are not on this PC.
+**SpringHeelJon's opened and compared, 2026-12-28 evening** (Tefa downloaded both files, "Begin Again Object LOD" and "Begin Again Terrain LOD" 6.0; same hash
+as in his list) `[measured]`. "Spots" = squares of 1024 units with a far building, rock or tree on them (`tools/far_view_places.py`):
+
+| | Capital Wasteland: ours / his | Mojave: ours / his |
+| --- | --- | --- |
+| land pictures, nearest far ring | 512 / 256 | 512 / 256 |
+| land models, points in that ring | 3.13 / 3.19 million | 1.50 / 1.52 million |
+| buildings, rocks, trees, points | 6.30 / 8.53 million | 5.82 / 8.11 million |
+| longest side of their picture sheets | 8192 / 4096 (he has more sheets) | 8192 / 4096 (he has more sheets) |
+| spots with something on them | 46,138 / 46,111 (45,481 the same) | 40,691 / 49,764 (40,360 the same) |
+
+- **Capital Wasteland:** the same places are filled; his things have about a third more points, our land is twice as sharp.
+- **Mojave: his has more.** 9,404 spots where ours has nothing, spread over the whole map, some with mountains up to 12,600 units (about 175 m) high, the tallest round
+  cell -31,26. Not a fault in ours: his list has mods that ADD scenery and ours does not. On in his profile: Mojave Mountain Ranges (Nexus 95940), Mojave Mountains (95819),
+  Mojave Skylines - Exteriors (91853, its page: fills the empty far areas between the separate worlds). Which mod gives which spot `[hypothesis]`, not split.
+- So Tefa's memory of 2026-11-13 (*"i do remember it having more stuff and buildings"*) fits for the Mojave.
+- The 4-pixel land pictures at our edges are the unpainted land outside the map; his are his smallest size (128) in exactly the same 2,896 + 316 places.
+- To get the same: those mods in our list, then the objects run of xLODGen again (5 minutes in December) `[inferred-static]`; not decided.
 
 What is installed is OURS, not SpringHeelJon's: made with xLODGen from our own list, from the resource mods of the Viva New
 Vegas guide plus three that his list pointed us to. His was made for his trees and his merged world, so with ours the far
