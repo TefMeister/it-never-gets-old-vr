@@ -258,7 +258,7 @@ to the game's own Very High level (`veryhigh.ini`: objects, actors 15, far trees
 shows far away than at the game's default or High level. The numbers are the same in his 1 December and 1.3h4 versions `[inferred-static]`. New in 1.3h4: a second,
 much shorter list (far objects 25000, far trees and grass 0, land 0.75), read only when the mod finds itself on a Steam Frame alone
 (`TTWVR.dll` 0x1004F0D1 compares with 2, named "Steam Frame standalone"); our log says `Running on: Windows PC`, so not here.
-Any version after 1.3h4 (built 2026-12-20) is not on this PC and was not looked at.
+1.3.1h2 came later the same evening (section 7, FO-117); its far-view distances were not looked at.
 
 **SpringHeelJon's opened and compared, 2026-12-28 evening** (Tefa downloaded both files, "Begin Again Object LOD" and "Begin Again Terrain LOD" 6.0; same hash
 as in his list) `[measured]`. "Spots" = squares of 1024 units with a far building, rock or tree on them (`tools/far_view_places.py`):
@@ -419,6 +419,12 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
 
 ## 7. Change log (newest first; one line per change, the same session)
 
+- 2026-12-28 night: **TTWVR 1.3.1 Hotfix 2 put in as its own mod `TTWVR 2026-12-23`, both profiles, SWITCHED OFF, never started** (FO-117); 1.3h4 (`TTWVR 2026-12-21`) stays on. From KUPOkinz's own
+  Discord post, `TTWVR (2).zip`, 351,900,168 bytes, sha256 7cfa2a71638eebee. **Windows flags the zip (`Trojan:Win32/Suschil!rfn`)**, and inside it one file, `NVSE/Plugins/TTWVR/shaders/FalloutNV.exe`
+  (`Trojan:Win32/Wacatac.B!ml`, a verdict by machine learning; the file is new and unsigned) `[measured]`; many on his Discord got the same since 23 December `[reported]`. **That one file is LEFT OUT**; the other 803 pass the scan and no exception was
+  made in Windows. The mod's own program names the case: "[shaders] ... is missing: the game compiles TTWVR's copies of its shaders itself" `[inferred-static]`, so expect the old way of preparing shaders
+  (hitches or a longer start), nothing else. Changed against 1.3h4: `TTWVR.dll` (built 2026-12-23) and the three `ttwvr_*_host.exe`; new: `ttwvr_vkbatch.so` (for the Steam Frame); its settings file and `TTWVR.dat` are the same,
+  and it still knows all 19 settings of `Bridge - TTWVR settings` that 1.3h4 knows. To use it: tick it and untick `TTWVR 2026-12-21`.
 - 2026-12-28 evening: mountains and a fuller skyline on the Mojave horizon (FO-116): three mods, a tiny plugin of ours and the Mojave's far view made again, both profiles; section 6b. Not started yet.
 - 2026-12-22 afternoon: OUR OWN mod `It Never Gets Old - EVP link` put into `mods\` (one file, `NVSE\Plugins\ngo_evp.dll`, built by `evp\build.bat`): Enhanced VR Presence's game part (FO-022). **In NO profile yet, unticked, never started.** It writes into Documents / My Games / FalloutNV / EVP (made at its first start).
 - 2026-12-22 afternoon: OUR OWN mod `It Never Gets Old - Core Rules` put into `mods\` (plugin `It Never Gets Old - Core Rules.esp` + add-on `NVSE\Plugins\ngo_core_rules.dll`): **in NO profile yet, unticked, never started.** It waits for one desk start (`docs/core-rules.md` section 11). Made by `python tools/core_rules/build_plugin.py` and `core-rules\build.bat`; checked by `check_plugin.py` and `check_addon_sites.py`. When it is ticked: the plugin goes LAST in the load order (after `Titans of The New West.esp`), then the install guide check.
