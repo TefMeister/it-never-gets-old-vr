@@ -43,6 +43,8 @@ SIntroMovie=
 SLocalSavePath=Saves\\TTW VR\\
 
 [Grass]
+fGrassWindMagnitudeMin=1.25
+fGrassWindMagnitudeMax=31.25
 fGrassStartFadeDistance=11200
 b30GrassVS=1
 

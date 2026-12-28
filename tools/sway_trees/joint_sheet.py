@@ -24,15 +24,18 @@ def picture(path):
     f = load(path)
     tris, cols, ids = [], [], {}
     for s in shapes(f):
-        who = np.zeros(len(s['v']), int)
+        if s['name'] == 'NGOFar':
+            continue
+        who = np.tile([0.0, 0.0, 0.0, 1.0], (len(s['v']), 1))      # colour times share, share of the still joint
         b = f.blocks[s['index']]
         if b['Skin Instance'] >= 0:
             _, bones, data, *_ = read_skin(f, b)
             for n, d in zip(bones, data):
                 if f.blocks[n]['Controller'] >= 0:
-                    who[d[5]['i']] = ids.setdefault(n, len(ids) + 1)
+                    q = ids.setdefault(n, len(ids) + 1)
+                    who[d[5]['i']] += d[5]['w'][:, None] * np.r_[colorsys.hsv_to_rgb(q * 0.381966 % 1, 0.9, 1.0), -1.0]
         tris.append(s['v'][s['t']])
-        cols.append(who[s['t'][:, 0]])
+        cols.append(who[s['t']].mean(1))
     t, c = np.concatenate(tris), np.concatenate(cols)
     lo, hi = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
     k = (SIZE - 20) / max(hi[0] - lo[0], hi[2] - lo[2])
@@ -43,8 +46,8 @@ def picture(path):
     n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     light = 0.55 + 0.45 * np.abs(n[:, 1]) / (np.linalg.norm(n, axis=1) + 1e-9)
     for i in np.argsort(-t[:, :, 1].mean(1)):
-        r = colorsys.hsv_to_rgb(c[i] * 0.381966 % 1, 0.85, light[i]) if c[i] else (0.6 * light[i],) * 3
-        d.polygon([(x[i, j], y[i, j]) for j in range(3)], fill=tuple(int(255 * q) for q in r))
+        r = (c[i, :3] + 0.6 * max(c[i, 3], 0)) * light[i]           # grey = still, full colour = goes all the way with its joint
+        d.polygon([(x[i, j], y[i, j]) for j in range(3)], fill=tuple(int(255 * min(q, 1)) for q in r))
     d.text((3, 1), '%s  %d joints  %.1f m' % (os.path.basename(path)[:30], len(ids), (hi[2] - lo[2]) / 70), fill='black')
     return im
 

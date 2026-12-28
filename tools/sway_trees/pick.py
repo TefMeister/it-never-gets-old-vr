@@ -1,8 +1,8 @@
-"""pick.py -- which of the surveyed trees get joints, and how many. Writes trees.tsv, the list build_mod.py works from.
+"""pick.py -- which of the surveyed trees get joints, and how far each sways. Writes trees.tsv, the list build_mod.py works from.
 
     python pick.py <survey.tsv> <folder from collect.py> <trees.tsv>
 
-Only trees and bushes with leaves or needles (Tefa 2026-12-27). What is a leaf was decided by looking at every see-through
+Trees and bushes with leaves or needles (Tefa 2026-12-27), and bare ones less far (2026-12-28). What is a leaf was decided by looking at every see-through
 texture once (2026-12-27, 126 of them); a new flora mod brings new names: look at them and add them here.
 """
 import os
@@ -21,11 +21,9 @@ nvgraybirchleaves01 nvgraybirchleaves02 vurt_bconeatlas vurt_pinetop v_bristbran
 vurt_yuccaleavesc vurt_yuccaleavesc1 vurt_yuccaleavesd vurt_yuccabarkalpha21'''.split()
 STIFF = {'yucca', 'cacti', 'coyotetobacco'}     # rosettes and cactuses: stiff, on the ground, nothing to bend
 FLOWERPOT = 'vurt_yucca.nif'                    # the pot swayed
-LEAF_SHARE = 0.10       # of the see-through faces: less than this and the tree counts as bare (its own job, FO-097)
-MOST_DRAWS = 6          # every draw costs time in every picture, for every copy in view
-AS_SEEN = {'treedead01dc.nif': 9, 'treewastelandevergreen04dc.nif': 7}    # on in Tefa's game since 2026-12-27 with a joint for every branch: not changed before the word on them
-SMALL = 300.0           # units (4.3 m): on a bush this low nobody can tell 17 joints from 100
-SMALL_JOINTS = 17
+ALL_THICK = 'treewalloasis02.nif'               # a wall of thick stems: the little that could move cannot be seen
+LEAF_SHARE = 0.10       # of the see-through faces: less than this and the tree counts as bare
+BARE = 0.7              # how far a tree without leaves sways, beside a leafy one: "a little bit" (Tefa 2026-12-28, FO-097)
 WORST_GAP = 10.0        # a branch that starts further than this from any trunk would tear off it
 
 
@@ -46,9 +44,7 @@ def why_not(model, d, share):
         return 'moves already (the game made it so)'
     if name == FLOWERPOT or any(w in name for w in STIFF) and 'branchy' not in name:
         return 'a stiff plant, not a tree'
-    if share < LEAF_SHARE:
-        return 'no leaves'
-    if int(d['branches']) == 0:
+    if int(d['branches']) == 0 or name == ALL_THICK:
         return 'no branches'
     if float(d['gap']) > WORST_GAP:
         return 'branches hang loose'
@@ -63,11 +59,10 @@ def main():
         share = list(pool.map(leaf_share, [os.path.join(src, r['model'].replace('\\', os.sep)) for r in rows]))
     tally = {}
     with open(out, 'w', encoding='utf-8', newline='\n') as o:
-        o.write('# model\tcopies placed\tjoints at most (0 = one per branch)\tdraws at most\tleft out because\n')
+        o.write('# model\tcopies placed\thow far it sways (1 = as a leafy tree)\tleft out because\n')
         for d, s in zip(rows, share):
             no = why_not(d['model'], d, s)
-            joints = SMALL_JOINTS if float(d['height']) < SMALL else 0
-            o.write('\t'.join([d['model'], d['placed'], '' if no else str(joints), '' if no else str(AS_SEEN.get(d['model'].split('\\')[-1], MOST_DRAWS)), no]) + '\n')
+            o.write('\t'.join([d['model'], d['placed'], '' if no else '%g' % (1 if s >= LEAF_SHARE else BARE), no]) + '\n')
             t = tally.setdefault(no or 'GETS JOINTS', [0, 0])
             t[0] += 1; t[1] += int(d['placed'])
     for k, (n, c) in sorted(tally.items(), key=lambda x: -x[1][1]):

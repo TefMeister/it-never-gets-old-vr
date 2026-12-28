@@ -2,21 +2,17 @@
 
 Tefa, 2026-12-28: "the cut off point where the joint is, that spot must always stay anchored and move from that point
 onward". So a corner is not simply "on a joint": it follows its branch by a share that is 0 where the branch meets the
-trunk and grows to 1 further out. Leaves that sit on a limb move exactly as the limb does at that spot, and corners of
-different pieces that share a place always move as one.
+trunk and grows to 1 further out. This gives every corner the share its own branch would like; settle.py then makes
+pieces that meet go the same way.
 """
 import numpy as np
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
+GROUND_SHARE = 0.08     # the lowest part of the tree: nothing solid moves there
 HOLD = 1.0              # units (1.4 cm) beyond where the branch begins: all of that stays still
 BEND = 0.4              # the first part of a branch, as a share of its length, over which the movement grows to full
+WOOD_BEND = 0.85        # ... and of a limb that is one with the trunk: it bends over nearly all of its length
 OFF_TRUNK = (8.0, 40.0) # ... and never full closer to the trunk than a quarter of the branch, between these limits
-ON_LIMB = 1.5           # a leaf corner this close to a limb sits on it
-SAME_PLACE = 1.0        # corners of two pieces this close are one place
-WEIGHTS = 4
-LEAST = 0.004           # smaller shares than this are dropped
 
 
 def closest(p, a, b, c):
@@ -91,12 +87,8 @@ def smooth(x):
 
 
 def trunk_surface(c):
-    sh, ps = c['shapes'], c['pieces']
-    v, t, n = [], [], 0
-    for i in sorted(c['trunk']):
-        s = sh[ps[i]['shape']]
-        v.append(s['v']); t.append(ps[i]['tris'] + n); n += len(s['v'])
-    return Surface(np.concatenate(v), np.concatenate(t))
+    tree = c['tree']
+    return Surface(tree.v, tree.t[np.isin(tree.face_of, list(c['trunk']))])
 
 
 def trunk_distance(surface, p):
@@ -105,65 +97,74 @@ def trunk_distance(surface, p):
     return np.where(side < 0, 0.0, d)
 
 
-def follow(c):
-    """Shares per corner of the whole tree, all shapes after each other: a matrix corners x joints (0 = the still one)."""
-    sh, ps = c['shapes'], c['pieces']
-    start = np.cumsum([0] + [len(s['v']) for s in sh])
-    v = np.concatenate([s['v'] for s in sh])
+def start_shares(c):
+    """Shares per corner as each branch would like them, before the meetings are looked at, and which corners are held.
+    All shapes after each other, corners x joints; column 0 is the still one."""
+    tree, ps = c['tree'], c['pieces']
+    v = tree.v
     W = np.zeros((len(v), len(c['branches']) + 1), np.float64)
     W[:, 0] = 1.0
-    trunk = trunk_surface(c)
     held = np.zeros(len(v), bool)                       # touches the trunk: nothing may move it any more
-    ids_of = [start[p['shape']] + p['verts'] for p in ps]
-    used = np.zeros(len(v), bool)
-    piece = np.full(len(v), -1)
-    for i, p in enumerate(ps):
-        used[start[p['shape']] + np.unique(p['tris'])] = True
-        piece[ids_of[i]] = i
     for i in c['trunk']:
-        held[ids_of[i]] = True
+        held[tree.ids[i]] = True
+    if c['lump']:
+        lump_shares(c, W, held)
+        return without_shader(c, W, held)
+    trunk = None if c['planted'] else trunk_surface(c)
     for k, b in enumerate(c['branches'], 1):
         for foot in b['feet']:
-            ids = np.concatenate([ids_of[m] for m in foot['members']])
-            d = trunk_distance(trunk, v[ids])
-            begins = d[used[ids]].min() + HOLD
+            ids = np.concatenate([tree.ids[m] for m in foot['members']])
+            d = v[ids, 2] - v[tree.used, 2].min() if c['planted'] else trunk_distance(trunk, v[ids])
+            if c['planted'] and d.min() > HOLD:         # a picture that begins higher up goes with those below it
+                W[ids, k] = smooth(d / (BEND * foot['length']))
+                W[ids, 0] = 1 - W[ids, k]
+                continue
+            begins = d.min() + HOLD
             out = np.linalg.norm(v[ids] - foot['pivot'], axis=1)
             w = smooth(out / (BEND * foot['length'])) * smooth((d - begins) / np.clip(0.25 * foot['length'], *OFF_TRUNK))
             W[ids, k], W[ids, 0] = w, 1 - w
             held[ids] |= d <= begins
-    leaf = np.array([p['alpha'] for p in ps])
-    trunk_piece = np.isin(np.arange(len(ps)), list(c['trunk']))
-    solid = [i for i in range(len(ps)) if not leaf[i] and not trunk_piece[i]]
-    fixed = held.copy()
-    join(v, W, np.where(used & ~leaf[piece])[0], fixed)
-    if solid:                                           # leaves on a limb: as the limb moves right there
-        t = np.concatenate([ps[i]['tris'] + start[ps[i]['shape']] for i in solid])
-        on = np.where(used & leaf[piece] & ~held)[0]
-        if len(on):
-            d, face, share, _ = Surface(v, t).query(v[on])
-            m = d <= ON_LIMB
-            W[on[m]] = (W[t[face[m]]] * share[m][:, :, None]).sum(1)
-            fixed[on[m]] = True
-    fixed |= used & ~leaf[piece]
-    join(v, W, np.where(used)[0], fixed)
-    W[np.argsort(np.argsort(-W, 1, 'stable'), 1) >= WEIGHTS] = 0      # the four largest shares
-    W[W < LEAST] = 0
-    W /= W.sum(1, keepdims=True)
-    return [W[a:b] for a, b in zip(start, start[1:])]
+    # held too: roots, pictures laid on the trunk or on water, and whatever solid there is at the foot of the tree
+    loose = {m for b in c['branches'] + c['still'] if not b['rooted'] for m in b['members']}
+    z = v[tree.used, 2]
+    foot = z.min() + GROUND_SHARE * np.ptp(z)
+    for i, p in enumerate(ps):
+        if i not in loose:
+            held[tree.ids[i]] = True
+        elif not p['alpha']:
+            held[tree.ids[i]] |= v[tree.ids[i], 2] < foot
+    if trunk:                                           # and any corner that touches the trunk, also of what has no branch
+        for b in c['still']:
+            ids = np.concatenate([tree.ids[m] for m in b['members']])
+            held[ids] |= trunk_distance(trunk, v[ids]) <= HOLD
+    return without_shader(c, W, held)
 
 
-def join(v, W, ids, fixed):
-    """Corners that share a place move as one: as the ones already settled do, else as all of them do on average."""
-    if len(ids) < 2:
-        return
-    pr = cKDTree(v[ids]).query_pairs(SAME_PLACE, output_type='ndarray')
-    if not len(pr):
-        return
-    n, lab = connected_components(coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(ids),) * 2), directed=False)
-    many = np.bincount(lab)[lab] > 1
-    ids, lab = ids[many], lab[many]
-    has = np.bincount(lab, fixed[ids], n) > 0
-    count = np.where(has[lab], fixed[ids], True).astype(float)
-    total = np.zeros((n, W.shape[1]))
-    np.add.at(total, lab, W[ids] * count[:, None])
-    W[ids] = (total / np.maximum(np.bincount(lab, count, n), 1)[:, None])[lab]
+def without_shader(c, W, held):
+    """A mesh without the shader that joints need cannot be moved at all."""
+    for s, a, b in zip(c['shapes'], c['tree'].start, c['tree'].start[1:]):
+        if not s['lit']:
+            held[a:b], W[a:b, 0], W[a:b, 1:] = True, 1, 0
+    return W, held
+
+
+def lump_shares(c, W, held):
+    """A tree in one piece: each thin limb from its fork outwards; a loose picture on it goes as the wood right there."""
+    tree = c['tree']
+    for k, b in enumerate(c['branches'], 1):
+        for f in b['feet']:
+            w = smooth(f['far'] / (WOOD_BEND * f['length']))
+            W[f['corners'], k], W[f['corners'], 0] = w, 1 - w
+            held[f['corners'][w > 0]] = False
+    wood = np.isin(tree.face_of, list(c['trunk']))
+    surface = Surface(tree.v, tree.t[wood])
+    z = tree.v[tree.used, 2]
+    foot = z.min() + GROUND_SHARE * np.ptp(z)
+    for i, p in enumerate(c['pieces']):
+        if i not in c['trunk']:
+            if not p['alpha'] and tree.v[tree.ids[i], 2].min() < foot:
+                held[tree.ids[i]] = True                # a second stem, or a root
+                continue
+            d, face, share, _ = surface.query(tree.v[tree.ids[i]])
+            q = int(np.argmin(d))
+            W[tree.ids[i]] = share[q] @ W[tree.t[wood][face[q]]]

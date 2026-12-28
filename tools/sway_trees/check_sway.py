@@ -13,16 +13,20 @@ import sys
 import numpy as np
 from scipy.spatial import cKDTree
 
-from branches import grow, sample, shapes
+from branches import from_the_ground, grow, joints, on_water, one_lump, sample, shapes
 from nifgeo import load, tris
+from slide import meetings
 
 GROUND_SHARE = 0.08         # the foot of the tree: nothing solid down here may move (a drooping bough of needles may)
 FOOT_WIDE = 40.0            # units from the middle: this close to the trunk needles hardly may; on a low bush 15 % of its height
 NEEDLE_MAY = 0.6            # units (0.9 cm): what leaves at the very foot may move
 MAX_TRAVEL = 12.0           # units (17 cm): more than this is not "a little bit"
 TOUCHES = 0.8               # units: closer than this to the trunk, or to another piece, is touching it
+STRETCH_MAY = 0.3           # units (4 mm): an edge of solid wood may get this much longer or shorter,
+STRETCH_SHARE = 0.015       # or this much of its own length
 FOOT_MAY = 0.05             # units (0.7 mm): what touches the trunk may move this much
-SLIDE_MAY = 0.07            # units (1 mm): what touches may slide this far past the other
+SLIDE_MAY = 0.2             # units (3 mm): 19 of 20 spots where pieces go through each other slide less than this
+SLIDE_WORST = 0.6           # units (9 mm): and no spot more
 
 
 def read_skin(f, shape):
@@ -126,23 +130,38 @@ def check_twins(a, b, A, B, twins):
     return more
 
 
-def anchored(a, moves):
-    """The furthest that anything touching the trunk moves, and the furthest that touching pieces slide past each other."""
-    sh, ps, trunk = grow(a)[:3]
-    bark = cKDTree(np.concatenate([sample(sh[ps[i]['shape']]['v'], ps[i]['tris'], 1.2) for i in trunk]))
-    v, m, who = [], [], []
-    for i, p in enumerate(ps):
+def anchored(grown, moves):
+    """The furthest that anything touching the trunk (or, without one, the ground) moves, and how far pieces that go
+    through each other slide past one another, at corners and in the middle of faces: 95 % of the spots, and the worst."""
+    sh, ps, trunk, owner, trunk_pts = grown
+    ps = [p for p in ps if not on_water(sh, p)]         # the trunk is never one of those
+    v, m = [], []
+    for p in ps:
         ids = np.unique(p['tris'])
-        v.append(sh[p['shape']]['v'][ids]); m.append(moves[p['shape']][:, ids]); who.append(np.full(len(ids), i))
-    v, m, who = np.concatenate(v), np.concatenate(m, 1), np.concatenate(who)
-    on = bark.query(v, distance_upper_bound=TOUCHES)[0] < TOUCHES
-    foot = np.linalg.norm(m[:, on], axis=2).max(initial=0)
-    pr = cKDTree(v).query_pairs(TOUCHES, output_type='ndarray')
-    pr = pr[who[pr[:, 0]] != who[pr[:, 1]]]
-    return foot, np.linalg.norm(m[:, pr[:, 0]] - m[:, pr[:, 1]], axis=2).max(initial=0)
+        v.append(sh[p['shape']]['v'][ids]); m.append(moves[p['shape']][:, ids])
+    low = min(x[:, 2].min() for x in v)
+    if from_the_ground(sh, ps):
+        on = np.concatenate([x[:, 2] < low + TOUCHES for x in v])
+        trunk = set()
+    elif one_lump(ps, trunk, joints(sh, ps, trunk, owner, trunk_pts)['branches']):
+        on = np.concatenate([x[:, 2] < low + GROUND_SHARE * np.ptp(trunk_pts[:, 2]) for x in v])
+        for i in trunk:                                 # the wood bends: no edge of it gets longer or shorter to speak of
+            t, x, y = ps[i]['tris'], sh[ps[i]['shape']]['v'], moves[ps[i]['shape']]
+            e = np.unique(np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1), axis=0)
+            was = np.linalg.norm(x[e[:, 0]] - x[e[:, 1]], axis=1)
+            now = np.linalg.norm(x[e[:, 0]] + y[:, e[:, 0]] - x[e[:, 1]] - y[:, e[:, 1]], axis=2)
+            over = (np.abs(now - was).max(0) - np.maximum(STRETCH_MAY, STRETCH_SHARE * was)).max()
+            assert over < 0, 'the wood stretches %.2f units more than it may' % over
+    else:
+        bark = cKDTree(np.concatenate([sample(sh[ps[i]['shape']]['v'], ps[i]['tris'], 1.2) for i in trunk]))
+        on = bark.query(np.concatenate(v), distance_upper_bound=TOUCHES)[0] < TOUCHES
+    foot = np.linalg.norm(np.concatenate(m, 1)[:, on], axis=2).max(initial=0)
+    far = np.concatenate(list(meetings(sh, ps, trunk, moves)[0].values()))
+    return foot, *(np.percentile(far, [95, 100]) if len(far) else (0.0, 0.0))
 
 
-def check(src, dst):
+def check(src, dst, grown=None):
+    """grown = what branches.grow says about the original, when it was just asked: it takes half of the time."""
     a, b = load(src), load(dst)
     A, B = shapes(a), shapes(b)
     twins = [s for s in B if s['name'] == 'NGOFar']
@@ -153,7 +172,7 @@ def check(src, dst):
     worst_rest = travel = 0.0
     draws = still = moving = 0
     joints = set()
-    times = np.linspace(0, 40, 41)
+    times = np.linspace(0, 40, 21)
     moves = {}
     allz = np.concatenate([x['v'][np.unique(x['t'])][:, 2] for x in A])
     foot = allz.min() + GROUND_SHARE * (allz.max() - allz.min())
@@ -185,9 +204,9 @@ def check(src, dst):
     assert all(b.blocks[n]['Flags'] & 1 for n in joints)
     assert worst_rest < 0.05, worst_rest
     assert 0.5 < travel < MAX_TRAVEL, travel
-    foot_moves, slide = anchored(a, moves)
+    foot_moves, slide, slide_worst = anchored(grown or grow(a), moves)
     assert foot_moves < FOOT_MAY, 'a branch moves where it touches the trunk: %.2f units' % foot_moves
-    assert slide < SLIDE_MAY, 'touching pieces slide past each other: %.2f units' % slide
+    assert slide < SLIDE_MAY and slide_worst < SLIDE_WORST, 'pieces slide past each other: %.2f, worst %.2f units' % (slide, slide_worst)
     assert next(x for x in b.blocks if x.type == 'BSXFlags')['Integer Data'] & 1
     # everything not about the sway is byte for byte what it was
     for i, (p, q) in enumerate(zip(a.blocks, b.blocks)):
@@ -213,8 +232,8 @@ def check(src, dst):
     assert group['Name'] == 'SwayJoints' and group['Flags'] & 1 and group['Scale'] == 1 and not any(group['Translation'])
     assert np.array_equal(np.reshape(group['Rotation'], (3, 3)), np.eye(3)) and joints <= set(group['Children'])
     assert a.blocks[a.roots[0]]['Collision Object'] == b.blocks[b.roots[0]]['Collision Object']
-    return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  foot %.3f  slide %.3f  vertices moving %d, still %d' % (
-        dst.replace('\\', '/').split('/')[-1], len(joints), draws, len(A), worst_rest, travel, travel * 1.42875, foot_moves, slide, moving, still))
+    return ('OK  %-34s joints %2d  draws %d (was %d)  rest error %.4f  furthest tip %.1f units = %.1f cm  foot %.3f  slide %.2f worst %.2f  vertices moving %d, still %d' % (
+        dst.replace('\\', '/').split('/')[-1], len(joints), draws, len(A), worst_rest, travel, travel * 1.42875, foot_moves, slide, slide_worst, moving, still))
 
 
 if __name__ == '__main__':

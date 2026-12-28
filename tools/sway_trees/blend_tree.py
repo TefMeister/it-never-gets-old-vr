@@ -74,11 +74,13 @@ for m in J['meshes']:
     o = bpy.data.objects.new(m['name'], me)
     sc.collection.objects.link(o)
     groups = {}
-    for i, w in enumerate(m['who']):
-        if w:
-            groups.setdefault(w, []).append(i)
-    for w, ids in groups.items():
-        o.vertex_groups.new(name=w).add(ids, 1.0, 'REPLACE')
+    for i, pairs in enumerate(m['who']):
+        for name, share in pairs:
+            groups.setdefault(name, []).append((i, share))
+    for name, corners in groups.items():
+        g = o.vertex_groups.new(name=name)
+        for i, share in corners:
+            g.add([i], share, 'REPLACE')
     if any(w in J['joints'] for w in groups):
         mod = o.modifiers.new('Joints', 'ARMATURE')
         mod.object = arm

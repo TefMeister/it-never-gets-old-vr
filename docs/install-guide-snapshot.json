@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-27",
- "fingerprint": "ac049c35f897641f",
+ "checked": "2026-12-28",
+ "fingerprint": "e4a57bd87d91482d",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -83,8 +83,8 @@
    "version": "2026-12-27"
   },
   "It Never Gets Old - Swaying Trees": {
-   "files": 106,
-   "version": "2026-12-27"
+   "files": 162,
+   "version": "2026-12-28"
   },
   "JIP LN NVSE Plugin": {
    "files": 3,
@@ -293,10 +293,10 @@
  },
  "profile": {
   "fallout.ini": "3872508c76dad745",
-  "falloutcustom.ini": "08ced2333941b74f",
+  "falloutcustom.ini": "01c17e1bfa0e3908",
   "falloutprefs.ini": "88539859b76a2814",
   "loadorder.txt": "a453c53ec5399eb1",
-  "modlist.txt": "f28cb7e0707718af",
+  "modlist.txt": "a7adff180a5295bb",
   "plugins.txt": "f13b7cf55a784e61"
  }
 }

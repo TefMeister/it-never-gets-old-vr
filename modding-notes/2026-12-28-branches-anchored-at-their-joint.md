@@ -1,5 +1,7 @@
 # Branches anchored at their joint: built, passes its checks, never started (FO-024, FO-097)
 
+**Superseded the same day by `2026-12-28b-pieces-that-meet-move-as-one.md`: this set was never installed, its check missed most of the sliding, and point 2 below (the swamp canopies) is wrong.**
+
 Tefa wore all 103 kinds in the headset, night of 2026-12-27 to 28 (the half-sway set installed 2026-12-27 ~20:40):
 
 - *"it looks so much better than just still static trees!"*, *"it does look so good though"* `[reported, n=1]`

@@ -5,7 +5,8 @@
 What it makes: the same tree (every vertex, picture, colour and the collision untouched), plus one joint per branch.
 Each branch has its own angle, reach, direction and loop length, so the tree never moves as one. The leaves stay ONE
 mesh moved by joints (like the game's own NCR flag), so a tree does not turn into dozens of objects to draw.
-Where a branch meets the trunk it stands still, and it moves more the further out it goes: anchor.py.
+Where a branch meets the trunk it stands still, and it moves more the further out it goes: anchor.py. Pieces that go
+through each other move as one where they meet: settle.py.
 Beside every mesh with joints stands its untouched original, hidden: our add-on shows that one while the tree is far
 away or out of view, because a mesh with joints costs far more to draw, also when it stands still.
 """
@@ -15,9 +16,10 @@ import zlib
 
 import numpy as np
 
-from anchor import WEIGHTS, follow
+from anchor import start_shares
 from branches import JOINTS_PER_DRAW, cut
 from nifgeo import load, tris
+from settle import WEIGHTS, settle
 
 SKINNED = 0x2                   # shader flag
 ROOT_NAME = 'NGOSwayTree'       # how our add-on (sway-trees/) knows one of ours
@@ -29,6 +31,10 @@ ANIMATED = 0x1                  # BSXFlags: without it the game never moves the 
 LOOPING = 0x48                  # controller: active, looping (as dlc05holorobotactivate)
 TIP_TRAVEL = (1.6, 4.2)         # how far a branch tip wanders from rest, game units (1 unit = 1.4 cm): 2 to 6 cm
 MAX_ANGLE = np.radians(2.2)
+MOST_GAIN, LEAST_GAIN = 3.0, 0.5    # a calm tree may be woken up this much, a restless one calmed down this much
+STRETCH = 0.25, 0.012           # units, share of its length: no edge of solid wood gets longer or shorter than the larger of these
+FURTHEST = 6.0                  # units, times the strength (0.5: 4.3 cm, a bare tree 3 cm): no tip goes further because of that
+SLIDE, SLIDE_WORST = 0.12, 0.45 # units (1.7 and 6 mm): 95 % of the meetings slide less than this, and the worst one
 LOOP = (6.5, 13.0)              # seconds; every branch its own
 KEYS = 24
 FAR = 3.4028234663852886e38
@@ -60,6 +66,49 @@ def motion(b, rng, strength):
     s2 = 0.5 * np.sin(w + p[3]) + 0.3 * np.sin(2 * w + p[4])
     rv = np.outer(s1, a1) + np.outer(s2, a2)
     return loop, t * loop, rv * (angle / np.linalg.norm(rv, axis=1).max())
+
+
+def turn(rv):
+    """Rotation matrices of rotation vectors."""
+    a = np.linalg.norm(rv, axis=1)
+    k = rv / np.maximum(a, 1e-12)[:, None]
+    X = np.zeros((len(rv), 3, 3))
+    X[:, 0, 1], X[:, 0, 2], X[:, 1, 0], X[:, 1, 2], X[:, 2, 0], X[:, 2, 1] = -k[:, 2], k[:, 1], k[:, 2], -k[:, 0], -k[:, 1], k[:, 0]
+    return np.eye(3) + np.sin(a)[:, None, None] * X + (1 - np.cos(a))[:, None, None] * X @ X
+
+
+def travel(v, W, branches, motions):
+    """How far every corner is from its place, at a number of moments: moments x corners x 3."""
+    times = np.linspace(0, 40, 21)
+    out = np.zeros((len(times), len(v), 3))
+    for k, (b, (loop, t, rv)) in enumerate(zip(branches, motions), 1):
+        on = np.where(W[:, k] > 0)[0]
+        R = turn(np.stack([np.interp(times % loop, t, rv[:, q]) for q in range(3)], 1))
+        out[:, on] += W[on, k][None, :, None] * ((v[on] - b['pivot']) @ (R - np.eye(3)).transpose(0, 2, 1))
+    return out
+
+
+def gain(tree, W0, W, branches, motions, strength):
+    """Letting pieces that meet move as one makes a tree calmer. How much wider the joints may turn, so it sways as far as
+    each branch would alone, without the last bit of sliding at the meetings growing to where it can be seen."""
+    far = lambda m: np.linalg.norm(m, axis=2).max(0)
+    alone, now = travel(tree.v, W0, branches, motions), travel(tree.v, W, branches, motions)
+    a, wa, b, wb = tree.rows
+    side = lambda i, w: sum(now[:, i[:, q]] * w[:, q][None, :, None] for q in range(3))
+    slide = far(side(a, wa) - side(b, wb)) if len(a) else np.zeros(1)
+    want = np.percentile(far(alone)[tree.used], 90) / max(np.percentile(far(now)[tree.used], 90), 1e-6)
+    return float(np.clip(min(want, FURTHEST * strength / max(far(now).max(), 1e-6), SLIDE / max(np.percentile(slide, 95), 1e-6),
+                             SLIDE_WORST / max(slide.max(), 1e-6)), LEAST_GAIN, MOST_GAIN))
+
+
+def calm(tree, trunk, W, branches, motions):
+    """For wood in one piece: how far its limbs may turn so that no edge of it stretches to speak of. Never more than 1."""
+    e = tree.edges[np.isin(tree.edge_of, list(trunk))]
+    m = travel(tree.v, W, branches, motions)
+    was = np.linalg.norm(tree.v[e[:, 0]] - tree.v[e[:, 1]], axis=1)
+    now = np.linalg.norm(tree.v[e[:, 0]] + m[:, e[:, 0]] - tree.v[e[:, 1]] - m[:, e[:, 1]], axis=2)
+    room = np.maximum(STRETCH[0], STRETCH[1] * was) / np.maximum(np.abs(now - was).max(0), 1e-6)
+    return float(np.clip(room.min(), LEAST_GAIN, 1.0))
 
 
 def pack(sets):
@@ -102,22 +151,22 @@ def transform_bytes(r, t, s):
     return struct.pack('<9f3ff', *np.asarray(r, float).ravel(), *t, s)
 
 
-def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
+def sway(f, joints=17, strength=1.0, seed=0):
     """Change the read model `f` in place. Returns a report."""
     from fnv_mcp.assets.nif.file import Block
-    c = cut(f, joints, max_draws)
+    c = cut(f, joints)
     if not c['branches']:
-        return dict(branches=0)
+        return dict(branches=0, grown=c['grown'])
     rng = np.random.default_rng(seed)
     root = f.roots[0]
-    assert np.allclose(np.array(f.blocks[root]['Rotation']).reshape(3, 3), np.eye(3)) and f.blocks[root]['Scale'] == 1.0
+    assert np.allclose(np.array(f.blocks[root]['Rotation']).reshape(3, 3), np.eye(3), atol=2e-4) and abs(f.blocks[root]['Scale'] - 1) < 1e-4
     base = np.array(f.blocks[root]['Translation'], float)
-    shares = follow(c)
+    shares, motions, more = shares_and_motions(c, rng, strength)
     # the joints: number 0 holds everything that stays still
     nodes = [f.add('NiNode', Name='SwayStill', Flags=JOINT_FLAGS)]
     table = []
     for k, b in enumerate(c['branches'], 1):
-        loop, times, rv = motion(b, rng, strength)
+        loop, times, rv = motions[k - 1]
         q = [quat(x) for x in rv]
         q[-1] = q[0]                                        # the loop closes exactly
         pivot = tuple(float(np.float32(x)) for x in b['pivot'] - base)
@@ -151,7 +200,21 @@ def sway(f, joints=17, strength=1.0, seed=0, max_draws=None):
         flags[0]['Integer Data'] = 0
     for b in flags:
         b['Integer Data'] |= ANIMATED
-    return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, table=table)
+    return dict(branches=len(c['branches']), still=len(c['still']), draws_before=before, draws=draws, gain=more, table=table, grown=c['grown'])
+
+
+def shares_and_motions(c, rng, strength):
+    """Per mesh the shares of its corners, per branch its path, and by how much the paths were made wider."""
+    tree, ps = c['tree'], c['pieces']
+    W0, held = start_shares(c)
+    solid = np.array([not p['alpha'] for p in ps])
+    loose = ~np.isin(tree.piece, list(c['trunk'])) & tree.used
+    tree.sits_on(np.where(loose)[0], np.where(solid[tree.face_of])[0])
+    W = settle(tree, W0, held, float(np.median([b['length'] for b in c['branches']])))
+    motions = [motion(b, rng, strength) for b in c['branches']]
+    more = calm(tree, c['trunk'], W, c['branches'], motions) if c['lump'] else gain(tree, W0, W, c['branches'], motions, strength)
+    motions = [(loop, t, rv * more) for loop, t, rv in motions]
+    return [W[a:b] for a, b in zip(tree.start, tree.start[1:])], motions, more
 
 
 def still_twin(f, Block, index):
@@ -219,10 +282,10 @@ def skin(f, Block, root, base, s, W, branches, nodes):
     return draws
 
 
-def make(src, dst, joints=17, strength=1.0, max_draws=None):
+def make(src, dst, joints=17, strength=1.0):
     f = load(src)
     name = src.replace('\\', '/').split('/')[-1].lower()
-    rep = sway(f, joints, strength, zlib.crc32(name.encode()), max_draws)
+    rep = sway(f, joints, strength, zlib.crc32(name.encode()))
     if rep['branches']:
         with open(dst, 'wb') as o:
             o.write(f.write())

@@ -11,13 +11,15 @@ from nifgeo import load
 f = load(sys.argv[1])
 joints, meshes = {}, []
 for s in shapes(f):
+    if s['name'] == 'NGOFar':                   # the hidden still twin
+        continue
     b = f.blocks[s['index']]
-    who = [''] * len(s['v'])
+    who = [[] for _ in s['v']]                  # per corner: [joint, share] pairs
     if b['Skin Instance'] >= 0:
         _, bones, data, *_ = read_skin(f, b)
         for n, d in zip(bones, data):
-            for i in d[5]['i']:
-                who[int(i)] = f.blocks[n]['Name']
+            for i, w in d[5].tolist():
+                who[i].append([f.blocks[n]['Name'], round(w, 5)])
             c = f.blocks[n]['Controller']
             if c >= 0:
                 keys = f.blocks[f.blocks[f.blocks[c]['Interpolator']]['Data']]['Rotations']['keys']

@@ -1,220 +1,220 @@
-# model	copies placed	joints at most (0 = one per branch)	draws at most	left out because
-meshes\landscape\trees\treedead01dc.nif	8415	0	9	
-meshes\landscape\trees\treewastelandevergreen03dc.nif	8007	0	6	
-meshes\landscape\trees\treedead03dc.nif	7988	0	6	
-meshes\landscape\trees\treedead02dc.nif	6128	0	6	
-meshes\landscape\trees\treedead04dc.nif	3902	0	6	
-meshes\landscape\trees\treedead05dc.nif	3710	0	6	
-meshes\landscape\trees\treewastelandhardwood01.nif	2721			no leaves
-meshes\landscape\trees\yuccacnv.nif	1444			a stiff plant, not a tree
-meshes\landscape\trees\dlcanchtreewastelandevergreen01.nif	1398			no leaves
-meshes\landscape\trees\yuccaanv.nif	1225			a stiff plant, not a tree
-meshes\landscape\trees\treewastelandevergreen04dc.nif	1209	0	7	
-meshes\landscape\trees\yuccabnv.nif	1050			a stiff plant, not a tree
-meshes\landscape\dlc04\trees\dlc04swamptree03canopy.nif	635	0	6	
-meshes\landscape\dlc04\trees\dlc04tree02.nif	594			no leaves
-meshes\landscape\trees\treejoshanv.nif	588	17	6	
-meshes\landscape\trees\wastelandhedgerow01.nif	580			no leaves
-meshes\landscape\trees\nvbananayuccawithered.nif	445			a stiff plant, not a tree
-meshes\landscape\trees\wastelandhedgerow02.nif	440			no leaves
-meshes\landscape\trees\nvhoneymesquitewithered.nif	438	17	6	
-meshes\landscape\trees\treejoshdnv.nif	377	0	6	
-meshes\trees\nv_jtown_trees\nv_redced02.nif	339	0	6	
-meshes\landscape\dlc04\trees\dlc04swamptree01.nif	331			no leaves
-meshes\landscape\dlc04\trees\dlc04swamptree03.nif	328			no leaves
-meshes\landscape\dlc04\trees\dlc04swamptree02.nif	318			no leaves
-meshes\landscape\trees\treewastelandhardwood02.nif	309			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02bushzva01leavesonly.nif	299	17	6	
-meshes\landscape\trees\treejoshcnv.nif	291	0	6	
-meshes\landscape\dlc04\trees\dlc04swamptree01canopy.nif	291	0	6	
-meshes\landscape\trees\treewastelandevergreen01.nif	287			no leaves
-meshes\trees\nv_jtown_trees\nv_redced03.nif	271	0	6	
-meshes\landscape\trees\treejoshbnv.nif	267	17	6	
-meshes\trees\nv_jtown_trees\nv_redced01.nif	264	0	6	
-meshes\landscape\dlc04\trees\dlc04tree01.nif	248			no leaves
-meshes\landscape\trees\wastelandhedgerow03.nif	221			no leaves
-meshes\landscape\dlc04\trees\dlc04swamptree02canopy.nif	210	0	6	
-meshes\landscape\trees\wastelandhedgerow04.nif	203			no leaves
-meshes\landscape\dlc04\trees\dlc04treedead04.nif	179			no leaves
-meshes\landscape\trees\vurt_mojavebush.nif	172	17	6	
-meshes\landscape\dlc04\trees\dlc04swampcanopy01.nif	170	17	6	
-meshes\landscape\trees\vurt_bushpine.nif	169	17	6	
-meshes\landscape\dlc04\trees\dlc04treedead02.nif	153			no leaves
-meshes\landscape\trees\treejoshenv.nif	127			branches hang loose
-meshes\landscape\trees\vurt_creosote.nif	125	17	6	
-meshes\trees\nv_jtown_trees\nv_euroaspen02.nif	111	0	6	
-meshes\landscape\trees\treewastelandevergreen02.nif	103			no leaves
-meshes\landscape\trees\treedead02.nif	95			no leaves
-meshes\landscape\trees\treedead01.nif	92			no leaves
-meshes\landscape\trees\treedead03.nif	92			no leaves
-meshes\landscape\trees\vurt_utahjuniper03.nif	90	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva3.nif	88			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv01.nif	86	0	6	
-meshes\landscape\trees\treedead05.nif	83			no leaves
-meshes\trees\nv_jtown_trees\nv_euroaspen03.nif	83	0	6	
-meshes\landscape\trees\vurt_babypine.nif	81	17	6	
-meshes\landscape\trees\treedead04.nif	80			no leaves
-meshes\landscape\trees\vurt_creosote2.nif	80	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva2.nif	77			moves already (the game made it so)
-meshes\trees\nv_jtown_trees\nv_euroaspen01.nif	74	0	6	
-meshes\landscape\trees\vurt_utahjuniper.nif	74	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv02.nif	72	0	6	
-meshes\landscape\trees\nvcoyotetobaccowithered.nif	69			a stiff plant, not a tree
-meshes\landscape\trees\vurt_bushpine2.nif	68	17	6	
-meshes\landscape\trees\vurt_velvetash01.nif	66	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva1.nif	65			moves already (the game made it so)
-meshes\landscape\trees\v_reeds.nif	65	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva4.nif	60			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02busheva01leavesonly.nif	60	17	6	
-meshes\landscape\trees\nvqueenpalm01.nif	59	0	6	
-meshes\landscape\trees\vurt_juniper01.nif	59	17	6	
-meshes\landscape\trees\vurt_desertdeadtree.nif	57			no leaves
-meshes\landscape\trees\nvitaliancypress01.nif	55	0	6	
-meshes\landscape\trees\treewalloasis02.nif	52			no leaves
-meshes\landscape\trees\nvbananayuccapicked.nif	50			a stiff plant, not a tree
-meshes\landscape\trees\vurt_jtree02.nif	50	17	6	
-meshes\trees\nv_jtown_trees\nv_westjuniper02.nif	49	0	6	
-meshes\landscape\trees\vurt_branchyyucca01.nif	49	17	6	
-meshes\landscape\dlc04\trees\dlc04treee03.nif	48			no leaves
-meshes\landscape\trees\treewalloasis01.nif	47			no leaves
-meshes\trees\nv_jtown_trees\nv_westjuniper01.nif	44	0	6	
-meshes\landscape\trees\nvhoneymesquitepicked.nif	43	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva5.nif	42			moves already (the game made it so)
-meshes\landscape\trees\vurt_branchyyucca02.nif	42	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezva6.nif	41			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb1.nif	41			moves already (the game made it so)
-meshes\landscape\dlc04\trees\dlc04treeh01.nif	41			no leaves
-meshes\landscape\trees\nvficus01.nif	40	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv03.nif	40	0	6	
-meshes\landscape\dlc04\trees\dlc04treedead03.nif	40			no leaves
-meshes\landscape\trees\vurt_utahjuniper02.nif	40	0	6	
-meshes\landscape\trees\vurt_deadtree01.nif	39			no leaves
-meshes\landscape\trees\treewastelandevergreen03.nif	36			no leaves
-meshes\nvdlc03\landscape\trees\nvdlc03leaveslow.nif	36	17	6	
-meshes\landscape\trees\vurt_thinpinedead.nif	35			no leaves
-meshes\landscape\trees\vurt_gnarlpine.nif	35	0	6	
-meshes\landscape\trees\treewastelandevergreen04.nif	34			no leaves
-meshes\landscape\trees\v_reeds2.nif	34	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02bushzva02leavesonly.nif	33	17	6	
-meshes\landscape\trees\vurt_mojavepine3.nif	33	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvf3.nif	32			moves already (the game made it so)
-meshes\landscape\trees\vurt_thinpine.nif	32	0	6	
-meshes\landscape\trees\vurt_branchyyucca03.nif	32	17	6	
-meshes\landscape\trees\vurt_bristleconebent.nif	32			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treezvf1.nif	31			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treezvf2.nif	31			moves already (the game made it so)
-meshes\landscape\trees\vurt_burneddeadpine.nif	31			no leaves
-meshes\trees\nv_jtown_trees\nv_westjuniper03.nif	30	0	6	
-meshes\landscape\trees\vurt_deadtree03.nif	30			no leaves
-meshes\landscape\trees\vurt_deadtree02.nif	29			no leaves
-meshes\landscape\trees\vurt_deadtree04.nif	29			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02busheva02leavesonly.nif	28	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedm01.nif	28	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb4.nif	27			moves already (the game made it so)
-meshes\landscape\trees\vurt_deadpine.nif	27			no leaves
-meshes\trees\nv_jtown_trees\nv_mojavejuniper.nif	27	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb2.nif	26			moves already (the game made it so)
-meshes\landscape\trees\vurt_fcottonwood02.nif	25	0	6	
-meshes\landscape\trees\vurt_despine.nif	25	0	6	
-meshes\landscape\trees\vurt_babypine2.nif	25	17	6	
-meshes\landscape\trees\vurt_deadtrees.nif	24			no leaves
-meshes\landscape\trees\vurt_mojavepine2.nif	24	0	6	
-meshes\landscape\trees\vurt_branchydeadpine.nif	24			no leaves
-meshes\landscape\trees\nvsassafrasdead04.nif	22			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb3.nif	22			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treezvg1.nif	22			moves already (the game made it so)
-meshes\landscape\trees\vurt_cacti01.nif	22			a stiff plant, not a tree
-meshes\landscape\trees\nvsagopalm01.nif	21	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb6.nif	21			moves already (the game made it so)
-meshes\landscape\trees\treewalloasis03.nif	21			no leaves
-meshes\landscape\trees\vurt_singleleafpine.nif	21	0	6	
-meshes\landscape\trees\nvsassafrasdead02.nif	20	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvb5.nif	20			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02bushma01leavesonly.nif	20	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedm03.nif	20	0	6	
-meshes\landscape\trees\nvsassafrasdead01.nif	19			no leaves
-meshes\landscape\trees\nvficus02.nif	18	0	6	
-meshes\landscape\trees\nvsassafrasdead03.nif	18			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedm02.nif	18	0	6	
-meshes\landscape\trees\vurt_strpine.nif	18	0	6	
-meshes\landscape\trees\v_reeds3.nif	18	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02bushma02leavesonly.nif	17	17	6	
-meshes\landscape\trees\treewalloasis06.nif	17			no leaves
-meshes\landscape\trees\vurt_fcottonwood.nif	17	0	6	
-meshes\landscape\trees\nvcoyotetobaccopicked.nif	16			a stiff plant, not a tree
-meshes\landscape\trees\nvficusdead02.nif	16			no leaves
-meshes\landscape\trees\nvsassafras01.nif	16	0	6	
-meshes\landscape\trees\dlcanchtreewastelandhardwood01.nif	15			no leaves
-meshes\landscape\trees\vurt_bristlecone3.nif	15			no leaves
-meshes\landscape\trees\vurt_jtree04.nif	15			branches hang loose
-meshes\landscape\trees\vurt_desertwillow.nif	14	0	6	
-meshes\landscape\trees\nvsagopalm02.nif	13	17	6	
-meshes\landscape\trees\vurt_tallpine.nif	13	0	6	
-meshes\landscape\trees\treewalloasis05.nif	12			no leaves
-meshes\landscape\dlc04\trees\dlc04treee04.nif	12			no leaves
-meshes\landscape\trees\vurt_desertwillow2.nif	12	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treeevb2.nif	11			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeevf2.nif	11			moves already (the game made it so)
-meshes\landscape\trees\vurt_bristlecone.nif	11	0	6	
-meshes\landscape\trees\nvdatepalm01.nif	10	0	6	
-meshes\landscape\trees\nvqueenpalm01lights.nif	10	0	6	
-meshes\landscape\trees\nvficusdead01.nif	10			no leaves
-meshes\landscape\trees\nvitaliancypress02.nif	10	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treeevf1.nif	10			moves already (the game made it so)
-meshes\landscape\trees\vurt_deadtree05.nif	10			no leaves
-meshes\landscape\trees\nvsassafras02.nif	9	0	6	
-meshes\landscape\trees\nvsassafrasdead05.nif	8			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treeevb1.nif	8			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeevb3.nif	8			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeevf3.nif	8			moves already (the game made it so)
-meshes\landscape\trees\treewalloasis04.nif	8			no leaves
-meshes\landscape\trees\vurt_mojavepine.nif	8	0	6	
-meshes\landscape\trees\vurt_bristlecone4.nif	8	0	6	
-meshes\landscape\trees\nvdatepalm02.nif	7	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvi1.nif	7			moves already (the game made it so)
-meshes\landscape\trees\vurt_jtree01.nif	7	0	6	
-meshes\landscape\trees\nvgreybirch01.nif	6	0	6	
-meshes\landscape\trees\nvgreybirchdead01.nif	6			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treetmb3.nif	6			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmf3.nif	6			moves already (the game made it so)
-meshes\landscape\trees\vurt_branchybristle2.nif	6	0	6	
-meshes\landscape\trees\vurt_jtree03.nif	6	0	6	
-meshes\landscape\trees\vurt_bristlecone6.nif	6	0	6	
-meshes\landscape\trees\nvgreybirch02.nif	5	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treezvi3.nif	5			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeevg3.nif	5			moves already (the game made it so)
-meshes\landscape\trees\nvdatepalm03.nif	4	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treetma1.nif	4			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetma2.nif	4			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedev01.nif	4	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treeevg2.nif	4			moves already (the game made it so)
-meshes\landscape\dlc04\trees\dlc04violintree01.nif	4			no leaves
-meshes\landscape\trees\vurt_cacti05.nif	4			a stiff plant, not a tree
-meshes\landscape\trees\vurt_bristlecone5.nif	4	17	6	
-meshes\landscape\trees\vurt_cy_tree.nif	4	0	6	
-meshes\landscape\trees\nvgreybirchdead02.nif	3			no leaves
-meshes\landscape\trees\nvitaliancypressdead01.nif	3			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treezvg3.nif	3			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeeva1.nif	3			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedev02.nif	3	0	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treeevg1.nif	3			moves already (the game made it so)
-meshes\landscape\trees\vurt_bristlecone2.nif	3	0	6	
-meshes\landscape\trees\nvitaliancypressdead02.nif	2			no leaves
-meshes\nvdlc02\landscape\trees\nvdlc02treezvg2.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treezvi2.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetma3.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmb1.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmf2.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmg2.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmg3.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treeeva2.nif	2			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02_redcedev03.nif	2	0	6	
-meshes\landscape\trees\vurt_bristlecone7.nif	2	0	6	
-meshes\landscape\trees\vurt_yucca.nif	2			a stiff plant, not a tree
-meshes\landscape\trees\nvbananayucca.nif	1			moves already (the game made it so)
-meshes\landscape\trees\nvhoneymesquite.nif	1	17	6	
-meshes\nvdlc02\landscape\trees\nvdlc02treetmb2.nif	1			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmf1.nif	1			moves already (the game made it so)
-meshes\nvdlc02\landscape\trees\nvdlc02treetmg1.nif	1			moves already (the game made it so)
-meshes\landscape\trees\treestump01dc.nif	0	0	6	
-meshes\landscape\trees\treewastelandhardwood01dc.nif	0			no leaves
+# model	copies placed	how far it sways (1 = as a leafy tree)	left out because
+meshes\landscape\trees\treedead01dc.nif	8415	1	
+meshes\landscape\trees\treewastelandevergreen03dc.nif	8007	1	
+meshes\landscape\trees\treedead03dc.nif	7988	1	
+meshes\landscape\trees\treedead02dc.nif	6128	1	
+meshes\landscape\trees\treedead04dc.nif	3902	1	
+meshes\landscape\trees\treedead05dc.nif	3710	1	
+meshes\landscape\trees\treewastelandhardwood01.nif	2721	0.7	
+meshes\landscape\trees\yuccacnv.nif	1444		a stiff plant, not a tree
+meshes\landscape\trees\dlcanchtreewastelandevergreen01.nif	1398	0.7	
+meshes\landscape\trees\yuccaanv.nif	1225		a stiff plant, not a tree
+meshes\landscape\trees\treewastelandevergreen04dc.nif	1209	1	
+meshes\landscape\trees\yuccabnv.nif	1050		a stiff plant, not a tree
+meshes\landscape\dlc04\trees\dlc04swamptree03canopy.nif	635	1	
+meshes\landscape\dlc04\trees\dlc04tree02.nif	594		no branches
+meshes\landscape\trees\treejoshanv.nif	588	1	
+meshes\landscape\trees\wastelandhedgerow01.nif	580	0.7	
+meshes\landscape\trees\nvbananayuccawithered.nif	445		a stiff plant, not a tree
+meshes\landscape\trees\wastelandhedgerow02.nif	440	0.7	
+meshes\landscape\trees\nvhoneymesquitewithered.nif	438	1	
+meshes\landscape\trees\treejoshdnv.nif	377	1	
+meshes\trees\nv_jtown_trees\nv_redced02.nif	339	1	
+meshes\landscape\dlc04\trees\dlc04swamptree01.nif	331	0.7	
+meshes\landscape\dlc04\trees\dlc04swamptree03.nif	328	0.7	
+meshes\landscape\dlc04\trees\dlc04swamptree02.nif	318	0.7	
+meshes\landscape\trees\treewastelandhardwood02.nif	309		no branches
+meshes\nvdlc02\landscape\trees\nvdlc02bushzva01leavesonly.nif	299	1	
+meshes\landscape\trees\treejoshcnv.nif	291	1	
+meshes\landscape\dlc04\trees\dlc04swamptree01canopy.nif	291	1	
+meshes\landscape\trees\treewastelandevergreen01.nif	287	0.7	
+meshes\trees\nv_jtown_trees\nv_redced03.nif	271	1	
+meshes\landscape\trees\treejoshbnv.nif	267	1	
+meshes\trees\nv_jtown_trees\nv_redced01.nif	264	1	
+meshes\landscape\dlc04\trees\dlc04tree01.nif	248	0.7	
+meshes\landscape\trees\wastelandhedgerow03.nif	221	0.7	
+meshes\landscape\dlc04\trees\dlc04swamptree02canopy.nif	210	1	
+meshes\landscape\trees\wastelandhedgerow04.nif	203	0.7	
+meshes\landscape\dlc04\trees\dlc04treedead04.nif	179	0.7	
+meshes\landscape\trees\vurt_mojavebush.nif	172	1	
+meshes\landscape\dlc04\trees\dlc04swampcanopy01.nif	170	1	
+meshes\landscape\trees\vurt_bushpine.nif	169	1	
+meshes\landscape\dlc04\trees\dlc04treedead02.nif	153	0.7	
+meshes\landscape\trees\treejoshenv.nif	127	1	
+meshes\landscape\trees\vurt_creosote.nif	125	1	
+meshes\trees\nv_jtown_trees\nv_euroaspen02.nif	111	1	
+meshes\landscape\trees\treewastelandevergreen02.nif	103	0.7	
+meshes\landscape\trees\treedead02.nif	95	0.7	
+meshes\landscape\trees\treedead01.nif	92	0.7	
+meshes\landscape\trees\treedead03.nif	92	0.7	
+meshes\landscape\trees\vurt_utahjuniper03.nif	90	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva3.nif	88		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv01.nif	86	1	
+meshes\landscape\trees\treedead05.nif	83		no branches
+meshes\trees\nv_jtown_trees\nv_euroaspen03.nif	83	1	
+meshes\landscape\trees\vurt_babypine.nif	81	1	
+meshes\landscape\trees\treedead04.nif	80	0.7	
+meshes\landscape\trees\vurt_creosote2.nif	80	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva2.nif	77		moves already (the game made it so)
+meshes\trees\nv_jtown_trees\nv_euroaspen01.nif	74	1	
+meshes\landscape\trees\vurt_utahjuniper.nif	74	1	
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv02.nif	72	1	
+meshes\landscape\trees\nvcoyotetobaccowithered.nif	69		a stiff plant, not a tree
+meshes\landscape\trees\vurt_bushpine2.nif	68	1	
+meshes\landscape\trees\vurt_velvetash01.nif	66	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva1.nif	65		moves already (the game made it so)
+meshes\landscape\trees\v_reeds.nif	65	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva4.nif	60		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02busheva01leavesonly.nif	60	1	
+meshes\landscape\trees\nvqueenpalm01.nif	59	1	
+meshes\landscape\trees\vurt_juniper01.nif	59	1	
+meshes\landscape\trees\vurt_desertdeadtree.nif	57	0.7	
+meshes\landscape\trees\nvitaliancypress01.nif	55	1	
+meshes\landscape\trees\treewalloasis02.nif	52		no branches
+meshes\landscape\trees\nvbananayuccapicked.nif	50		a stiff plant, not a tree
+meshes\landscape\trees\vurt_jtree02.nif	50	1	
+meshes\trees\nv_jtown_trees\nv_westjuniper02.nif	49	1	
+meshes\landscape\trees\vurt_branchyyucca01.nif	49	1	
+meshes\landscape\dlc04\trees\dlc04treee03.nif	48	0.7	
+meshes\landscape\trees\treewalloasis01.nif	47	0.7	
+meshes\trees\nv_jtown_trees\nv_westjuniper01.nif	44	1	
+meshes\landscape\trees\nvhoneymesquitepicked.nif	43	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva5.nif	42		moves already (the game made it so)
+meshes\landscape\trees\vurt_branchyyucca02.nif	42	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezva6.nif	41		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb1.nif	41		moves already (the game made it so)
+meshes\landscape\dlc04\trees\dlc04treeh01.nif	41	0.7	
+meshes\landscape\trees\nvficus01.nif	40	1	
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedzv03.nif	40	1	
+meshes\landscape\dlc04\trees\dlc04treedead03.nif	40	0.7	
+meshes\landscape\trees\vurt_utahjuniper02.nif	40	1	
+meshes\landscape\trees\vurt_deadtree01.nif	39	0.7	
+meshes\landscape\trees\treewastelandevergreen03.nif	36	0.7	
+meshes\nvdlc03\landscape\trees\nvdlc03leaveslow.nif	36	1	
+meshes\landscape\trees\vurt_thinpinedead.nif	35	0.7	
+meshes\landscape\trees\vurt_gnarlpine.nif	35	1	
+meshes\landscape\trees\treewastelandevergreen04.nif	34	0.7	
+meshes\landscape\trees\v_reeds2.nif	34	1	
+meshes\nvdlc02\landscape\trees\nvdlc02bushzva02leavesonly.nif	33	1	
+meshes\landscape\trees\vurt_mojavepine3.nif	33	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvf3.nif	32		moves already (the game made it so)
+meshes\landscape\trees\vurt_thinpine.nif	32	1	
+meshes\landscape\trees\vurt_branchyyucca03.nif	32	1	
+meshes\landscape\trees\vurt_bristleconebent.nif	32	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvf1.nif	31		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treezvf2.nif	31		moves already (the game made it so)
+meshes\landscape\trees\vurt_burneddeadpine.nif	31	0.7	
+meshes\trees\nv_jtown_trees\nv_westjuniper03.nif	30	1	
+meshes\landscape\trees\vurt_deadtree03.nif	30	0.7	
+meshes\landscape\trees\vurt_deadtree02.nif	29	0.7	
+meshes\landscape\trees\vurt_deadtree04.nif	29	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02busheva02leavesonly.nif	28	1	
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedm01.nif	28	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb4.nif	27		moves already (the game made it so)
+meshes\landscape\trees\vurt_deadpine.nif	27	0.7	
+meshes\trees\nv_jtown_trees\nv_mojavejuniper.nif	27	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb2.nif	26		moves already (the game made it so)
+meshes\landscape\trees\vurt_fcottonwood02.nif	25	1	
+meshes\landscape\trees\vurt_despine.nif	25	1	
+meshes\landscape\trees\vurt_babypine2.nif	25	1	
+meshes\landscape\trees\vurt_deadtrees.nif	24	0.7	
+meshes\landscape\trees\vurt_mojavepine2.nif	24	1	
+meshes\landscape\trees\vurt_branchydeadpine.nif	24	0.7	
+meshes\landscape\trees\nvsassafrasdead04.nif	22	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb3.nif	22		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treezvg1.nif	22		moves already (the game made it so)
+meshes\landscape\trees\vurt_cacti01.nif	22		a stiff plant, not a tree
+meshes\landscape\trees\nvsagopalm01.nif	21	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb6.nif	21		moves already (the game made it so)
+meshes\landscape\trees\treewalloasis03.nif	21	0.7	
+meshes\landscape\trees\vurt_singleleafpine.nif	21	1	
+meshes\landscape\trees\nvsassafrasdead02.nif	20	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvb5.nif	20		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02bushma01leavesonly.nif	20	1	
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedm03.nif	20	1	
+meshes\landscape\trees\nvsassafrasdead01.nif	19	0.7	
+meshes\landscape\trees\nvficus02.nif	18	1	
+meshes\landscape\trees\nvsassafrasdead03.nif	18	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedm02.nif	18	1	
+meshes\landscape\trees\vurt_strpine.nif	18	1	
+meshes\landscape\trees\v_reeds3.nif	18	1	
+meshes\nvdlc02\landscape\trees\nvdlc02bushma02leavesonly.nif	17	1	
+meshes\landscape\trees\treewalloasis06.nif	17	0.7	
+meshes\landscape\trees\vurt_fcottonwood.nif	17	1	
+meshes\landscape\trees\nvcoyotetobaccopicked.nif	16		a stiff plant, not a tree
+meshes\landscape\trees\nvficusdead02.nif	16	0.7	
+meshes\landscape\trees\nvsassafras01.nif	16	1	
+meshes\landscape\trees\dlcanchtreewastelandhardwood01.nif	15	0.7	
+meshes\landscape\trees\vurt_bristlecone3.nif	15	0.7	
+meshes\landscape\trees\vurt_jtree04.nif	15		branches hang loose
+meshes\landscape\trees\vurt_desertwillow.nif	14	1	
+meshes\landscape\trees\nvsagopalm02.nif	13	1	
+meshes\landscape\trees\vurt_tallpine.nif	13	1	
+meshes\landscape\trees\treewalloasis05.nif	12	0.7	
+meshes\landscape\dlc04\trees\dlc04treee04.nif	12	0.7	
+meshes\landscape\trees\vurt_desertwillow2.nif	12	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treeevb2.nif	11		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeevf2.nif	11		moves already (the game made it so)
+meshes\landscape\trees\vurt_bristlecone.nif	11	1	
+meshes\landscape\trees\nvdatepalm01.nif	10	1	
+meshes\landscape\trees\nvqueenpalm01lights.nif	10	1	
+meshes\landscape\trees\nvficusdead01.nif	10	0.7	
+meshes\landscape\trees\nvitaliancypress02.nif	10	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treeevf1.nif	10		moves already (the game made it so)
+meshes\landscape\trees\vurt_deadtree05.nif	10	0.7	
+meshes\landscape\trees\nvsassafras02.nif	9	1	
+meshes\landscape\trees\nvsassafrasdead05.nif	8	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treeevb1.nif	8		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeevb3.nif	8		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeevf3.nif	8		moves already (the game made it so)
+meshes\landscape\trees\treewalloasis04.nif	8	0.7	
+meshes\landscape\trees\vurt_mojavepine.nif	8	1	
+meshes\landscape\trees\vurt_bristlecone4.nif	8	1	
+meshes\landscape\trees\nvdatepalm02.nif	7	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvi1.nif	7		moves already (the game made it so)
+meshes\landscape\trees\vurt_jtree01.nif	7	1	
+meshes\landscape\trees\nvgreybirch01.nif	6	1	
+meshes\landscape\trees\nvgreybirchdead01.nif	6	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treetmb3.nif	6		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmf3.nif	6		moves already (the game made it so)
+meshes\landscape\trees\vurt_branchybristle2.nif	6	1	
+meshes\landscape\trees\vurt_jtree03.nif	6	1	
+meshes\landscape\trees\vurt_bristlecone6.nif	6	1	
+meshes\landscape\trees\nvgreybirch02.nif	5	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvi3.nif	5		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeevg3.nif	5		moves already (the game made it so)
+meshes\landscape\trees\nvdatepalm03.nif	4	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treetma1.nif	4		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetma2.nif	4		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedev01.nif	4	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treeevg2.nif	4		moves already (the game made it so)
+meshes\landscape\dlc04\trees\dlc04violintree01.nif	4	0.7	
+meshes\landscape\trees\vurt_cacti05.nif	4		a stiff plant, not a tree
+meshes\landscape\trees\vurt_bristlecone5.nif	4	1	
+meshes\landscape\trees\vurt_cy_tree.nif	4	1	
+meshes\landscape\trees\nvgreybirchdead02.nif	3	0.7	
+meshes\landscape\trees\nvitaliancypressdead01.nif	3	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvg3.nif	3		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeeva1.nif	3		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedev02.nif	3	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treeevg1.nif	3		moves already (the game made it so)
+meshes\landscape\trees\vurt_bristlecone2.nif	3	1	
+meshes\landscape\trees\nvitaliancypressdead02.nif	2	0.7	
+meshes\nvdlc02\landscape\trees\nvdlc02treezvg2.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treezvi2.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetma3.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmb1.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmf2.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmg2.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmg3.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treeeva2.nif	2		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02_redcedev03.nif	2	1	
+meshes\landscape\trees\vurt_bristlecone7.nif	2	1	
+meshes\landscape\trees\vurt_yucca.nif	2		a stiff plant, not a tree
+meshes\landscape\trees\nvbananayucca.nif	1		moves already (the game made it so)
+meshes\landscape\trees\nvhoneymesquite.nif	1	1	
+meshes\nvdlc02\landscape\trees\nvdlc02treetmb2.nif	1		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmf1.nif	1		moves already (the game made it so)
+meshes\nvdlc02\landscape\trees\nvdlc02treetmg1.nif	1		moves already (the game made it so)
+meshes\landscape\trees\treestump01dc.nif	0	1	
+meshes\landscape\trees\treewastelandhardwood01dc.nif	0	0.7	

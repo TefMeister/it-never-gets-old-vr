@@ -10,7 +10,7 @@ anything about computers or mods. Do the steps in order. Do not skip one.
 > Lines marked **⏳ NOT READY YET** are parts that do not exist yet (the list is still being built). Lines marked
 > **❓ NOT TRIED YET** were written from what we know but have not been done by someone following this page.
 
-**Guide checked against the list:** 2026-12-27.
+**Guide checked against the list:** 2026-12-28.
 
 ---
 
@@ -140,10 +140,14 @@ How to play (buttons, menus, holsters): `docs/ttwvr-controls.md` in this project
 longer than the rest (our mod **It Never Gets Old - Slower Days**, already ticked). Hunger, sleep and shop hours slow down with
 it. If you want the old clock back, untick that mod in Mod Organizer's left list before you start the game.
 
-**Some trees move a little, on purpose.** The thin branches of the leafy trees, in the Capital Wasteland and in the Mojave, drift by up to
-about 4 cm; only the twenty or so nearest ones move at a time (our mod
+**Some trees move a little, on purpose.** The thin branches of the trees, in the Capital Wasteland and in the Mojave, drift by up to
+about 4 cm, those of dead trees about 2 cm; only the twenty or so nearest ones move at a time (our mod
 **It Never Gets Old - Swaying Trees**, already ticked). If you would rather have them still, or a forest runs slowly, untick that mod in
 Mod Organizer's left list before you start the game. Nothing else changes, and your saves do not depend on it.
+
+**The grass moves less than you may remember.** It leans in the wind a quarter as far as in the game as it ships. If you want the old
+grass back, open the profile's `falloutcustom.ini` (in Mod Organizer: the puzzle icon, then INI Editor) and delete the two lines that
+begin with `fGrassWindMagnitude`.
 
 **Two mods of ours you leave switched off for now.** In Mod Organizer's left list you may see **It Never Gets Old -
 Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: do not tick them.
@@ -172,4 +176,4 @@ have to build anything yourself.
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `ac049c35f897641f`
+*List fingerprint (for us, to know when this page must be checked again):* `e4a57bd87d91482d`

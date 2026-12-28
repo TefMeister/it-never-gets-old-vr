@@ -2,8 +2,8 @@
 
     python survey.py <folder from collect.py> <out.tsv> [--limit 40]
 
-One line per tree: size, faces with leaves (see-through) and without, pieces, branches, still pieces, draws with a joint
-for every branch, the textures, seconds taken; or what went wrong. Nothing is written but the table. A tree that takes
+One line per tree: size, faces with leaves (see-through) and without, pieces, joints, still pieces, how far the loosest
+branch hangs off, the textures, seconds taken; or what went wrong. Nothing is written but the table. A tree that takes
 longer than --limit seconds is named and given up on.
 """
 import os
@@ -11,9 +11,10 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
-import numpy as np
+for _x in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ.setdefault(_x, '1')              # the trees run side by side: one thread each
 
-JOINTS_PER_DRAW = 18
+import numpy as np
 
 
 def look(path):
@@ -29,22 +30,13 @@ def look(path):
     kinds = {b.type for b in f.blocks}
     row = dict(height=round(float(np.ptp(v[:, 2]))), leaf=leaf, bare=bare, shapes=len(sh), tex=tex,
                bsx=int('BSXFlags' in kinds), skinned=int('NiSkinInstance' in kinds), ctrl=int(any('Controller' in k for k in kinds)))
-    c = cut(f, 999)
-    owner = {}
-    for k, b in enumerate(c['branches'], 1):
-        for m in b['members']:
-            owner.setdefault(c['pieces'][m]['shape'], set()).add(k)
-    draws = 0
-    for si in range(len(sh)):
-        n = len(owner.get(si, ()))
-        still = any(p['shape'] == si and not any(i in b['members'] for b in c['branches']) for i, p in enumerate(c['pieces']))
-        draws += max(1, -(-(n + still) // JOINTS_PER_DRAW))
-    row.update(pieces=len(c['pieces']), branches=len(c['branches']), still=len(c['still']), draws=draws,
+    c = cut(f)
+    row.update(pieces=len(c['pieces']), branches=len(c['branches']), still=len(c['still']),
                gap=round(max([b['gap'] for b in c['branches']] or [0]), 1), secs=round(time.time() - t0, 1))
     return row
 
 
-COLS = ['height', 'leaf', 'bare', 'shapes', 'pieces', 'branches', 'still', 'draws', 'gap', 'bsx', 'skinned', 'ctrl', 'secs', 'tex']
+COLS = ['height', 'leaf', 'bare', 'shapes', 'pieces', 'branches', 'still', 'gap', 'bsx', 'skinned', 'ctrl', 'secs', 'tex']
 
 
 def main():
@@ -53,7 +45,7 @@ def main():
     rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(src, 'manifest.tsv'), encoding='utf-8')][1:]
     done, t0 = {}, time.time()
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
-        jobs = {pool.submit(look, os.path.join(src, r[0].replace('\\', os.sep))): r for r in rows}
+        jobs = {pool.submit(look, os.path.join(src, r[0].replace('\\', os.sep))): r for r in sorted(rows, key=lambda r: -os.path.getsize(os.path.join(src, r[0].replace('\\', os.sep))))}
         for j in as_completed(jobs):
             r = jobs[j]
             try:
