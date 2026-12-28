@@ -231,10 +231,29 @@ KUPO's own vr mod, and the one we have installed that is SpringHeelJon's ... who
 
 | far-view files (`landscape\lod`) | files | size |
 | --- | --- | --- |
-| TTWVR 1.3h4 (KUPOkinz) | 0 | none: with only his mod you see the far view Tale of Two Wastelands brings |
+| TTWVR 1.3h4 (KUPOkinz) | 0 | none, loose or in its data pack `TTWVR.dat` (19 files, no land): with only his mod you see the far view Tale of Two Wastelands brings, drawn at the game's highest distances (below) |
 | Tale of Two Wastelands itself | 20,820 | 1.45 GB (land 0.86, objects and trees 0.59) |
-| Begin Again (SpringHeelJon), measured 2026-11-12 | not counted | 3.8 GB unpacked; NOT installed here |
+| Begin Again 6.1.0 (SpringHeelJon), sizes from his list file | 4 archives | 4.0 GB: land 0.91, object models 2.44, object pictures 0.66; NOT installed here (Tefa wore it on rung 3, 2026-11-13) |
 | ours, `TTW VR LOD - Terrain` + `- Objects`, made 2026-12-08 | 50,304 | 6.14 GB (land 2.89, objects and trees 3.25) |
+
+Detail per world (`tools/far_view_compare.py`, plain = the game + Tale of Two Wastelands) `[measured 2026-12-28]`:
+
+| | Capital Wasteland: plain / ours | Mojave: plain / ours |
+| --- | --- | --- |
+| land pictures, nearest far ring, longest side | 256 / 512 | 256 / 512 |
+| land models, points in that ring | 0.99 / 3.13 million | 1.13 / 1.50 million |
+| buildings, rocks, trees, points | 2.35 / 6.30 million | 2.31 / 5.82 million |
+| their picture sheet, longest side | 2048 / 8192 | 2048 / 8192 |
+
+**What KUPOkinz's mod does do (Tefa 2026-12-28: *"Kupo's latest patch has more Lod and far away stuff than plain"*):** it sets the distances
+to the game's own Very High level (`veryhigh.ini`: objects, actors 15, far trees 40000, far objects 50000, land 1.5) and grass to 11200, so more
+shows far away than at the game's default or High level. The numbers are the same in his 1 December and 1.3h4 versions `[inferred-static]`. New in 1.3h4: a second,
+much shorter list (far objects 25000, far trees and grass 0, land 0.75), read only when the mod finds itself on a Steam Frame alone
+(`TTWVR.dll` 0x1004F0D1 compares with 2, named "Steam Frame standalone"); our log says `Running on: Windows PC`, so not here.
+Any version after 1.3h4 (built 2026-12-20) is not on this PC and was not looked at.
+
+**Not settled:** SpringHeelJon's object models are bigger than ours (2.44 against 1.46 GB, and his may be packed), so his horizon may well hold more
+buildings, rocks or heavier trees than ours; his land and picture sheets are smaller. What is in them is not known: his files are not on this PC.
 
 What is installed is OURS, not SpringHeelJon's: made with xLODGen from our own list, from the resource mods of the Viva New
 Vegas guide plus three that his list pointed us to. His was made for his trees and his merged world, so with ours the far
