@@ -225,6 +225,21 @@ Land Quality 150 = `fSplitDistanceMult`, a Terrain LOD switch), and its ray trac
 draws. So our generated far view clashes with none of his files; his menu decides how far out it shows.
 `[inferred-static]` from the plugin's own text; to see in the game.
 
+**Whose far view is it? Compared 2026-12-28** (Tefa: *"can you tell the difference between the LOD and far away horizon for
+KUPO's own vr mod, and the one we have installed that is SpringHeelJon's ... who's is better?"*). Counted on disk, game off
+`[measured]`; nobody has compared them side by side in the headset.
+
+| far-view files (`landscape\lod`) | files | size |
+| --- | --- | --- |
+| TTWVR 1.3h4 (KUPOkinz) | 0 | none: with only his mod you see the far view Tale of Two Wastelands brings |
+| Tale of Two Wastelands itself | 20,820 | 1.45 GB (land 0.86, objects and trees 0.59) |
+| Begin Again (SpringHeelJon), measured 2026-11-12 | not counted | 3.8 GB unpacked; NOT installed here |
+| ours, `TTW VR LOD - Terrain` + `- Objects`, made 2026-12-08 | 50,304 | 6.14 GB (land 2.89, objects and trees 3.25) |
+
+What is installed is OURS, not SpringHeelJon's: made with xLODGen from our own list, from the resource mods of the Viva New
+Vegas guide plus three that his list pointed us to. His was made for his trees and his merged world, so with ours the far
+trees would not match the near ones. How far out any of them shows is set by TTWVR's own VR Settings menu.
+
 **The recipe:** the Viva New Vegas LOD guide (vivanewvegas.moddinglinked.com/lod.html; Best of Times' FAQ points to
 it), with its "If you are using Tale of Two Wastelands" changes. Read 2026-12-08; its exact per-level numbers are
 pictures on that page, to be copied by hand.
