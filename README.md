@@ -67,12 +67,14 @@ of our own. No file of Begin Again's is in it; we did read which public mods it 
 ## Credits
 
 - **KUPOkinz**: Tale of Two Realities (TTWVR), the VR this whole list runs on.
+- **SpringHeelJon**: one of the major contributors through his work. It all started with getting his modlist,
+  [Begin Again](https://www.nexusmods.com/newvegas/mods/79547), to run with KUPOkinz's VR mod, and his list showed us
+  which mods work well together, the far view above all. (He has no part in this list himself and has not endorsed it;
+  none of his own files are in it.)
 - **The TTW team**: Tale of Two Wastelands.
 - **Every author of every mod in the list**: each mod keeps its own page and credit; they are named and linked in
   [`docs/ttw-vr-mod-trail.md`](docs/ttw-vr-mod-trail.md).
 - **The Best of Times** (moddinglinked.com): the setup guide our base follows.
-- **SpringHeelJon**: Begin Again, where this project started and which gave us ideas for mods. This list is not
-  affiliated with or endorsed by Begin Again or its author.
 - **Trosski**: the see-through Mod Organizer style our look is built on. **Mod Organizer 2**, **xNVSE**,
   **Wabbajack** and their teams.
 - **momusdigital and the fnvdecomp.com contributors**: [fnv_decomp](https://github.com/momusdigital/fnv_decomp)
