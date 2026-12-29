@@ -430,10 +430,12 @@ game has to be installed only while they are made. Neither program may be pointe
 1. Fallout 4 installed from Steam (today's version is fine for both; 34 GB). The three downloads in the kit, `2026-12-29`.
 2. `python tools/fo4_mods/install.py plugins`: unpacks both mods, makes our settings mod, adds the list lines, all OFF, in `TTW VR`
    and `TTW VR - MCP` (copies of the lists: `*.bak-2026-12-29-fo4mods`).
-3. `python tools/fo4_mods/game_view.py make C:/Modlists/_fo4-mods-work/game`: a folder of links to the game files as the profile loads them.
+3. The game's side, two folders of links and one archive (why: the note of 2026-12-29, "What Two Wastelands broke"):
+   `python tools/fo4_mods/game_view.py make C:/Modlists/_fo4-mods-work/game`, `... game_view.py mixed C:/Modlists/_fo4-mods-work/game-pieces`,
+   `python tools/fo4_mods/people_archive.py C:/Modlists/_fo4-mods-work/game C:/Modlists/_fo4-mods-work/game-people/Data`.
 4. Both setup programs unpacked into `C:/Modlists/_fo4-mods-work/builder` and `.../setup`, then `python tools/fo4_mods/build_parts.py`.
 5. `python tools/fo4_mods/install.py built "NV Combat Animations" <folder>` and the same for `"NV Workshop pieces"`; `install.py check`.
-6. `game_view.py drop C:/Modlists/_fo4-mods-work/game`. Fallout 4 may be uninstalled again; the pieces stay.
+6. `game_view.py drop` on `game` and on `game-pieces`, then the work folder may go. Fallout 4 may be uninstalled again; the pieces stay.
 
 **Make NV Workshop's pieces again** when a world mod is added or removed (it reads what lies around in its 12 places from the load order).
 To switch on: tick all five mods; `NVWorkshop.esp` in the right-hand list, before `It Never Gets Old - Core Rules.esp`.
