@@ -21,6 +21,7 @@ OURS = {  # mod folder: version, what it is
     'Bridge - TTWVR settings': ('2026-12-08', None),
     'Bridge - Titans settings for VR': ('2026-12-22', "OURS: Titans' settings without screen blood and camera shake"),
     'Bridge - NV Destruction settings': ('2026-12-22', "OURS: NV Destruction's settings without its view shake"),
+    'Bridge - NV Combat settings for VR': ('2026-12-29', "OURS: NV Combat's settings with every part that moves the player's view, aim or body off (FO-118)"),
     'It Never Gets Old - Core Rules': ('2026-12-23', 'OURS: the core rules, plugin and add-on (docs/our-work-by-mod.md)'),
     'It Never Gets Old - EVP link': ('2026-12-22', 'OURS: the link to Enhanced VR Presence (FO-022)'),
 }

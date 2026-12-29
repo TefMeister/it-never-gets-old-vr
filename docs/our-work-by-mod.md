@@ -43,6 +43,7 @@ Small mods, each a changed copy of one settings file or a few small files, place
 | Bridge - TTWVR settings | our VR settings, kept out of his folder | TTWVR |
 | Bridge - Titans settings for VR | no screen blood, no camera shake | Titans of The New West |
 | Bridge - NV Destruction settings | no view shake | NV Destruction |
+| Bridge - NV Combat settings for VR | nothing of NV Combat moves the player's view, aim or body; what it does to other people stays (FO-118). Switched off, not tried yet | NV Combat |
 | Bridge - Stewie grabbed weight off | removes a crash while loading (FO-003) | Stewie Tweaks |
 
 ## 4. The look of the world
@@ -69,6 +70,7 @@ Small mods, each a changed copy of one settings file or a few small files, place
 | fnvmcp engine companion (HUNK2's, not ours) | the live connector |
 | profile `TTW VR - MCP` | the test profile with both of these in |
 | `tools/` | the readers, builders and checks |
+| NV Combat Animations, NV Workshop pieces (`tools/fo4_mods/`) | made on this PC from Tefa's own Fallout 4: never shared, everybody makes their own |
 
 ## Packing
 

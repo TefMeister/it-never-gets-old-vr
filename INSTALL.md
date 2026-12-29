@@ -164,7 +164,13 @@ Core Rules** and **It Never Gets Old - EVP link** with no tick. That is right: d
   right-hand list.
 - *EVP link* only matters to people who use our separate helper program, Enhanced VR Presence. The game plays the
   same without it.
-Both are made from the files in this project's `core-rules` and `evp` folders (each has a `build.bat`); you never
+
+**Fallout 4's combat and settlement building: ⏳ NOT READY YET.** On our own PC two more mods wait in the list with no tick, **NV
+Combat** and **NV Workshop**. They have not been started in this game yet, so they are not part of the list you install, and there is
+nothing for you to do. When they are ready, a step will be added here: they need your own copy of Fallout 4 on Steam for about an hour,
+because your PC makes the parts out of it. Without Fallout 4 the list simply plays without them.
+
+The two mods of ours above are made from the files in this project's `core-rules` and `evp` folders (each has a `build.bat`); you never
 have to build anything yourself.
 
 ---

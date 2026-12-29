@@ -68,6 +68,11 @@ never used. Set up 2026-12-08:
 | 5a | Bridge - Titans settings for VR | **OURS.** Titans' settings with the screen effects off for VR: no blood on the screen, no explosion shake, no footstep or landing camera shake | 2026-12-22 | `tools/core_rules/add_mods_2026_12_22.py` | built | One file, `config\TNW_Titans.ini`, a copy of the INI download with `iBloodSplatters = 2`, `iExplosionShake = 2`, `iFootstepCameraShake = 0`, `iLandingCameraShake = 0`. Must sit above the INI download. |
 | 5b | Titans of The New West INI | The settings file of Titans of The New West | 2.1.50 | nexusmods.com/newvegas/mods/78688 | `2026-12-22\Titans of The New West INI-78688-2-1-50-1767521419.7z` (7294eb512661e8cc) | As is: `config\TNW_Titans.ini`. |
 | 5c | Titans of The New West | Power armor made big and heavy: new models, animations, footsteps, stats (Tefa 2026-12-22: one of the mods "we definitely need") | 2.1.51d | nexusmods.com/newvegas/mods/78688 | `2026-12-22\Titans of The New West-78688-2-1-51d-1771136133.7z` (d546a14ecbb9034d) | As is. Plugin `Titans of The New West.esp` (last in the load order). Its scripts ask for JIP LN, JohnnyGuitar, ShowOff and kNVSE: all in the list. NOT STARTED YET with TTWVR: how its third-person armor and animations sit with the VR body is to be seen. |
+| 5c-1 | Bridge - NV Combat settings for VR | **OURS.** NV Combat's settings with every part that moves the player's view, aim, gun or body off (50 switches), the headset does those (FO-118) | 2026-12-29 | `tools/fo4_mods/install.py` | built | One file, `NVSE\Plugins\NVCombat.ini`. Must sit above NV Combat. **SWITCHED OFF, never started.** |
+| 5c-2 | NV Combat Animations | Fallout 4's animations for people, deathclaws and the player, made on this PC from the person's own Fallout 4 | 0.1.0 | built by NV Combat's Animation Builder | `2026-12-29\NV.Combat.Animation.Builder.0.1.0.zip` (be140618a2eea218) | Section 6c. ⚠️ Made of Fallout 4's files: never uploaded, never inside the Wabbajack list. **SWITCHED OFF.** |
+| 5c-3 | NV Combat | Fallout 4's combat: how people react to hits, take cover, flank, die; deathclaws (momusdigital, pre-beta; one xNVSE plugin, no .esp) (FO-118) | 0.1.0 | github.com/momusdigital/nv-combat | `2026-12-29\NV.Combat.0.1.0.pre-beta.zip` (4c5be3c79e40b527) | As is. Needs kNVSE, JIP LN, xNVSE 6.3. Its readme: Tale of Two Wastelands "untested". **SWITCHED OFF, never started.** |
+| 5c-4 | NV Workshop pieces | The 531 building pieces, `NVWorkshop.esp` and its tables, made on this PC from the person's own Fallout 4 | 0.1.0 | built by NV Workshop's setup program | `2026-12-29\NV.Workshop.0.1.0.zip` (a5bfeed1c6d806d9) | Section 6c. ⚠️ Made of Fallout 4's files: never uploaded, never inside the Wabbajack list. **SWITCHED OFF**, its plugin not in the load order. |
+| 5c-5 | NV Workshop | Fallout 4's settlement building at 12 places in the Mojave (momusdigital, early beta) (FO-119) | 0.1.0 | github.com/momusdigital/nv-workshop, nexusmods.com/newvegas/mods/101336 | the same zip | As is, without its setup program (that stays in the kit). Needs xNVSE 6.4, JIP LN. **SWITCHED OFF, never started.** |
 | 5d | Bridge - NV Destruction settings | **OURS.** NV Destruction's settings with its view shake off for VR | 2026-12-22 | `tools/core_rules/add_mods_2026_12_22.py` | built | One file, `NVSE\Plugins\NVDestruction.ini`, a copy with `bCollapseShake=0`. Must sit above NV Destruction. |
 | 5e | NV Destruction | Breakable cover: rounds cut holes in fences, barricades, crates, vehicles; walls give way (momusdigital; one xNVSE plugin, no .esp) | 1.0.0 | nexusmods.com/newvegas/mods/101160 | `2026-12-22\NV Destruction 1.0.0 101160 1.0.0 2026-12-20T00-59Z ijCUEU3J.zip` (b10e43119dbcf8a3) | As is: `NVSE\Plugins\NVDestruction.dll`, `.ini`, three `.tsv`. Its readme: Tale of Two Wastelands "not tested". NOT STARTED YET here. Proof it runs: `NVDestruction.log` beside the DLL says `NV Destruction 1.0.0`. |
 | 6 | TTWVR 2026-12-21 | **KUPOkinz's VR mod** (Tale of Two Realities), the newest version Tefa downloaded 2026-12-22 | 1.3h4 (its own meta.ini; files to 2026-12-21) | TTWVR Discord (KUPOkinz) | `2026-12-22\TTWVR (1).zip` (6fe0011c396cf013) | Unpacked exactly as downloaded into its own mod folder. Against the December release 5 of 802 files differ: `TTWVR.dll`, `TTWVR.ini` (his defaults now Sharpness 75 %, Fov Render 75 %; ours in `Bridge - TTWVR settings` still win), `ttwvr_dlss_host.exe`, `ttwvr_rt_host.exe`, `ttwvr_voice_host.exe`; the data pack `TTWVR.dat` is the same. The December release stays in the list as mod `TTWVR`, unticked, to go back to. NOT STARTED YET. |
@@ -416,6 +421,23 @@ level before each Generate; all 55 worldspaces the list offers, Capital Wastelan
   `...\xLODGen objects+trees run 2026-12-08.log`.
 - Marked for Wabbajack (`WABBAJACK_NOMATCH_INCLUDE`, `tools/wabbajack_mark_ours.py`): see `docs/wabbajack-packing.md`.
 - NOT SEEN IN THE GAME YET. Next: the headset look.
+
+## 6c. The parts made from Fallout 4 (NV Combat, NV Workshop; FO-118, FO-119)
+
+Both mods ship no Fallout 4 file: a setup program of theirs makes the parts on the person's PC from their own Fallout 4. That
+game has to be installed only while they are made. Neither program may be pointed at Steam's plain New Vegas for our list:
+
+1. Fallout 4 installed from Steam (today's version is fine for both; 34 GB). The three downloads in the kit, `2026-12-29`.
+2. `python tools/fo4_mods/install.py plugins`: unpacks both mods, makes our settings mod, adds the list lines, all OFF, in `TTW VR`
+   and `TTW VR - MCP` (copies of the lists: `*.bak-2026-12-29-fo4mods`).
+3. `python tools/fo4_mods/game_view.py make C:/Modlists/_fo4-mods-work/game`: a folder of links to the game files as the profile loads them.
+4. Both setup programs unpacked into `C:/Modlists/_fo4-mods-work/builder` and `.../setup`, then `python tools/fo4_mods/build_parts.py`.
+5. `python tools/fo4_mods/install.py built "NV Combat Animations" <folder>` and the same for `"NV Workshop pieces"`; `install.py check`.
+6. `game_view.py drop C:/Modlists/_fo4-mods-work/game`. Fallout 4 may be uninstalled again; the pieces stay.
+
+**Make NV Workshop's pieces again** when a world mod is added or removed (it reads what lies around in its 12 places from the load order).
+To switch on: tick all five mods; `NVWorkshop.esp` in the right-hand list, before `It Never Gets Old - Core Rules.esp`.
+To take out: untick the five. Saves made with NV Workshop on lose what was built when it is off.
 
 ## 7. Change log (newest first; one line per change, the same session)
 
