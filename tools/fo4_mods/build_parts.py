@@ -2,8 +2,8 @@
 
     python build_parts.py [combat] [workshop]      (nothing named = both)
 
-Both read Fallout 4's Data and our linked view of the game's Data (game_view.py make), and write into the work folder
-only; install.py `built` moves the finished parts into Mod Organizer. Logs: WORK/combat.log, WORK/workshop.log.
+Both read Fallout 4's Data. The game's side: the workshop reads a linked folder (game_view.py mixed), the combat builder one
+archive made for it (people_archive.py, from game_view.py make). Both write into the work folder only; install.py `built` moves the finished parts into Mod Organizer. Logs: WORK/combat.log, WORK/workshop.log.
 """
 import ctypes
 import os
@@ -14,8 +14,9 @@ from pathlib import Path
 
 WORK = Path("C:/Modlists/_fo4-mods-work")
 F4 = Path("C:/Steam/steamapps/common/Fallout 4/Data")
-NV = WORK / "game/Data"
-JOBS_COMBAT, JOBS_WORKSHOP = "12", "4"      # 20 threads here; two are left for the person
+NV = WORK / "game-pieces"                    # game_view.py mixed
+PEOPLE = WORK / "game-people/Data"          # people_archive.py: the builder reads one archive, TTW keeps them in several
+JOBS_COMBAT, JOBS_WORKSHOP = "12", "6"      # 20 threads here; two are left for the person
 LOW_GB = 4.0                                # say so when free memory falls under this
 LOOK_S = 15
 QUIET = subprocess.BELOW_NORMAL_PRIORITY_CLASS | subprocess.CREATE_NO_WINDOW
@@ -35,14 +36,14 @@ def commands():
     b = WORK / "builder/NV Combat Animation Builder/NVCombatAnimBuilder.exe"
     s = WORK / "setup/NV Workshop/NVWorkshopSetup.exe"
     return {
-        "combat": [b, "--f4-data", F4, "--nv-data", NV, "--out", WORK / "out/NV Combat Animations"],
-        "workshop": [s, "--f4-data", F4, "--nv-data", NV, "--plugins", WORK / "game/plugins.txt",
+        "combat": [b, "--f4-data", F4, "--nv-data", PEOPLE, "--out", WORK / "out/NV Combat Animations"],
+        "workshop": [s, "--f4-data", F4, "--nv-data", NV / "Data", "--plugins", NV / "plugins.txt",
                      "--out", WORK / "out/NV Workshop pieces", "--work", WORK / "workshop-work", "--jobs", JOBS_WORKSHOP],
     }
 
 
 def main(which):
-    for need in (F4 / "Fallout4.esm", F4 / "Fallout4 - Animations.ba2", NV / "FalloutNV.esm"):
+    for need in (F4 / "Fallout4.esm", F4 / "Fallout4 - Animations.ba2", NV / "Data/FalloutNV.esm", PEOPLE / "Fallout - Meshes.bsa"):
         if not need.exists():
             sys.exit("missing: %s" % need)
     env = dict(os.environ, NVC_JOBS=JOBS_COMBAT)

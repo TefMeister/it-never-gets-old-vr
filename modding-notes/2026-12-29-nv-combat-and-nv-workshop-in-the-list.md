@@ -25,6 +25,20 @@ By themselves both take Steam's plain New Vegas. In this list Tale of Two Wastel
 246) and the big archives (`Fallout - Meshes.bsa` 1,970 MB against 1,062) `[measured]`. `tools/fo4_mods/game_view.py` makes a folder of hard
 links to the files the profile really loads (Steam's Data, then every ticked mod), and both programs are pointed at that.
 
+### What Two Wastelands broke in both setups, and the way round it
+
+Both setups 0.1.0 were made for the plain game and know only its archive names. Two Wastelands moved files out of
+`Fallout - Meshes.bsa` into archives of its own, so both stopped on the first run `[measured]`:
+
+- **Animations:** `KeyError: 1hpaimis.kf`. 34 of the 2,553 people's and deathclaw animations are not in that archive any more
+  (27 of them are in `TaleOfTwoWastelands - Main.bsa`), 193 others are changed ones. `people_archive.py` writes one archive
+  with every animation as OUR list plays it (2,882 files, read back the same), the "Titans of The New West" ones included.
+- **Building pieces:** `boards.dds: no vanilla shape found to measure`: the wood shacks it measures moved too.
+  `game_view.py mixed` gives it our list's plugins with the archives as Steam ships them.
+
+The skeleton is no trouble: all 66 bones sit in the same place in the plain game, in Two Wastelands and in the VR mod, which
+only adds six of its own `[measured]`.
+
 ## Where they meet KUPOkinz's VR mod (read, not run)
 
 Of NV Combat's 75 patched spots, 10 are also named in `TTWVR.dll` (1.3h4 and 1.3.1 alike) `[inferred-static]`:

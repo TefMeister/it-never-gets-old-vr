@@ -5,7 +5,11 @@ game; in our list Tale of Two Wastelands replaces FalloutNV.esm and the big arch
 copies, no space) to the top-level files the profile really loads: Steam's Data, then every ticked mod, lowest first.
 The setup programs only read it. Deleting the folder afterwards leaves the real files alone.
 
+"mixed" is for NV Workshop's setup: it knows only the plain game's archive names, and Two Wastelands moved some models it
+measures (the wood shacks with their boards) into archives of its own ("boards.dds: no vanilla shape found to measure").
+
     python game_view.py make  <folder> [--profile "TTW VR"]
+    python game_view.py mixed <folder> [--profile "TTW VR"]      the plugins as our list has them, the archives as Steam ships them
     python game_view.py check <folder>      are the real files still as they were?
     python game_view.py drop  <folder>
 """
@@ -27,7 +31,7 @@ def layers(profile):
     return [GAME] + [MO / "mods" / m for m in reversed(on)]      # the list's first line wins, so it comes last here
 
 
-def make(folder, profile):
+def make(folder, profile, mixed=False):
     if folder.exists():
         sys.exit("%s is there already: drop it first" % folder)
     win = {}
@@ -35,6 +39,9 @@ def make(folder, profile):
         for f in layer.iterdir() if layer.is_dir() else ():
             if f.is_file() and f.suffix.lower() in KINDS:
                 win[f.name.lower()] = f
+    if mixed:
+        win = {n: f for n, f in win.items() if f.suffix.lower() != ".bsa" and f.suffix.lower() != ".override"}
+        win.update({f.name.lower(): f for f in GAME.iterdir() if f.suffix.lower() == ".bsa"})
     data = folder / "Data"
     data.mkdir(parents=True)
     note = {}
@@ -66,11 +73,11 @@ def drop(folder):
 
 
 def main(a):
-    if len(a) < 2 or a[0] not in ("make", "check", "drop"):
+    if len(a) < 2 or a[0] not in ("make", "mixed", "check", "drop"):
         sys.exit(__doc__)
     folder = Path(a[1])
-    if a[0] == "make":
-        return make(folder, a[a.index("--profile") + 1] if "--profile" in a else "TTW VR")
+    if a[0] in ("make", "mixed"):
+        return make(folder, a[a.index("--profile") + 1] if "--profile" in a else "TTW VR", a[0] == "mixed")
     return check(folder) if a[0] == "check" else drop(folder)
 
 
