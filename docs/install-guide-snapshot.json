@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-28",
- "fingerprint": "c9c794cfc5f0a162",
+ "checked": "2026-12-29",
+ "fingerprint": "78a82a36a2f8022a",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -316,7 +316,7 @@
   "falloutcustom.ini": "01c17e1bfa0e3908",
   "falloutprefs.ini": "88539859b76a2814",
   "loadorder.txt": "f7a571baa0d79f8d",
-  "modlist.txt": "f2ecf3cb55390c74",
+  "modlist.txt": "1e55ba1645502a1d",
   "plugins.txt": "3a66f226ec885ac2"
  }
 }

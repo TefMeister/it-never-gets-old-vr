@@ -39,6 +39,22 @@ Both setups 0.1.0 were made for the plain game and know only its archive names. 
 The skeleton is no trouble: all 66 bones sit in the same place in the plain game, in Two Wastelands and in the VR mod, which
 only adds six of its own `[measured]`.
 
+### What came out (evening of 2026-12-29)
+
+| | NV Combat Animations | NV Workshop pieces |
+| --- | --- | --- |
+| Files | 13,620, 2.5 GB | 4,084, 0.4 GB |
+| The maker's own figure | 12,848 | 4,084 |
+| Time here | 58 minutes | 36 minutes |
+| Every file opens by its first bytes | yes | yes |
+| Pictures the models name and nobody has | none named | 0 of 407 |
+| Replaces a file of a ticked mod or an archive | 0 | 0 |
+
+All `[measured]` with `tools/fo4_mods/check_parts.py`. The 772 animations more than the maker's: our list has 83 weapon animations that the plain
+game's archive does not (the add-ons' and Fallout 3's guns), and 778 files carry their names (a rough match by name). `NVWorkshop.esp`
+(80ebe494ed288add) asks only for `FalloutNV.esm`. In both profiles all five lines are off and `NVWorkshop.esp` is not in the load order.
+**None of this says that it works in the game.**
+
 ## Where they meet KUPOkinz's VR mod (read, not run)
 
 Of NV Combat's 75 patched spots, 10 are also named in `TTWVR.dll` (1.3h4 and 1.3.1 alike) `[inferred-static]`:
