@@ -145,6 +145,13 @@ about 4 cm, those of dead trees about 2 cm; only the twenty or so nearest ones m
 **It Never Gets Old - Swaying Trees**, already ticked). If you would rather have them still, or a forest runs slowly, untick that mod in
 Mod Organizer's left list before you start the game. Nothing else changes, and your saves do not depend on it.
 
+**If your processor has two kinds of cores** (Intel, 12th generation and later), our mod **It Never Gets Old - Fast Cores** (already ticked)
+keeps the game on the fast ones; the VR mod puts it on a slow one, which costs about a tenth of the speed in the heaviest places. On
+every other processor it does nothing. To be rid of it, untick it in Mod Organizer's left list.
+
+**It Never Gets Old - Fresh People List** (already ticked) is a small repair of ours for this version of the VR mod: without it the game can
+crash at the moment you arrive somewhere else after leaving a place with people near you. With any other version of the VR mod it does nothing.
+
 **The grass moves less than you may remember.** It leans in the wind a quarter as far as in the game as it ships. If you want the old
 grass back, open the profile's `falloutcustom.ini` (in Mod Organizer: the puzzle icon, then INI Editor) and delete the two lines that
 begin with `fGrassWindMagnitude`.
@@ -187,4 +194,4 @@ because your PC makes the parts out of it. Without Fallout 4 the list simply pla
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `5b1e15c51be96504`
+*List fingerprint (for us, to know when this page must be checked again):* `b34fa6552c5970d5`

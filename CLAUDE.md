@@ -5,6 +5,8 @@ window through Virtual Desktop's window view. Answers there: short, plain, a few
 
 - **Controls questions:** answer from `docs/ttwvr-controls.md` first. If it is not there, say so plainly and offer to
   look in KUPOkinz's guide (`D:\TTW VR install kit\stepbystepTTRinstallguide.txt`) or the TTWVR settings file.
+- **First thing in every session here:** `python tools/new_versions.py` (NV Combat, NV Workshop, NV Destruction). Something newer: tell Tefa in the
+  first reply, in plain words (2027-01-02: *"please do let me know when a newer version is out"*).
 - **Install / reinstall:** `INSTALL.md` (the step-by-step guide for anyone, non-technical). `docs/ttw-vr-plain-install.md` is the older story.
 - **⚠️ AFTER EVERY CHANGE TO THE LIST, GO OVER `INSTALL.md` AGAIN, EVEN WHEN NOTHING CHANGES (Tefa 2026-12-08):** run `python tools/install_guide_check.py` (it lists what changed since the last check), read the guide through and fix it in plain words, then `--stamp`. It must stay something Tefa can follow alone, without any AI help.
 - **What is installed, versions, links, how our own mods are built:** `docs/ttw-vr-mod-trail.md`. Every mod added,

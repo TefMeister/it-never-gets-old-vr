@@ -1,6 +1,6 @@
 {
  "checked": "2027-01-02",
- "fingerprint": "5b1e15c51be96504",
+ "fingerprint": "b34fa6552c5970d5",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -77,6 +77,14 @@
   "Improved Console": {
    "files": 2,
    "version": ""
+  },
+  "It Never Gets Old - Fast Cores": {
+   "files": 2,
+   "version": "2027-01-02"
+  },
+  "It Never Gets Old - Fresh People List": {
+   "files": 2,
+   "version": "2027-01-02"
   },
   "It Never Gets Old - Mojave Mountains Patch": {
    "files": 2,
@@ -162,7 +170,7 @@
    "files": 9,
    "version": "1.0"
   },
-  "NV Destruction": {
+  "NV Destruction 2.1.0": {
    "files": 7,
    "version": ""
   },
@@ -316,7 +324,7 @@
   "falloutcustom.ini": "01c17e1bfa0e3908",
   "falloutprefs.ini": "88539859b76a2814",
   "loadorder.txt": "f7a571baa0d79f8d",
-  "modlist.txt": "22b5cddfb27c79c9",
+  "modlist.txt": "cc1c5b5c27d03abf",
   "plugins.txt": "3a66f226ec885ac2"
  }
 }

@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 MODS = Path("C:/Modlists/TTW VR/mods")
+LIST = Path("C:/Modlists/TTW VR/profiles/TTW VR/modlist.txt")      # which of several versions of one mod is the ticked one
 WATCHED = {                                   # the mod's folder in Mod Organizer: its page on GitHub
     "NV Combat": "momusdigital/nv-combat",
     "NV Workshop": "momusdigital/nv-workshop",
@@ -29,7 +30,15 @@ def number(text):
     return parts
 
 
+def folder(mod):
+    """A newer version stands in its own folder, "NV Destruction 2.1.0", and the old one stays unticked: take the ticked one."""
+    names = [n[1:] for n in LIST.read_text(encoding="utf-8").splitlines() if re.fullmatch(re.escape(mod) + r"( \d[\d.]*)?", n[1:])]
+    ticked = [n for n in LIST.read_text(encoding="utf-8").splitlines() if n[:1] == "+" and n[1:] in names]
+    return ticked[0][1:] if ticked else names[0] if names else mod
+
+
 def ours(mod):
+    mod = folder(mod)
     ini = configparser.ConfigParser(interpolation=None, strict=False)
     ini.read(MODS / mod / "meta.ini", encoding="utf-8-sig")
     version = ini.get("General", "version", fallback="")
