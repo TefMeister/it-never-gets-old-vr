@@ -68,3 +68,15 @@ The trip that crashed, RobberCamp to Goodsprings, counted over all starts of the
 - **NV Destruction 2.1.0 breaks things in VR:** a missile blast beside the truck wreck in Goodsprings (00120E8C): 38 panels, 9 cut apart, 10 blown off, nothing left standing but the frame.
   The worst picture took 15.3 ms, 4.7 of them its own. Pictures before and after are in the install kit. `[verified-live 2027-01-02, n=1]`
 - Not looked at: V.A.T.S. with its new view setting, hands, menus: that is for the headset.
+
+## 6. OFXR-Bridge joins Fallout too, and halves what the game draws (afternoon, pretend headset)
+
+- With the bridge's tray program on (it is on for Silent Hill 2), its 32-bit part (`XR_APILAYER_XRFrameBridge_x86.dll`) loads into Fallout as well: RobberCamp **45 pictures a second drawn, 90 shown**
+  (its own status: app 45.2, out 90.4, 45.7 ms delay); the game's main thread spends half its time waiting in it. `[measured, n=1]`
+- Started with `XRFG_DISABLE_OFXR_BRIDGE_X86=1` in the environment: **90.0** at the same spot, card about half busy. `[measured, n=1 start, 3 stretches of 5 s]` TTWVR itself only switches off the
+  bridge's 64-bit entry, not this one.
+- So: **every desk measurement of speed sets that variable**, or says that the bridge was on. This morning's 90.5 was before the tray program started.
+- The layers that got in on the desk: VR Bench, the bridge, the VR recorder (Tefa's, installed 2027-01-02, `DISABLE_VRVISION_LAYER=1` keeps it out). Recorder on: 90.0, 90.0, 90.0 closed against 89.6,
+  90.0, 88.6 recording; the card 49.2 against 52.9 %. `[measured, n=3 pairs]`
+- `Upscaler=Off` on the desk puts the picture in the top left corner only (2944x2208 in a 4096x3456 frame): keep DLSS on for desk runs. `Ray Tracing=On` works on the desk: 65 pictures a second at RobberCamp. `[measured, n=1]`
+- Four starts, four clean closes, no crash file.
