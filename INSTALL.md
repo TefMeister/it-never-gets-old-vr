@@ -152,6 +152,10 @@ every other processor it does nothing. To be rid of it, untick it in Mod Organiz
 **It Never Gets Old - Fresh People List** (already ticked) is a small repair of ours for this version of the VR mod: without it the game can
 crash at the moment you arrive somewhere else after leaving a place with people near you. With any other version of the VR mod it does nothing.
 
+**If you use OFXR-Bridge** (a separate program that fills in pictures between the ones a game draws), our mod **It Never Gets Old - No Frame Bridge**
+(already ticked) keeps it out of this game, so the game draws every picture itself. Your other games keep the bridge. Without that program the
+mod does nothing. If your PC cannot hold the full speed and you want the bridge here too, untick the mod in Mod Organizer's left list.
+
 **The grass moves less than you may remember.** It leans in the wind a quarter as far as in the game as it ships. If you want the old
 grass back, open the profile's `falloutcustom.ini` (in Mod Organizer: the puzzle icon, then INI Editor) and delete the two lines that
 begin with `fGrassWindMagnitude`.
@@ -194,4 +198,4 @@ because your PC makes the parts out of it. Without Fallout 4 the list simply pla
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `b34fa6552c5970d5`
+*List fingerprint (for us, to know when this page must be checked again):* `78c7550fa411878c`

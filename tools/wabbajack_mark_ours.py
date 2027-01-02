@@ -19,6 +19,7 @@ OURS = {  # mod folder: version, what it is
     'It Never Gets Old - Swaying Trees': ('2026-12-27', 'OURS: joints and sway added to the Forested Edition trees, and the add-on that moves only those in view (FO-024)'),
     'It Never Gets Old - Fast Cores': ('2027-01-02', "OURS: keeps the game's own thread off a processor's slow cores (FO-121)"),
     'It Never Gets Old - Fresh People List': ('2027-01-02', "OURS: the VR mod forgets people who are gone after a trip, no crash (FO-123)"),
+    'It Never Gets Old - No Frame Bridge': ('2027-01-02', 'OURS: Fallout starts without OFXR-Bridge and draws every picture itself (FO-126)'),
     'Bridge - Stewie grabbed weight off': ('2026-11-14', 'OURS: one Stewie Tweaks option off (FO-003)'),
     'Bridge - TTWVR settings': ('2026-12-08', None),
     'Bridge - Titans settings for VR': ('2026-12-22', "OURS: Titans' settings without screen blood and camera shake"),

@@ -1,6 +1,6 @@
 {
  "checked": "2027-01-02",
- "fingerprint": "b34fa6552c5970d5",
+ "fingerprint": "78c7550fa411878c",
  "mods": {
   "ActorCause Save Bloat Fix": {
    "files": 1,
@@ -89,6 +89,10 @@
   "It Never Gets Old - Mojave Mountains Patch": {
    "files": 2,
    "version": "2026-12-28"
+  },
+  "It Never Gets Old - No Frame Bridge": {
+   "files": 2,
+   "version": "2027-01-02"
   },
   "It Never Gets Old - Slower Days": {
    "files": 4,
@@ -324,7 +328,7 @@
   "falloutcustom.ini": "01c17e1bfa0e3908",
   "falloutprefs.ini": "88539859b76a2814",
   "loadorder.txt": "f7a571baa0d79f8d",
-  "modlist.txt": "cc1c5b5c27d03abf",
+  "modlist.txt": "0d44d999ec0172b6",
   "plugins.txt": "3a66f226ec885ac2"
  }
 }

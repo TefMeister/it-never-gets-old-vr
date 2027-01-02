@@ -80,3 +80,5 @@ The trip that crashed, RobberCamp to Goodsprings, counted over all starts of the
   90.0, 88.6 recording; the card 49.2 against 52.9 %. `[measured, n=3 pairs]`
 - `Upscaler=Off` on the desk puts the picture in the top left corner only (2944x2208 in a 4096x3456 frame): keep DLSS on for desk runs. `Ray Tracing=On` works on the desk: 65 pictures a second at RobberCamp. `[measured, n=1]`
 - Four starts, four clean closes, no crash file.
+- **Our add-on `no-frame-bridge/` (FO-126) does it for good**, in Fallout only: it sets that same switch when the script extender loads it, before the VR mod opens the headset. With the bridge's tray program on and no switch in the
+  environment: 90.0, 89.6, 90.0 at RobberCamp, no bridge part in the game, the bridge's own status: no game. Tefa's own profile, main menu: the same. `[verified-live 2027-01-02, n=2 starts; the speed n=1 start]`
