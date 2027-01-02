@@ -10,7 +10,7 @@ anything about computers or mods. Do the steps in order. Do not skip one.
 > Lines marked **⏳ NOT READY YET** are parts that do not exist yet (the list is still being built). Lines marked
 > **❓ NOT TRIED YET** were written from what we know but have not been done by someone following this page.
 
-**Guide checked against the list:** 2026-12-29.
+**Guide checked against the list:** 2027-01-02.
 
 ---
 
@@ -187,4 +187,4 @@ because your PC makes the parts out of it. Without Fallout 4 the list simply pla
 
 ---
 
-*List fingerprint (for us, to know when this page must be checked again):* `78a82a36a2f8022a`
+*List fingerprint (for us, to know when this page must be checked again):* `5b1e15c51be96504`

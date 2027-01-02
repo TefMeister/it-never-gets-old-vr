@@ -91,3 +91,6 @@ your hand and the game remembers that hand pose for every later reload.
 
 Settings > **VR Settings** (resolution, upscaler, frame generation, ray tracing, sharpness, turning, UI, spectator
 view; Y = defaults). Saved in the TTWVR mod's `NVSE\Plugins\TTWVR\TTWVR.ini`.
+
+New in 1.3.2 (in our list since 2027-01-02): **VATS** = Off, FPS, FPS XRAY, TPS or TPS XRAY (read in the mod's file, not tried yet
+`[inferred-static]`); ours stands on his default, TPS XRAY.
