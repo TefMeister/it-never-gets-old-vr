@@ -24,7 +24,7 @@ modlist.
 ## Where it stands (2026-12-28)
 
 <!-- where it stands: copied by Lanes from the front page's row; change the row, not this line -->
-**Newest (2026-12-29):** Our own upcoming Wabbajack modlist: Fallout 3 and New Vegas as one game, played in a real headset since 8 December. Our own character rules (everything starts at 0, level cap 50, skills held by their SPECIAL stat), armor as extra health, tougher creatures and robots, and 32 books for every skill run in the game on a test save. The thin branches of 103 kinds of leafy trees move a little with no drop in frame rate in the headset, and one day lasts 96 real minutes instead of 48. Newest, installed and waiting for its first run in the game: 159 kinds, dead trees too, whose branches no longer slide past each other, calmer grass, and mountains and more of the Vegas skyline on the Mojave horizon.
+**Newest (2027-01-02):** Our own upcoming Wabbajack modlist: Fallout 3 and New Vegas as one game, played in a real headset since 8 December. Our own character rules (everything starts at 0, level cap 50), armor as extra health, tougher creatures and robots, 32 skill books, trees whose thin branches move, and a day of 96 real minutes. Newest: the game draws a real 90 pictures a second again, because a small add-on of ours keeps the frame-filling program OFXR-Bridge out of this one game. Run on a pretend headset and waiting for the real one: KUPOkinz's newest VR mod with two small repairs of ours, 159 redone kinds of trees, calmer grass and more of the Mojave horizon.
 <!-- /where it stands -->
 
 - **The base plays in a real headset** (since 2026-12-08): both wastelands, with our own
